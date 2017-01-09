@@ -670,7 +670,7 @@ public class DownloadAndRestartFragment extends BaseFragment
                     try {
 
                         Utils.clearGappsData();
-                    } catch (RootDeniedException | InterruptedException | IOException e) {
+                    } catch (InterruptedException | IOException e) {
                         e.printStackTrace();
                     }
 //                    }
@@ -796,7 +796,7 @@ public class DownloadAndRestartFragment extends BaseFragment
                     R.string.removeGmailCommand), getResources().getString(R.string.removePlayServicesCommand), getResources().getString(
                     R.string.removeQuicksearchCommand), getResources().getString(R.string.removeTalkbackCommand), getResources().getString(
                     R.string.removeText2SpeechCommand)));
-        } catch (IOException | TimeoutException | RootDeniedException e)
+        } catch (IOException | TimeoutException e)
         {
 	        Log.d(TAG, "Failed to remove files from data:" +e.getLocalizedMessage());
         }

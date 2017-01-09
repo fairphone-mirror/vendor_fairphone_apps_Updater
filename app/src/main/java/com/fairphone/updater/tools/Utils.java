@@ -296,7 +296,7 @@ public class Utils
             if(RootTools.isAccessGiven()) {
                 try {
                     Shell.runRootCommand(new CommandCapture(0, "rm -f *.zip"));
-                } catch (IOException | TimeoutException |RootDeniedException e) {
+                } catch (IOException | TimeoutException e) {
                     Log.w(TAG, "Failed to clear cache: " + e.getLocalizedMessage());
                 }
             }
@@ -509,7 +509,7 @@ public class Utils
     public final static String SHELL_COMMAND_ERASE_DALVIK_CACHE = "rm -rf /data/dalvik-cache";
     public final static String SHELL_COMMAND_EXIT = "exit";
 
-    public static void clearGappsData() throws RootDeniedException, IOException, InterruptedException {
+    public static void clearGappsData() throws IOException, InterruptedException {
 
         if (PrivilegeChecker.isPrivilegedApp()) {
             Process p = Runtime.getRuntime().exec(SHELL_COMMAND_ERASE_DALVIK_CACHE);
@@ -534,8 +534,6 @@ public class Utils
                         e.printStackTrace();
                     }
                 }
-            }else{
-                throw new RootDeniedException("Root Denied");
             }
         }
     }
