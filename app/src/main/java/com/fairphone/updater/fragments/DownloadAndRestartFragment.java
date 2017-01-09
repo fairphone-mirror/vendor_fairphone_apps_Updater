@@ -37,7 +37,6 @@ import com.fairphone.updater.data.DownloadableItem;
 import com.fairphone.updater.data.Store;
 import com.fairphone.updater.data.Version;
 import com.fairphone.updater.data.VersionParserHelper;
-import com.fairphone.updater.tools.PrivilegeChecker;
 import com.fairphone.updater.tools.Utils;
 
 import java.io.File;
@@ -755,16 +754,10 @@ public class DownloadAndRestartFragment extends BaseFragment
     // Update Removal
     // ************************************************************************************
     private void removeUpdateFilesFromData() {
-		if (PrivilegeChecker.isPrivilegedApp()) {
-			removeUpdateFilesFromDataPrivileged();
-		}
-    }
+        Resources resource = getResources();
 
-	private void removeUpdateFilesFromDataPrivileged() {
-		Resources resource = getResources();
-
-		try {
-			Process p = Runtime.getRuntime().exec(resource.getString(R.string.removePlayStoreCommand));
+        try {
+            Process p = Runtime.getRuntime().exec(resource.getString(R.string.removePlayStoreCommand));
             p.waitFor();
             p = Runtime.getRuntime().exec(resource.getString(R.string.removeGooglePlusCommand));
             p.waitFor();
@@ -780,10 +773,10 @@ public class DownloadAndRestartFragment extends BaseFragment
             p.waitFor();
             p = Runtime.getRuntime().exec(resource.getString(R.string.removeText2SpeechCommand));
             p.waitFor();
-		} catch (IOException | InterruptedException e) {
-			Log.d(TAG, "Failed to remove files from data:" +e);
-		}
-	}
+        } catch (IOException | InterruptedException e) {
+            Log.d(TAG, "Failed to remove files from data:" +e);
+        }
+    }
 
     void removeLastUpdateDownload()
     {

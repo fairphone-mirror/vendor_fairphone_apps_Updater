@@ -247,42 +247,34 @@ public class Utils
     }
 
 	public static void copy(File src, File dst) throws IOException {
-		if (PrivilegeChecker.isPrivilegedApp()) {
-			copyPrivileged(src, dst);
-		}
+        FileInputStream inStream = new FileInputStream(src);
+        FileOutputStream outStream = new FileOutputStream(dst);
+        FileChannel inChannel = inStream.getChannel();
+        FileChannel outChannel = outStream.getChannel();
+        inChannel.transferTo(0, inChannel.size(), outChannel);
+        inStream.close();
+        outStream.close();
 	}
-
-	private static void copyPrivileged(File src, File dst) throws IOException {
-		FileInputStream inStream = new FileInputStream(src);
-		FileOutputStream outStream = new FileOutputStream(dst);
-		FileChannel inChannel = inStream.getChannel();
-		FileChannel outChannel = outStream.getChannel();
-		inChannel.transferTo(0, inChannel.size(), outChannel);
-		inStream.close();
-		outStream.close();
-    }
 
     public static void clearCache()
     {
-        if(PrivilegeChecker.isPrivilegedApp()) {
-            File f = Environment.getDownloadCacheDirectory();
-            File[] files = f.listFiles();
-            if (files != null) {
-                Log.d(TAG, "Size: " + files.length);
-                for (File file : files) {
-                    String filename = file.getName();
+         File f = Environment.getDownloadCacheDirectory();
+         File[] files = f.listFiles();
+         if (files != null) {
+             Log.d(TAG, "Size: " + files.length);
+             for (File file : files) {
+                 String filename = file.getName();
 
-                    if (filename.endsWith(".zip")) {
-                        final boolean delete = file.delete();
-                        if (delete) {
-                            Log.d(TAG, "Deleted file " + filename);
-                        } else {
-                            Log.d(TAG, "Failed to delete file " + filename);
-                        }
-                    }
-                }
-            }
-        }
+                  if (filename.endsWith(".zip")) {
+                     final boolean delete = file.delete();
+                     if (delete) {
+                         Log.d(TAG, "Deleted file " + filename);
+                     } else {
+                        Log.d(TAG, "Failed to delete file " + filename);
+                     }
+                 }
+             }
+         }
     }
 
     public static boolean hasUnifiedPartition(Resources resources)
@@ -453,12 +445,8 @@ public class Utils
 // --Commented out by Inspection STOP (06/02/2015 12:25)
 
     public static boolean fileExists(String otaPackagePath) {
-        boolean fileExists = false;
-        if(PrivilegeChecker.isPrivilegedApp()){
-            File f = new File(otaPackagePath);
-            fileExists = f.exists();
-        }
-        return fileExists;
+        File f = new File(otaPackagePath);
+        return f.exists();
     }
 
     private final static String[] SHELL_COMMANDS_ERASE_DATA = {
@@ -490,17 +478,14 @@ public class Utils
     public final static String SHELL_COMMAND_EXIT = "exit";
 
     public static void clearGappsData() throws IOException, InterruptedException {
-
-        if (PrivilegeChecker.isPrivilegedApp()) {
-            Process p = Runtime.getRuntime().exec(SHELL_COMMAND_ERASE_DALVIK_CACHE);
-            DataOutputStream os = new DataOutputStream(p.getOutputStream());
-            for (String tmpCmd : SHELL_COMMANDS_ERASE_DATA) {
-                os.writeBytes(tmpCmd+"\n");
-            }
-            os.writeBytes(SHELL_COMMAND_EXIT+"\n");
-            os.flush();
-            p.waitFor();
+        Process p = Runtime.getRuntime().exec(SHELL_COMMAND_ERASE_DALVIK_CACHE);
+        DataOutputStream os = new DataOutputStream(p.getOutputStream());
+        for (String tmpCmd : SHELL_COMMANDS_ERASE_DATA) {
+            os.writeBytes(tmpCmd+"\n");
         }
+        os.writeBytes(SHELL_COMMAND_EXIT+"\n");
+        os.flush();
+        p.waitFor();
     }
 
     public static String getPath(final Context context, final Uri uri)

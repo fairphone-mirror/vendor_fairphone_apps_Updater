@@ -47,7 +47,6 @@ import com.fairphone.updater.data.UpdaterData;
 import com.fairphone.updater.data.Version;
 import com.fairphone.updater.data.VersionParserHelper;
 import com.fairphone.updater.gappsinstaller.GappsInstallerHelper;
-import com.fairphone.updater.tools.PrivilegeChecker;
 import com.fairphone.updater.tools.RSAUtils;
 import com.fairphone.updater.tools.Utils;
 
@@ -197,17 +196,10 @@ public class UpdaterService extends Service
 
     private static void clearDataLogs()
     {
-        if (PrivilegeChecker.isPrivilegedApp()) {
-	        clearDataLogsPrivileged();
-        }
-    }
-
-	private static void clearDataLogsPrivileged()
-	{
-		try
-		{
-			Log.d(TAG, "Clearing dump log data...");
-			Process p = Runtime.getRuntime().exec("rm /data/log_other_mode/*_log");
+        try
+        {
+            Log.d(TAG, "Clearing dump log data...");
+            Process p = Runtime.getRuntime().exec("rm /data/log_other_mode/*_log");
             try
             {
                 p.waitFor();
@@ -215,12 +207,11 @@ public class UpdaterService extends Service
             {
                 e.printStackTrace();
             }
-		} catch (IOException e)
-		{
-			Log.d(TAG, "Clearing dump log data failed: " + e.getLocalizedMessage());
-		}
-	}
-
+        } catch (IOException e)
+        {
+            Log.d(TAG, "Clearing dump log data failed: " + e.getLocalizedMessage());
+        }
+    }
 
     @Override
     public IBinder onBind(Intent intent)
