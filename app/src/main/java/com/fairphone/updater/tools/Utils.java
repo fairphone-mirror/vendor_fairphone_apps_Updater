@@ -249,16 +249,6 @@ public class Utils
 	public static void copy(File src, File dst) throws IOException {
 		if (PrivilegeChecker.isPrivilegedApp()) {
 			copyPrivileged(src, dst);
-		} else {
-			copyUnprivileged(src, dst);
-		}
-	}
-
-	private static void copyUnprivileged(File src, File dst) throws IOException {
-		if (RootTools.isAccessGiven()) {
-			RootTools.copyFile(src.getPath(), dst.getPath(), false, false);
-		} else {
-			throw new IOException("No root permissions granted.");
 		}
 	}
 
@@ -290,14 +280,6 @@ public class Utils
                             Log.d(TAG, "Failed to delete file " + filename);
                         }
                     }
-                }
-            }
-        } else {
-            if(RootTools.isAccessGiven()) {
-                try {
-                    Shell.runRootCommand(new CommandCapture(0, "rm -f *.zip"));
-                } catch (IOException | TimeoutException e) {
-                    Log.w(TAG, "Failed to clear cache: " + e.getLocalizedMessage());
                 }
             }
         }
@@ -471,12 +453,10 @@ public class Utils
 // --Commented out by Inspection STOP (06/02/2015 12:25)
 
     public static boolean fileExists(String otaPackagePath) {
-        boolean fileExists;
+        boolean fileExists = false;
         if(PrivilegeChecker.isPrivilegedApp()){
             File f = new File(otaPackagePath);
             fileExists = f.exists();
-        }else {
-            fileExists = RootTools.exists(otaPackagePath);
         }
         return fileExists;
     }
@@ -520,21 +500,6 @@ public class Utils
             os.writeBytes(SHELL_COMMAND_EXIT+"\n");
             os.flush();
             p.waitFor();
-        }else {
-            if(RootTools.isAccessGiven()) {
-                try {
-                    Shell.runRootCommand(new CommandCapture(0, SHELL_COMMAND_ERASE_DALVIK_CACHE));
-                } catch (TimeoutException e) {
-                    e.printStackTrace();
-                }
-                for (String tmpCmd : SHELL_COMMANDS_ERASE_DATA) {
-                    try {
-                        Shell.runRootCommand(new CommandCapture(0, tmpCmd));
-                    } catch (TimeoutException e) {
-                        e.printStackTrace();
-                    }
-                }
-            }
         }
     }
 

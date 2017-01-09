@@ -757,8 +757,6 @@ public class DownloadAndRestartFragment extends BaseFragment
     private void removeUpdateFilesFromData() {
 		if (PrivilegeChecker.isPrivilegedApp()) {
 			removeUpdateFilesFromDataPrivileged();
-		} else {
-			removeUpdateFilesFromDataUnprivileged();
 		}
     }
 
@@ -786,21 +784,6 @@ public class DownloadAndRestartFragment extends BaseFragment
 			Log.d(TAG, "Failed to remove files from data:" +e);
 		}
 	}
-
-	private void removeUpdateFilesFromDataUnprivileged()
-	{
-        try
-        {
-            Shell.runRootCommand(new CommandCapture(0, getResources().getString(R.string.removePlayStoreCommand), getResources().getString(
-                    R.string.removeGooglePlusCommand), getResources().getString(R.string.removeSoundSearchCommand), getResources().getString(
-                    R.string.removeGmailCommand), getResources().getString(R.string.removePlayServicesCommand), getResources().getString(
-                    R.string.removeQuicksearchCommand), getResources().getString(R.string.removeTalkbackCommand), getResources().getString(
-                    R.string.removeText2SpeechCommand)));
-        } catch (IOException | TimeoutException e)
-        {
-	        Log.d(TAG, "Failed to remove files from data:" +e.getLocalizedMessage());
-        }
-    }
 
     void removeLastUpdateDownload()
     {

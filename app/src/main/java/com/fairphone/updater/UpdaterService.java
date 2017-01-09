@@ -199,8 +199,6 @@ public class UpdaterService extends Service
     {
         if (PrivilegeChecker.isPrivilegedApp()) {
 	        clearDataLogsPrivileged();
-        } else {
-	        clearDataLogsUnprivileged();
         }
     }
 
@@ -218,18 +216,6 @@ public class UpdaterService extends Service
                 e.printStackTrace();
             }
 		} catch (IOException e)
-		{
-			Log.d(TAG, "Clearing dump log data failed: " + e.getLocalizedMessage());
-		}
-	}
-
-	private static void clearDataLogsUnprivileged()
-	{
-		try
-		{
-			Log.d(TAG, "Clearing dump log data...");
-			Shell.runCommand(new CommandCapture(0, "rm /data/log_other_mode/*_log"));
-		} catch (IOException | TimeoutException e)
 		{
 			Log.d(TAG, "Clearing dump log data failed: " + e.getLocalizedMessage());
 		}
