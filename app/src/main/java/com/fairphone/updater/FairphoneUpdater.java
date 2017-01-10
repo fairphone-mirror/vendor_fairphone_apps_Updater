@@ -209,7 +209,7 @@ public class FairphoneUpdater extends FragmentActivity
     {
         if(!PrivilegeChecker.isPrivilegedApp())
         {
-            Toast.makeText(this, R.string.unpriviliged_message, Toast.LENGTH_LONG).show();
+            Toast.makeText(this, R.string.unprivileged_message, Toast.LENGTH_LONG).show();
             finish();
         }
     }
