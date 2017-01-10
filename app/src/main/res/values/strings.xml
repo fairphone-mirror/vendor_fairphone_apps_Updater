@@ -12,7 +12,7 @@
     <string name="config_file_download_link_error_message">Error downloading config file. Link used:</string>
     <string name="dev_mode_message">Developer mode enabled for this session</string>
     <string name="device_not_supported_message">Device not supported</string>
-    <string name="unpriviliged_message">Not a system app</string>
+    <string name="unprivileged_message">Not a system app</string>
     <string name="download_complete">Download complete</string>
     <string name="download_started">Download started</string>
     <string name="erase_all_data_warning_message">This update will erase all your data.</string>
