@@ -47,6 +47,7 @@ import com.fairphone.updater.data.UpdaterData;
 import com.fairphone.updater.data.Version;
 import com.fairphone.updater.data.VersionParserHelper;
 import com.fairphone.updater.gappsinstaller.GappsInstallerHelper;
+import com.fairphone.updater.tools.PrivilegeChecker;
 import com.fairphone.updater.tools.RSAUtils;
 import com.fairphone.updater.tools.Utils;
 
@@ -103,7 +104,7 @@ public class UpdaterService extends Service
         // remove the logs
         clearDataLogs();
         
-        if(Utils.isDeviceUnsupported(getApplicationContext())){
+        if(Utils.isDeviceUnsupported(getApplicationContext()) || !PrivilegeChecker.isPrivilegedApp()){
             stopSelf();
             return START_NOT_STICKY;
         }

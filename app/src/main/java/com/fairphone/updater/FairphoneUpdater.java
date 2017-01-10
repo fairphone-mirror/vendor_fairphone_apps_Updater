@@ -34,6 +34,7 @@ import com.fairphone.updater.fragments.MainFragment;
 import com.fairphone.updater.fragments.VersionDetailFragment;
 import com.fairphone.updater.fragments.VersionDetailFragment.DetailLayoutType;
 import com.fairphone.updater.gappsinstaller.GappsInstallerHelper;
+import com.fairphone.updater.tools.PrivilegeChecker;
 import com.fairphone.updater.tools.Utils;
 
 public class FairphoneUpdater extends FragmentActivity
@@ -157,6 +158,8 @@ public class FairphoneUpdater extends FragmentActivity
         mDeviceVersion = VersionParserHelper.getDeviceVersion(this);
 
         isDeviceSupported();
+
+        isPriviligedApp();
         
         setupBetaStatus();
         
@@ -198,6 +201,15 @@ public class FairphoneUpdater extends FragmentActivity
         if(Utils.isDeviceUnsupported(this))
         {
             Toast.makeText(this, R.string.device_not_supported_message, Toast.LENGTH_LONG).show();
+            finish();
+        }
+    }
+
+    private void isPriviligedApp()
+    {
+        if(!PrivilegeChecker.isPrivilegedApp())
+        {
+            Toast.makeText(this, R.string.unpriviliged_message, Toast.LENGTH_LONG).show();
             finish();
         }
     }
