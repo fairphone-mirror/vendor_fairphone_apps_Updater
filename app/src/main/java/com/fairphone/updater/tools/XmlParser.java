@@ -2,6 +2,7 @@ package com.fairphone.updater.tools;
 
 import android.util.Xml;
 
+import com.fairphone.updater.data.Message;
 import com.fairphone.updater.data.Store;
 import com.fairphone.updater.data.UpdaterData;
 import com.fairphone.updater.data.Version;
@@ -107,6 +108,21 @@ public class XmlParser {
                     }
                 }
             }
+
+            if (tagName.equals("messages")) {
+                parser.require(XmlPullParser.START_TAG, ns, "messages");
+                while (parser.next() != XmlPullParser.END_TAG) {
+                    if (parser.getEventType() != XmlPullParser.START_TAG) {
+                        continue;
+                    }
+                    String name = parser.getName();
+                    if (name.equals("message")) {
+                        updaterData.addMessage(readMessage(parser));
+                    } else {
+                        skip(parser);
+                    }
+                }
+            }
         }
         return updaterData;
     }
@@ -189,6 +205,43 @@ public class XmlParser {
         return store;
     }
 
+    private Message readMessage(XmlPullParser parser) throws XmlPullParserException, IOException {
+        parser.require(XmlPullParser.START_TAG, ns, "message");
+
+        Message message = new Message();
+
+        message.setId(parser.getAttributeValue(ns, "id"));
+
+        while (parser.next() != XmlPullParser.END_TAG) {
+            if (parser.getEventType() != XmlPullParser.START_TAG) {
+                continue;
+            }
+            String tagName = parser.getName();
+            if (tagName.equals("title")) {
+                message.setTitle(Message.DEFAULT_MESSAGE_LANG, readTitle(parser));
+            } else if (tagName.equals("title" + "_" + Locale.getDefault().getLanguage())) {
+                message.setTitle(Locale.getDefault().getLanguage(), readLocalizedTitle(parser));
+            } else if (tagName.equals("content")) {
+                message.setContent(Message.DEFAULT_MESSAGE_LANG, readContent(parser));
+            } else if (tagName.equals("content" + "_" + Locale.getDefault().getLanguage())) {
+                message.setContent(Locale.getDefault().getLanguage(), readLocalizedContent(parser));
+            } else if (tagName.equals("bigtext")) {
+                message.setBigText(Message.DEFAULT_MESSAGE_LANG, readBigText(parser));
+            } else if (tagName.equals("bigtext" + "_" + Locale.getDefault().getLanguage())) {
+                message.setBigText(Locale.getDefault().getLanguage(), readLocalizedBigText(parser));
+            } else if (tagName.equals("url")) {
+                message.setUrl(readUrl(parser));
+            } else if (tagName.equals("exp_date")) {
+                message.setExpiryDate(readExpiryDate(parser));
+            } else if (tagName.equals("persist")) {
+                message.setPersistent(readPersistent(parser));
+            } else {
+                skip(parser);
+            }
+        }
+        return message;
+    }
+
     private String readName(XmlPullParser parser) throws IOException, XmlPullParserException {
         parser.require(XmlPullParser.START_TAG, ns, "name");
         String name = readText(parser);
@@ -257,6 +310,70 @@ public class XmlParser {
         String dependencies = readText(parser);
         parser.require(XmlPullParser.END_TAG, ns, "dependencies");
         return dependencies;
+    }
+
+    private String readTitle(XmlPullParser parser) throws IOException, XmlPullParserException {
+        parser.require(XmlPullParser.START_TAG, ns, "title");
+        String title = readText(parser);
+        parser.require(XmlPullParser.END_TAG, ns, "title");
+        return title;
+    }
+
+    private String readLocalizedTitle(XmlPullParser parser) throws IOException, XmlPullParserException {
+        parser.require(XmlPullParser.START_TAG, ns, "title" + "_" + Locale.getDefault().getLanguage());
+        String title = readText(parser);
+        parser.require(XmlPullParser.END_TAG, ns, "title" + "_" + Locale.getDefault().getLanguage());
+        return title;
+    }
+
+    private String readContent(XmlPullParser parser) throws IOException, XmlPullParserException {
+        parser.require(XmlPullParser.START_TAG, ns, "content");
+        String content = readText(parser);
+        parser.require(XmlPullParser.END_TAG, ns, "content");
+        return content;
+    }
+
+    private String readLocalizedContent(XmlPullParser parser) throws IOException, XmlPullParserException {
+        parser.require(XmlPullParser.START_TAG, ns, "content" + "_" + Locale.getDefault().getLanguage());
+        String content = readText(parser);
+        parser.require(XmlPullParser.END_TAG, ns, "content" + "_" + Locale.getDefault().getLanguage());
+        return content;
+    }
+
+    private String readBigText(XmlPullParser parser) throws IOException, XmlPullParserException {
+        parser.require(XmlPullParser.START_TAG, ns, "bigtext");
+        String bigText = readText(parser);
+        parser.require(XmlPullParser.END_TAG, ns, "bigtext");
+        return bigText;
+    }
+
+    private String readLocalizedBigText(XmlPullParser parser) throws IOException, XmlPullParserException {
+        parser.require(XmlPullParser.START_TAG, ns, "bigtext" + "_" + Locale.getDefault().getLanguage());
+        String bigText = readText(parser);
+        parser.require(XmlPullParser.END_TAG, ns, "bigtext" + "_" + Locale.getDefault().getLanguage());
+        return bigText;
+    }
+
+    private String readUrl(XmlPullParser parser) throws IOException, XmlPullParserException {
+        parser.require(XmlPullParser.START_TAG, ns, "url");
+        String url = readText(parser);
+        parser.require(XmlPullParser.END_TAG, ns, "url");
+        return url;
+    }
+
+    private int readExpiryDate(XmlPullParser parser) throws IOException, XmlPullParserException {
+        parser.require(XmlPullParser.START_TAG, ns, "exp_date");
+        String expiryDate = readText(parser);
+        parser.require(XmlPullParser.END_TAG, ns, "exp_date");
+        return Integer.valueOf(expiryDate);
+    }
+
+    private boolean readPersistent(XmlPullParser parser) throws IOException, XmlPullParserException {
+        parser.require(XmlPullParser.START_TAG, ns, "persist");
+        int i = Integer.valueOf(readText(parser));
+        boolean persist = (i != 0);
+        parser.require(XmlPullParser.END_TAG, ns, "persist");
+        return persist;
     }
 
     private String readText(XmlPullParser parser) throws IOException, XmlPullParserException {

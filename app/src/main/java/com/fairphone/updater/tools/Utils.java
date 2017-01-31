@@ -63,6 +63,8 @@ import java.math.BigInteger;
 import java.nio.channels.FileChannel;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
+import java.text.SimpleDateFormat;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.NoSuchElementException;
@@ -707,5 +709,13 @@ public class Utils
         }
 
         return versionCode;
+    }
+
+    public static int getCurrentDate() {
+        Date date = new Date(System.currentTimeMillis());
+        SimpleDateFormat sdf = new SimpleDateFormat("yyyyMMdd");
+        String dateString = sdf.format(date);
+        int intDate = Integer.valueOf(dateString);
+        return intDate;
     }
 }

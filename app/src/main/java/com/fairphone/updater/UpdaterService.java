@@ -42,6 +42,7 @@ import android.support.v4.app.NotificationCompat;
 import android.util.Log;
 import android.widget.Toast;
 
+import com.fairphone.updater.data.Message;
 import com.fairphone.updater.data.UpdaterData;
 import com.fairphone.updater.data.Version;
 import com.fairphone.updater.data.VersionParserHelper;
@@ -60,6 +61,7 @@ import java.io.UnsupportedEncodingException;
 import java.net.URLEncoder;
 import java.nio.channels.FileChannel;
 import java.nio.charset.Charset;
+import java.util.Locale;
 import java.util.concurrent.TimeoutException;
 
 
@@ -75,6 +77,9 @@ public class UpdaterService extends Service
     public static final String PREFERENCE_LAST_CONFIG_DOWNLOAD_ID = "LastConfigDownloadId";
     public static final String PREFERENCE_REINSTALL_GAPPS = "ReinstallGappsOmnStartUp";
     public static final String PREFERENCE_CONFIG_MD_5 = "CONFIG_MD5";
+
+    public static final String PREFERENCE_UPGRADE_MESSAGE_SHOWN= "UpgradeMessageShown";
+
     private DownloadManager mDownloadManager = null;
     private DownloadBroadCastReceiver mDownloadBroadCastReceiver = null;
 
@@ -371,6 +376,32 @@ public class UpdaterService extends Service
         manager.notify(0, notificationWhileRunnig);
     }
 
+    private static void setUpgradeNotification(Context currentContext, Message message) {
+        Context context = currentContext.getApplicationContext();
+
+        NotificationManager manager = (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
+
+        NotificationCompat.Builder builder =
+                new NotificationCompat.Builder(context).setSmallIcon(R.drawable.ic_stat_updater)
+                        .setContentTitle(message.getTitle(Locale.getDefault().getLanguage()))
+                        .setContentText(message.getContent(Locale.getDefault().getLanguage()))
+                        .setOngoing(message.isPersistent())
+                        .setStyle(new NotificationCompat.BigTextStyle()
+                            .bigText(message.getBigText(Locale.getDefault().getLanguage()))
+        );
+
+        Intent resultIntent = new Intent(Intent.ACTION_VIEW, Uri.parse(message.getUrl()));
+
+        PendingIntent resultPendingIntent = PendingIntent.getActivity(context, 0, resultIntent, 0);
+
+        builder.setContentIntent(resultPendingIntent);
+
+        Notification notificationWhileRunnig = builder.build();
+
+        // Add notification
+        manager.notify(0, notificationWhileRunnig);
+    }
+
     private Request createDownloadRequest(String url, String fileName)
     {
 
@@ -492,6 +523,21 @@ public class UpdaterService extends Service
         context.sendBroadcast(updateIntent);
     }
 
+    private static void checkMessages(Context context) {
+        SharedPreferences sharedPreferences = context.getApplicationContext().getSharedPreferences(FairphoneUpdater.FAIRPHONE_UPDATER_PREFERENCES, MODE_PRIVATE);
+        if(!sharedPreferences.getBoolean(PREFERENCE_UPGRADE_MESSAGE_SHOWN, false) && !UpdaterData.getInstance().isMessageListEmpty()) {
+            Message message = UpdaterData.getInstance().getMessageList().get(0);
+            if (Utils.getCurrentDate() < message.getExpiryDate()) {
+                setUpgradeNotification(context, message);
+
+                Editor editor = sharedPreferences.edit();
+                editor.putBoolean(PREFERENCE_UPGRADE_MESSAGE_SHOWN, true);
+
+                editor.apply();
+            }
+        }
+    }
+
     public static boolean readUpdaterData(Context context){
         Version latestVersion = VersionParserHelper.getLatestVersion(context.getApplicationContext());
         return latestVersion != null;
@@ -519,6 +565,7 @@ public class UpdaterService extends Service
                     try {
                         copyConfigToData(context);
                         checkVersionValidation(context);
+                        checkMessages(context);
                         retVal = true;
                         sp.edit().putString(PREFERENCE_CONFIG_MD_5, md5sum).apply();
                     } catch (IOException e) {
