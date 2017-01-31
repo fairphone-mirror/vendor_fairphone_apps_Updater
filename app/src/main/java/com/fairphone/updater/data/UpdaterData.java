@@ -62,7 +62,8 @@ public class UpdaterData
         mLatestAOSPVersionNumber = getLatestVersionFromTag(latestVersion);
     }
 
-    private static String getLatestVersionFromTag(String latestVersion) {
+    private static String getLatestVersionFromTag(String latestVersion)
+    {
         String latestVersionNumber;
         try
         {
