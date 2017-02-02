@@ -61,7 +61,10 @@ import java.io.UnsupportedEncodingException;
 import java.net.URLEncoder;
 import java.nio.channels.FileChannel;
 import java.nio.charset.Charset;
+import java.util.Collections;
+import java.util.HashSet;
 import java.util.Locale;
+import java.util.Set;
 import java.util.concurrent.TimeoutException;
 
 
@@ -78,7 +81,7 @@ public class UpdaterService extends Service
     public static final String PREFERENCE_REINSTALL_GAPPS = "ReinstallGappsOmnStartUp";
     public static final String PREFERENCE_CONFIG_MD_5 = "CONFIG_MD5";
 
-    public static final String PREFERENCE_UPGRADE_MESSAGE_SHOWN= "UpgradeMessageShown";
+    public static final String PREFERENCE_DISPLAYED_NOTIFICATION_MESSAGES = "DisplayedNotificationMessages";
 
     private DownloadManager mDownloadManager = null;
     private DownloadBroadCastReceiver mDownloadBroadCastReceiver = null;
@@ -376,7 +379,7 @@ public class UpdaterService extends Service
         manager.notify(0, notificationWhileRunnig);
     }
 
-    private static void setUpgradeNotification(Context currentContext, Message message) {
+    private static void setNotificationMessage(Context currentContext, Message message) {
         Context context = currentContext.getApplicationContext();
 
         NotificationManager manager = (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
@@ -396,10 +399,10 @@ public class UpdaterService extends Service
 
         builder.setContentIntent(resultPendingIntent);
 
-        Notification notificationWhileRunnig = builder.build();
+        Notification notificationWhileRunning = builder.build();
 
         // Add notification
-        manager.notify(0, notificationWhileRunnig);
+        manager.notify(0, notificationWhileRunning);
     }
 
     private Request createDownloadRequest(String url, String fileName)
@@ -525,15 +528,33 @@ public class UpdaterService extends Service
 
     private static void checkMessages(Context context) {
         SharedPreferences sharedPreferences = context.getApplicationContext().getSharedPreferences(FairphoneUpdater.FAIRPHONE_UPDATER_PREFERENCES, MODE_PRIVATE);
-        if(!sharedPreferences.getBoolean(PREFERENCE_UPGRADE_MESSAGE_SHOWN, false) && !UpdaterData.getInstance().isMessageListEmpty()) {
-            Message message = UpdaterData.getInstance().getMessageList().get(0);
-            if (Utils.getCurrentDate() < message.getExpiryDate()) {
-                setUpgradeNotification(context, message);
+        if(!UpdaterData.getInstance().isMessageListEmpty()) {
+            final Set<String> displayedMessages = sharedPreferences.getStringSet(PREFERENCE_DISPLAYED_NOTIFICATION_MESSAGES, Collections.EMPTY_SET);
 
-                Editor editor = sharedPreferences.edit();
-                editor.putBoolean(PREFERENCE_UPGRADE_MESSAGE_SHOWN, true);
+            // The list is already sorted
+            for (Message message: UpdaterData.getInstance().getMessageList()) {
+                if (displayedMessages.contains(message.getId())) {
+                    // Keep going on, this message has been shown already
+                    continue;
+                }
 
-                editor.apply();
+                // Hurray, we found a message to display!
+
+                if (Utils.getCurrentDate() < message.getExpiryDate()) {
+                    setNotificationMessage(context, message);
+
+                    final Set<String> updatedDisplayedMessages = new HashSet<>(displayedMessages);
+                    updatedDisplayedMessages.add(message.getId());
+
+                    final Editor editor = sharedPreferences.edit();
+                    editor.putStringSet(PREFERENCE_DISPLAYED_NOTIFICATION_MESSAGES, updatedDisplayedMessages);
+
+                    editor.apply();
+
+                    break;
+                }
+
+                // Otherwise, try the next message because this one is too old to be displayed
             }
         }
     }
