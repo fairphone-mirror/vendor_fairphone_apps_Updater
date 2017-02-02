@@ -66,5 +66,23 @@
             <exp_date>20170222</exp_date>
             <persist>0</persist>
         </message>
+        <message id="UUID1">
+            <title>Fairphone Updater</title>
+            <content>Software upgrade to Android 6 coming soon.</content>
+            <bigtext>A software upgrade to Android 6 is coming soon for improved security and new features.</bigtext>
+            <url>http://fairphone.com/support/android6</url>
+            <exp_date>20170222</exp_date>
+            <persist>1</persist>
+            <autocancel>1</autocancel>
+        </message>
+        <message id="UUID2">
+            <title>Fairphone Updater</title>
+            <content>Software upgrade to Android 6 coming soon.</content>
+            <bigtext>A software upgrade to Android 6 is coming soon for improved security and new features.</bigtext>
+            <url>http://fairphone.com/support/android6</url>
+            <exp_date>20170222</exp_date>
+            <persist>1</persist>
+            <autocancel>0</autocancel>
+        </message>
     </messages>
 </updater>

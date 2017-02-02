@@ -93,7 +93,7 @@ public class XmlParserTest {
         List<Message> messageList = updaterData.getMessageList();
         assertNotNull(messageList);
         assertThat(messageList.isEmpty(), is(false));
-        assertThat(messageList.size(), is(1));
+        assertThat(messageList.size(), is(3));
         Message message = messageList.get(0);
         assertThat(message.getId(), is("0"));
         assertThat(message.getTitle(Locale.getDefault().getLanguage()), is("Fairphone Updater"));
@@ -102,6 +102,19 @@ public class XmlParserTest {
         assertThat(message.getUrl(), is("http://fairphone.com/support/android6"));
         assertThat(message.getExpiryDate(), is(20170222));
         assertThat(message.isPersistent(), is(false));
+        assertThat(message.isAutoCancel(), is(true));
+
+        for (int i = 1; i < 3; i++) {
+            message = messageList.get(i);
+
+            if (message.getId().equals("UUID1")) {
+                assertThat(message.isPersistent(), is(true));
+                assertThat(message.isAutoCancel(), is(true));
+            } else if (message.getId().equals("UUID2")) {
+                assertThat(message.isPersistent(), is(true));
+                assertThat(message.isAutoCancel(), is(false));
+            }
+        }
     }
 
     @Test
