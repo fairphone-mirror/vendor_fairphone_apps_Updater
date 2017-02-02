@@ -18,6 +18,7 @@ public class Message implements Comparable<Message> {
     private String mUrl;
     private int mExpiryDate;
     private boolean mPersistent;
+    private boolean mAutoCancel = true;
 
     public Message() {
         mTitleMap = new HashMap<>();
@@ -103,6 +104,14 @@ public class Message implements Comparable<Message> {
 
     public void setPersistent(boolean persistent) {
         mPersistent = persistent;
+    }
+
+    public boolean isAutoCancel() {
+        return mAutoCancel;
+    }
+
+    public void setAutoCancel(boolean autoCancel) {
+        mAutoCancel = autoCancel;
     }
 
     @Override

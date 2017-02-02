@@ -393,6 +393,7 @@ public class UpdaterService extends Service
                         .setContentTitle(message.getTitle(Locale.getDefault().getLanguage()))
                         .setContentText(message.getContent(Locale.getDefault().getLanguage()))
                         .setOngoing(message.isPersistent())
+                        .setAutoCancel(message.isAutoCancel())
                         .setStyle(new NotificationCompat.BigTextStyle()
                             .bigText(message.getBigText(Locale.getDefault().getLanguage()))
         );

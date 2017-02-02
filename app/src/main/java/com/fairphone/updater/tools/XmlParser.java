@@ -235,6 +235,8 @@ public class XmlParser {
                 message.setExpiryDate(readExpiryDate(parser));
             } else if (tagName.equals("persist")) {
                 message.setPersistent(readPersistent(parser));
+            } else if (tagName.equals("autocancel")) {
+                message.setAutoCancel(readAutoCancel(parser));
             } else {
                 skip(parser);
             }
@@ -374,6 +376,14 @@ public class XmlParser {
         boolean persist = (i != 0);
         parser.require(XmlPullParser.END_TAG, ns, "persist");
         return persist;
+    }
+
+    private boolean readAutoCancel(XmlPullParser parser) throws IOException, XmlPullParserException {
+        parser.require(XmlPullParser.START_TAG, ns, "autocancel");
+        int i = Integer.valueOf(readText(parser));
+        boolean autoCancel = (i != 0);
+        parser.require(XmlPullParser.END_TAG, ns, "autocancel");
+        return autoCancel;
     }
 
     private String readText(XmlPullParser parser) throws IOException, XmlPullParserException {
