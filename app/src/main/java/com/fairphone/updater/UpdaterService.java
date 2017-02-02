@@ -83,6 +83,10 @@ public class UpdaterService extends Service
 
     public static final String PREFERENCE_DISPLAYED_NOTIFICATION_MESSAGES = "DisplayedNotificationMessages";
 
+    private static final int UPDATE_AVAILABLE_MESSAGE_ID = 0x01;
+    private static final int REINSTALL_APPSTORE_ID = 0x10;
+    private static final int NOTIFICATION_MESSAGE_ID = 0x42;
+
     private DownloadManager mDownloadManager = null;
     private DownloadBroadCastReceiver mDownloadBroadCastReceiver = null;
 
@@ -162,7 +166,7 @@ public class UpdaterService extends Service
 			    .setDefaults(Notification.DEFAULT_SOUND)
 			    .setContentIntent(contentIntent);
         
-        mNotificationManager.notify(0, mBuilder.build());
+        mNotificationManager.notify(REINSTALL_APPSTORE_ID, mBuilder.build());
     }
 
     private void downloadConfigFile(boolean forceDownload)
@@ -376,7 +380,7 @@ public class UpdaterService extends Service
         Notification notificationWhileRunnig = builder.build();
 
         // Add notification
-        manager.notify(0, notificationWhileRunnig);
+        manager.notify(UPDATE_AVAILABLE_MESSAGE_ID, notificationWhileRunnig);
     }
 
     private static void setNotificationMessage(Context currentContext, Message message) {
@@ -402,7 +406,7 @@ public class UpdaterService extends Service
         Notification notificationWhileRunning = builder.build();
 
         // Add notification
-        manager.notify(0, notificationWhileRunning);
+        manager.notify(NOTIFICATION_MESSAGE_ID, notificationWhileRunning);
     }
 
     private Request createDownloadRequest(String url, String fileName)
