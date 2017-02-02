@@ -23,8 +23,10 @@ public class UpdaterData
     private final Map<String, Version> mAOSPVersionMap;
 
     private final Map<String, Version> mFairphoneVersionMap;
-    
+
     private final Map<String, Store> mAppStoresMap;
+
+    private final Map<String, Message> mMessagesMap;
 
     public static UpdaterData getInstance()
     {
@@ -42,6 +44,7 @@ public class UpdaterData
         mAOSPVersionMap = new HashMap<>();
         mFairphoneVersionMap = new HashMap<>();
         mAppStoresMap = new HashMap<>();
+        mMessagesMap = new HashMap<>();
     }
 
     public void resetUpdaterData()
@@ -51,6 +54,7 @@ public class UpdaterData
         mAOSPVersionMap.clear();
         mFairphoneVersionMap.clear();
         mAppStoresMap.clear();
+        mMessagesMap.clear();
     }
 
     public void setLatestAOSPVersionNumber(String latestVersion)
@@ -92,6 +96,10 @@ public class UpdaterData
         mAppStoresMap.put(store.getId(), store);
     }
 
+    public void addMessage(Message message) {
+        mMessagesMap.put(message.getId(), message);
+    }
+
     public Version getLatestVersion(String imageType)
     {
         Version version = null;
@@ -129,6 +137,17 @@ public class UpdaterData
         return retval;
     }
 
+    private static List<Message> mapToOrderedMessageList(Collection<Message> a)
+    {
+        List<Message> retval = new ArrayList<>();
+        for (Message message : a)
+        {
+            retval.add(message);
+        }
+        Collections.sort(retval);
+        return retval;
+    }
+
     public List<Version> getAOSPVersionList()
     {
 	    return mapToOrderedVersionList(mAOSPVersionMap.values());
@@ -141,8 +160,12 @@ public class UpdaterData
     
     public List<Store> getAppStoreList()
     {
+        return mapToOrderedStoreList(mAppStoresMap.values());
+    }
 
-	    return mapToOrderedStoreList(mAppStoresMap.values());
+    public List<Message> getMessageList()
+    {
+        return mapToOrderedMessageList(mMessagesMap.values());
     }
 
     public Version getVersion(String imageType, String versionNumber)
@@ -178,5 +201,10 @@ public class UpdaterData
     public boolean isAppStoreListEmpty()
     {
         return mAppStoresMap.isEmpty();
+    }
+
+    public boolean isMessageListEmpty()
+    {
+        return mMessagesMap.isEmpty();
     }
 }

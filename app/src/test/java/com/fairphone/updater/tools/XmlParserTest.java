@@ -1,6 +1,7 @@
 package com.fairphone.updater.tools;
 
 import com.fairphone.updater.BuildConfig;
+import com.fairphone.updater.data.Message;
 import com.fairphone.updater.data.Store;
 import com.fairphone.updater.data.UpdaterData;
 import com.fairphone.updater.data.Version;
@@ -16,7 +17,10 @@ import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.IOException;
+import java.net.MalformedURLException;
 import java.net.URL;
+import java.util.List;
+import java.util.Locale;
 
 import static org.hamcrest.core.Is.is;
 import static org.junit.Assert.assertNotNull;
@@ -49,6 +53,68 @@ public class XmlParserTest {
     @Before
     public void setUp() {
         xmlParser = new XmlParser();
+    }
+
+    @Test
+    public void messagesFp2Xml() throws MalformedURLException {
+        FileInputStream fis = getFileInputStreamFromFile(this, "messages.xml");
+        UpdaterData updaterData = null;
+        try {
+            updaterData = xmlParser.parse(fis);
+        } catch (XmlPullParserException e) {
+            e.printStackTrace();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+
+        assertNotNull(updaterData);
+
+        assertNotNull(updaterData.getFairphoneVersionList());
+        assertThat(updaterData.isFairphoneVersionListNotEmpty(), is(true));
+        assertThat(updaterData.getFairphoneVersionList().size(), is(1));
+        assertNotNull(updaterData.getLatestVersion(Version.IMAGE_TYPE_FAIRPHONE));
+        Version latest = updaterData.getLatestVersion(Version.IMAGE_TYPE_FAIRPHONE);
+        assertThat(latest.getImageType(), is(Version.IMAGE_TYPE_FAIRPHONE));
+        assertThat(latest.getName(), is("Fairphone OS"));
+        assertThat(latest.getBuildNumber(), is("1.4.2"));
+        assertThat(latest.getMd5Sum(), is("f0d157ef40fc0bfa4bdb3911e772a4c0"));
+        assertThat(latest.getDownloadLink(), is("http://storage.googleapis.com/fairphone-updates/FP2-gms56-1.4.2-ota.zip"));
+        assertThat(latest.hasEraseAllPartitionWarning(), is(false));
+
+        assertNotNull(updaterData.getAOSPVersionList());
+        assertThat(updaterData.isAOSPVersionListNotEmpty(), is(false));
+        assertThat(updaterData.getAOSPVersionList().size(), is(0));
+        assertNull(updaterData.getLatestVersion(Version.IMAGE_TYPE_AOSP));
+
+        assertNotNull(updaterData.getAppStoreList());
+        assertThat(updaterData.isAppStoreListEmpty(), is(true));
+        assertThat(updaterData.getAppStoreList().size(), is(0));
+
+        List<Message> messageList = updaterData.getMessageList();
+        assertNotNull(messageList);
+        assertThat(messageList.isEmpty(), is(false));
+        assertThat(messageList.size(), is(3));
+        Message message = messageList.get(0);
+        assertThat(message.getId(), is("0"));
+        assertThat(message.getTitle(Locale.getDefault().getLanguage()), is("Fairphone Updater"));
+        assertThat(message.getContent(Locale.getDefault().getLanguage()), is("Software upgrade to Android 6 coming soon."));
+        assertThat(message.getBigText(Locale.getDefault().getLanguage()), is("A software upgrade to Android 6 is coming soon for improved security and new features."));
+        assertThat(message.getUrl(), is("http://fairphone.com/support/android6"));
+        assertThat(message.getExpiryDate(), is(20170222));
+        assertThat(message.isPersistent(), is(false));
+        assertThat(message.isAutoCancel(), is(true));
+
+        for (int i = 1; i < 3; i++) {
+            message = messageList.get(i);
+
+            if (message.getId().equals("UUID1")) {
+                assertThat(message.isPersistent(), is(true));
+                assertThat(message.isAutoCancel(), is(true));
+            } else if (message.getId().equals("UUID2")) {
+                assertThat(message.isPersistent(), is(true));
+                assertThat(message.isAutoCancel(), is(false));
+            }
+        }
     }
 
     @Test

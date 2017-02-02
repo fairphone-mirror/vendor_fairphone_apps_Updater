@@ -42,6 +42,7 @@ import android.support.v4.app.NotificationCompat;
 import android.util.Log;
 import android.widget.Toast;
 
+import com.fairphone.updater.data.Message;
 import com.fairphone.updater.data.UpdaterData;
 import com.fairphone.updater.data.Version;
 import com.fairphone.updater.data.VersionParserHelper;
@@ -60,6 +61,10 @@ import java.io.UnsupportedEncodingException;
 import java.net.URLEncoder;
 import java.nio.channels.FileChannel;
 import java.nio.charset.Charset;
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.Locale;
+import java.util.Set;
 import java.util.concurrent.TimeoutException;
 
 
@@ -75,6 +80,13 @@ public class UpdaterService extends Service
     public static final String PREFERENCE_LAST_CONFIG_DOWNLOAD_ID = "LastConfigDownloadId";
     public static final String PREFERENCE_REINSTALL_GAPPS = "ReinstallGappsOmnStartUp";
     public static final String PREFERENCE_CONFIG_MD_5 = "CONFIG_MD5";
+
+    public static final String PREFERENCE_DISPLAYED_NOTIFICATION_MESSAGES = "DisplayedNotificationMessages";
+
+    private static final int UPDATE_AVAILABLE_MESSAGE_ID = 0x01;
+    private static final int REINSTALL_APPSTORE_ID = 0x10;
+    private static final int NOTIFICATION_MESSAGE_ID = 0x42;
+
     private DownloadManager mDownloadManager = null;
     private DownloadBroadCastReceiver mDownloadBroadCastReceiver = null;
 
@@ -154,7 +166,7 @@ public class UpdaterService extends Service
 			    .setDefaults(Notification.DEFAULT_SOUND)
 			    .setContentIntent(contentIntent);
         
-        mNotificationManager.notify(0, mBuilder.build());
+        mNotificationManager.notify(REINSTALL_APPSTORE_ID, mBuilder.build());
     }
 
     private void downloadConfigFile(boolean forceDownload)
@@ -368,7 +380,34 @@ public class UpdaterService extends Service
         Notification notificationWhileRunnig = builder.build();
 
         // Add notification
-        manager.notify(0, notificationWhileRunnig);
+        manager.notify(UPDATE_AVAILABLE_MESSAGE_ID, notificationWhileRunnig);
+    }
+
+    private static void setNotificationMessage(Context currentContext, Message message) {
+        Context context = currentContext.getApplicationContext();
+
+        NotificationManager manager = (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
+
+        NotificationCompat.Builder builder =
+                new NotificationCompat.Builder(context).setSmallIcon(R.drawable.ic_stat_updater)
+                        .setContentTitle(message.getTitle(Locale.getDefault().getLanguage()))
+                        .setContentText(message.getContent(Locale.getDefault().getLanguage()))
+                        .setOngoing(message.isPersistent())
+                        .setAutoCancel(message.isAutoCancel())
+                        .setStyle(new NotificationCompat.BigTextStyle()
+                            .bigText(message.getBigText(Locale.getDefault().getLanguage()))
+        );
+
+        Intent resultIntent = new Intent(Intent.ACTION_VIEW, Uri.parse(message.getUrl()));
+
+        PendingIntent resultPendingIntent = PendingIntent.getActivity(context, 0, resultIntent, 0);
+
+        builder.setContentIntent(resultPendingIntent);
+
+        Notification notificationWhileRunning = builder.build();
+
+        // Add notification
+        manager.notify(NOTIFICATION_MESSAGE_ID, notificationWhileRunning);
     }
 
     private Request createDownloadRequest(String url, String fileName)
@@ -492,6 +531,39 @@ public class UpdaterService extends Service
         context.sendBroadcast(updateIntent);
     }
 
+    private static void checkMessages(Context context) {
+        SharedPreferences sharedPreferences = context.getApplicationContext().getSharedPreferences(FairphoneUpdater.FAIRPHONE_UPDATER_PREFERENCES, MODE_PRIVATE);
+        if(!UpdaterData.getInstance().isMessageListEmpty()) {
+            final Set<String> displayedMessages = sharedPreferences.getStringSet(PREFERENCE_DISPLAYED_NOTIFICATION_MESSAGES, Collections.EMPTY_SET);
+
+            // The list is already sorted
+            for (Message message: UpdaterData.getInstance().getMessageList()) {
+                if (displayedMessages.contains(message.getId())) {
+                    // Keep going on, this message has been shown already
+                    continue;
+                }
+
+                // Hurray, we found a message to display!
+
+                if (Utils.getCurrentDate() < message.getExpiryDate()) {
+                    setNotificationMessage(context, message);
+
+                    final Set<String> updatedDisplayedMessages = new HashSet<>(displayedMessages);
+                    updatedDisplayedMessages.add(message.getId());
+
+                    final Editor editor = sharedPreferences.edit();
+                    editor.putStringSet(PREFERENCE_DISPLAYED_NOTIFICATION_MESSAGES, updatedDisplayedMessages);
+
+                    editor.apply();
+
+                    break;
+                }
+
+                // Otherwise, try the next message because this one is too old to be displayed
+            }
+        }
+    }
+
     public static boolean readUpdaterData(Context context){
         Version latestVersion = VersionParserHelper.getLatestVersion(context.getApplicationContext());
         return latestVersion != null;
@@ -519,6 +591,7 @@ public class UpdaterService extends Service
                     try {
                         copyConfigToData(context);
                         checkVersionValidation(context);
+                        checkMessages(context);
                         retVal = true;
                         sp.edit().putString(PREFERENCE_CONFIG_MD_5, md5sum).apply();
                     } catch (IOException e) {
