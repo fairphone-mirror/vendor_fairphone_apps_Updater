@@ -79,4 +79,5 @@
     <string name="charge_battery">Asegúrate de que tu batería está cargada al menos un 40%</string>
     <string name="connect_to_internet">Asegúrate de que tienes conexión a internet</string>
 
-</resources>
+<string name="unprivileged_message">Este app solamente funciona como uno app de sistema</string>
+    </resources>
