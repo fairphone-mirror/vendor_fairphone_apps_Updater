@@ -27,7 +27,6 @@
     <string name="copy_to_cache_failed_message">Fallada en copiar directoris a /cache</string>
     <string name="file_not_found_message">Directori no trobat</string>
     <string name="reboot_failed">Error en intentar reiniciar en mode de recuperació</string>
-    <string name="command_write_to_cache_failed">Error en escriure ordres a /cache</string>
     <string name="wifi_discaimer_message_startup">Has de connectar-te a un punt Wi-Fi per a comprovar si existeixen noves actualitzacions o per a instal·lar nou software.</string>
     <string name="appStoreReinstall">Reinstal·lar la tenda d\'aplicacions (app store)</string>
     <string name="app_store">App Stores</string>

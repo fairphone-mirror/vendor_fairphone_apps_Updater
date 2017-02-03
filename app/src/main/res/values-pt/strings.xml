@@ -70,7 +70,6 @@
     <string name="copy_to_cache_failed_message">Falha ao copiar ficheiros para a cache</string>
     <string name="file_not_found_message">Ficheiro não encontrado</string>
     <string name="reboot_failed">Erro ao reiniciar para o modo de recuperação</string>
-    <string name="command_write_to_cache_failed">Erro ao escrever comandos para /cache</string>
     <string name="wifi_discaimer_message_startup">Precisa de ligar o Wi-Fi para verificar se existem actualizações ou para instalar software.</string>
     <string name="appStoreReinstall">Reinstale a app store</string>
     <string name="app_store">App Stores</string>

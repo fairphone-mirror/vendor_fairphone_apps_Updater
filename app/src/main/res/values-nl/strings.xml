@@ -70,7 +70,6 @@
     <string name="copy_to_cache_failed_message">Fout bij kopiëren bestand naar /cache</string>
     <string name="file_not_found_message">Bestand niet gevonden</string>
     <string name="reboot_failed">Fout bij herstarten van recovery</string>
-    <string name="command_write_to_cache_failed">Fout bij wegschrijven commands naar /cache</string>
     <string name="wifi_discaimer_message_startup">Je dient verbonden te zijn met een Wi-Fi netwerk voor het controleren op updates en het installeren van software.</string>
     <string name="appStoreReinstall">Herinstalleer de app store</string>
     <string name="app_store">App Stores</string>

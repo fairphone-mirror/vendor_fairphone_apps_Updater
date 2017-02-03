@@ -70,7 +70,6 @@
     <string name="copy_to_cache_failed_message">Dateikopie auf Cache fehlgeschlagen</string>
     <string name="file_not_found_message">Datei nicht gefunden</string>
     <string name="reboot_failed">Fehler bei Neustart von Wiederherstellung</string>
-    <string name="command_write_to_cache_failed">Fehler beim Schreiben von Befehlen auf Cache</string>
     <string name="wifi_discaimer_message_startup">Du musst dich mit einem WLAN-Netzwerk verbinden um nach Updates zu suchen oder um Software zu installieren.</string>
     <string name="appStoreReinstall">Reinstalliere den app store</string>
     <string name="app_store">App Stores</string>
