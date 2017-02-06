@@ -11,12 +11,12 @@ import android.content.Intent;
 import android.content.IntentFilter;
 import android.content.SharedPreferences.Editor;
 import android.content.res.Resources;
-import android.content.res.Resources.NotFoundException;
 import android.database.Cursor;
 import android.net.ConnectivityManager;
 import android.os.AsyncTask;
 import android.os.Bundle;
 import android.os.Environment;
+import android.os.RecoverySystem;
 import android.text.TextUtils;
 import android.util.Log;
 import android.view.LayoutInflater;
@@ -640,7 +640,7 @@ public class DownloadAndRestartFragment extends BaseFragment
         final Resources resources = getResources();
         DownloadableItem item = mIsVersion ? mSelectedVersion : mSelectedStore;
 
-        String otaPackagePath = Utils.getOtaPackagePath(resources, item, mIsVersion, mIsZipInstall);
+        final String otaPackagePath = Utils.getOtaPackagePath(resources, item, mIsVersion, mIsZipInstall);
 
         boolean fileNotExists = !Utils.fileExists(otaPackagePath);
 
@@ -656,67 +656,51 @@ public class DownloadAndRestartFragment extends BaseFragment
         }
         else if (item != null)
         {
-            // set the command for the recovery
-            try
-            {
-                Utils.writeCacheCommand(mainActivity, otaPackagePath);
+            new Thread(new Runnable() {
+                @SuppressLint("CommitPrefEdits")
+                @Override
+                public void run() {
+                    Editor editor = mSharedPreferences.edit();
+                    editor.remove(UpdaterService.PREFERENCE_REINSTALL_GAPPS);
+                    editor.commit();
 
-                new Thread(new Runnable() {
-                    @SuppressLint("CommitPrefEdits")
-                    @Override
-                    public void run() {
-                        Editor editor = mSharedPreferences.edit();
-                        editor.remove(UpdaterService.PREFERENCE_REINSTALL_GAPPS);
-                        editor.commit();
-
-                        if (Utils.hasUnifiedPartition(resources))
-                        {
-                            removeLastUpdateDownload();
-                        }
-
-                        // remove the gapps stuff
-//                        String model = Utils.getModelAndOS(getActivity());
-//                        if( model.contains("FP1") ) {
-                            try {
-
-                                Utils.clearGappsData();
-                            } catch (RootDeniedException | InterruptedException | IOException e) {
-                                e.printStackTrace();
-                            }
-//                        }
-
-                        // remove the update files from data
-                        removeUpdateFilesFromData();
-
-                        mainActivity.updateStatePreference(UpdaterState.NORMAL);
-                        mainActivity.clearSelectedItems();
-                        clearConfigFile();
-                        editor = mSharedPreferences.edit();
-                        editor.remove(UpdaterService.LAST_CONFIG_DOWNLOAD_IN_MS);
-                        editor.remove(MainFragment.SHARED_PREFERENCES_ENABLE_GAPPS);
-                        editor.commit();
-
-                        // reboot the device into recovery
-                        if(!Utils.rebootToRecovery(mainActivity)) {
-                            String error = resources.getString(R.string.reboot_failed);
-                            Log.w(TAG, error);
-                            abortUpdateProcess(error);
-                            mainActivity.onBackPressed();
-                        }
+                    if (Utils.hasUnifiedPartition(resources))
+                    {
+                        removeLastUpdateDownload();
                     }
-                }).start();
-            } catch (IOException | NotFoundException | TimeoutException | RootDeniedException e)
-            {
-                String error = resources.getString(R.string.command_write_to_cache_failed);
-                Log.e(TAG, error + ": " + e.getLocalizedMessage());
-                abortUpdateProcess(error);
-                mainActivity.runOnUiThread(new Runnable() {
-                    @Override
-                    public void run() {
+
+                    // remove the gapps stuff
+//                    String model = Utils.getModelAndOS(getActivity());
+//                      if( model.contains("FP1") ) {
+                    try {
+
+                        Utils.clearGappsData();
+                    } catch (RootDeniedException | InterruptedException | IOException e) {
+                        e.printStackTrace();
+                    }
+//                    }
+
+                    // remove the update files from data
+                    removeUpdateFilesFromData();
+
+                    mainActivity.updateStatePreference(UpdaterState.NORMAL);
+                    mainActivity.clearSelectedItems();
+                    clearConfigFile();
+                    editor = mSharedPreferences.edit();
+                    editor.remove(UpdaterService.LAST_CONFIG_DOWNLOAD_IN_MS);
+                    editor.remove(MainFragment.SHARED_PREFERENCES_ENABLE_GAPPS);
+                    editor.commit();
+
+                    try {
+                        RecoverySystem.installPackage(mainActivity, new File(otaPackagePath));
+                    } catch (IOException e) {
+                        String error = resources.getString(R.string.reboot_failed);
+                        Log.e(TAG, error + ": " + e.getLocalizedMessage());
+                        abortUpdateProcess(error);
                         mainActivity.onBackPressed();
                     }
-                });
-            }
+                }
+            }).start();
         }
         else
         {
