@@ -172,8 +172,6 @@ public class DownloadAndRestartFragment extends BaseFragment
 	            mVersionDownloadingGroup.setVisibility(View.GONE);
 	            mVersionInstallGroup.setVisibility(View.VISIBLE);
 
-	            setupPreInstallState();
-
                 mRestartButton.setOnClickListener(new OnClickListener()
                 {
 
@@ -184,7 +182,7 @@ public class DownloadAndRestartFragment extends BaseFragment
                             if (mIsVersion) {
                                 showEraseAllDataWarning();
                             } else if (mSelectedStore != null) {
-                                startPreInstall();
+                                setupPreInstallState();
                             }
                         } else {
                             AlertDialog.Builder batteryDialog = new AlertDialog.Builder(mainActivity);
@@ -247,7 +245,7 @@ public class DownloadAndRestartFragment extends BaseFragment
                         @Override
                         public void onClick(DialogInterface dialog, int which)
                         {
-                            startPreInstall();
+                            setupPreInstallState();
                         }
                     }).setNegativeButton(android.R.string.no, new DialogInterface.OnClickListener()
                     {
@@ -259,7 +257,7 @@ public class DownloadAndRestartFragment extends BaseFragment
         }
         else
         {
-            startPreInstall();
+            setupPreInstallState();
         }
     }
 
@@ -916,6 +914,7 @@ public class DownloadAndRestartFragment extends BaseFragment
                 mProgress.dismiss();
                 mProgress = null;
             }
+            startPreInstall();
         }
     }
 
