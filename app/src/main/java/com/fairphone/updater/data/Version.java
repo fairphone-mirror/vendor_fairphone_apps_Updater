@@ -195,7 +195,7 @@ public class Version extends DownloadableItem implements Comparable<Version>
      */
     public String getBuildNumberFromId(){
         String id = getId();
-        Pattern pattern = Pattern.compile(".*?\\d+.*?(\\d+)(\\.)(\\d+)(\\.)(\\d+)", Pattern.CASE_INSENSITIVE | Pattern.DOTALL);    // is this pattern sufficient?
+        Pattern pattern = Pattern.compile(".*?(\\d+)(\\.)(\\d+)(\\.)(\\d+)", Pattern.CASE_INSENSITIVE | Pattern.DOTALL);    // is this pattern sufficient?
         Matcher matcher = pattern.matcher(id);                             // get version number from fingerprint
         if (matcher.find()) {
             return  matcher.group(1) + "." +matcher.group(3) + "." + matcher.group(5);
