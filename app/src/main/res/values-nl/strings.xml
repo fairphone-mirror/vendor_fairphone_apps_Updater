@@ -78,4 +78,5 @@
     <string name="charge_battery">Zorg ervoor dat je batterij minstens 40% opgeladen is</string>
     <string name="connect_to_internet">Zorg ervoor dat je bent verbonden met het internet</string>
 
-</resources>
+<string name="unprivileged_message">Deze app werkt enkel als een systeem app</string>
+    </resources>

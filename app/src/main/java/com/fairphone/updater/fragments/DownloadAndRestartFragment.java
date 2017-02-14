@@ -37,11 +37,7 @@ import com.fairphone.updater.data.DownloadableItem;
 import com.fairphone.updater.data.Store;
 import com.fairphone.updater.data.Version;
 import com.fairphone.updater.data.VersionParserHelper;
-import com.fairphone.updater.tools.PrivilegeChecker;
 import com.fairphone.updater.tools.Utils;
-import com.stericson.RootTools.exceptions.RootDeniedException;
-import com.stericson.RootTools.execution.CommandCapture;
-import com.stericson.RootTools.execution.Shell;
 
 import java.io.File;
 import java.io.IOException;
@@ -673,7 +669,7 @@ public class DownloadAndRestartFragment extends BaseFragment
                     try {
 
                         Utils.clearGappsData();
-                    } catch (RootDeniedException | InterruptedException | IOException e) {
+                    } catch (InterruptedException | IOException e) {
                         e.printStackTrace();
                     }
 //                    }
@@ -758,18 +754,10 @@ public class DownloadAndRestartFragment extends BaseFragment
     // Update Removal
     // ************************************************************************************
     private void removeUpdateFilesFromData() {
-		if (PrivilegeChecker.isPrivilegedApp()) {
-			removeUpdateFilesFromDataPrivileged();
-		} else {
-			removeUpdateFilesFromDataUnprivileged();
-		}
-    }
+        Resources resource = getResources();
 
-	private void removeUpdateFilesFromDataPrivileged() {
-		Resources resource = getResources();
-
-		try {
-			Process p = Runtime.getRuntime().exec(resource.getString(R.string.removePlayStoreCommand));
+        try {
+            Process p = Runtime.getRuntime().exec(resource.getString(R.string.removePlayStoreCommand));
             p.waitFor();
             p = Runtime.getRuntime().exec(resource.getString(R.string.removeGooglePlusCommand));
             p.waitFor();
@@ -785,23 +773,8 @@ public class DownloadAndRestartFragment extends BaseFragment
             p.waitFor();
             p = Runtime.getRuntime().exec(resource.getString(R.string.removeText2SpeechCommand));
             p.waitFor();
-		} catch (IOException | InterruptedException e) {
-			Log.d(TAG, "Failed to remove files from data:" +e);
-		}
-	}
-
-	private void removeUpdateFilesFromDataUnprivileged()
-	{
-        try
-        {
-            Shell.runRootCommand(new CommandCapture(0, getResources().getString(R.string.removePlayStoreCommand), getResources().getString(
-                    R.string.removeGooglePlusCommand), getResources().getString(R.string.removeSoundSearchCommand), getResources().getString(
-                    R.string.removeGmailCommand), getResources().getString(R.string.removePlayServicesCommand), getResources().getString(
-                    R.string.removeQuicksearchCommand), getResources().getString(R.string.removeTalkbackCommand), getResources().getString(
-                    R.string.removeText2SpeechCommand)));
-        } catch (IOException | TimeoutException | RootDeniedException e)
-        {
-	        Log.d(TAG, "Failed to remove files from data:" +e.getLocalizedMessage());
+        } catch (IOException | InterruptedException e) {
+            Log.d(TAG, "Failed to remove files from data:" +e);
         }
     }
 

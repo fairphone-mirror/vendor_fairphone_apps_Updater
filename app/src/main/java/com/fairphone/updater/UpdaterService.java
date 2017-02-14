@@ -50,8 +50,6 @@ import com.fairphone.updater.gappsinstaller.GappsInstallerHelper;
 import com.fairphone.updater.tools.PrivilegeChecker;
 import com.fairphone.updater.tools.RSAUtils;
 import com.fairphone.updater.tools.Utils;
-import com.stericson.RootTools.execution.CommandCapture;
-import com.stericson.RootTools.execution.Shell;
 
 import java.io.File;
 import java.io.FileInputStream;
@@ -106,7 +104,7 @@ public class UpdaterService extends Service
         // remove the logs
         clearDataLogs();
         
-        if(Utils.isDeviceUnsupported(getApplicationContext())){
+        if(Utils.isDeviceUnsupported(getApplicationContext()) || !PrivilegeChecker.isPrivilegedApp()){
             stopSelf();
             return START_NOT_STICKY;
         }
@@ -199,19 +197,10 @@ public class UpdaterService extends Service
 
     private static void clearDataLogs()
     {
-        if (PrivilegeChecker.isPrivilegedApp()) {
-	        clearDataLogsPrivileged();
-        } else {
-	        clearDataLogsUnprivileged();
-        }
-    }
-
-	private static void clearDataLogsPrivileged()
-	{
-		try
-		{
-			Log.d(TAG, "Clearing dump log data...");
-			Process p = Runtime.getRuntime().exec("rm /data/log_other_mode/*_log");
+        try
+        {
+            Log.d(TAG, "Clearing dump log data...");
+            Process p = Runtime.getRuntime().exec("rm /data/log_other_mode/*_log");
             try
             {
                 p.waitFor();
@@ -219,24 +208,11 @@ public class UpdaterService extends Service
             {
                 e.printStackTrace();
             }
-		} catch (IOException e)
-		{
-			Log.d(TAG, "Clearing dump log data failed: " + e.getLocalizedMessage());
-		}
-	}
-
-	private static void clearDataLogsUnprivileged()
-	{
-		try
-		{
-			Log.d(TAG, "Clearing dump log data...");
-			Shell.runCommand(new CommandCapture(0, "rm /data/log_other_mode/*_log"));
-		} catch (IOException | TimeoutException e)
-		{
-			Log.d(TAG, "Clearing dump log data failed: " + e.getLocalizedMessage());
-		}
-	}
-
+        } catch (IOException e)
+        {
+            Log.d(TAG, "Clearing dump log data failed: " + e.getLocalizedMessage());
+        }
+    }
 
     @Override
     public IBinder onBind(Intent intent)

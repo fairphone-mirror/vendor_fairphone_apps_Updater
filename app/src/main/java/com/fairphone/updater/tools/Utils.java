@@ -44,10 +44,6 @@ import com.fairphone.updater.data.Store;
 import com.fairphone.updater.data.UpdaterData;
 import com.fairphone.updater.data.Version;
 import com.fairphone.updater.data.VersionParserHelper;
-import com.stericson.RootTools.RootTools;
-import com.stericson.RootTools.exceptions.RootDeniedException;
-import com.stericson.RootTools.execution.CommandCapture;
-import com.stericson.RootTools.execution.Shell;
 
 import java.io.DataOutputStream;
 import java.io.File;
@@ -251,60 +247,34 @@ public class Utils
     }
 
 	public static void copy(File src, File dst) throws IOException {
-		if (PrivilegeChecker.isPrivilegedApp()) {
-			copyPrivileged(src, dst);
-		} else {
-			copyUnprivileged(src, dst);
-		}
+        FileInputStream inStream = new FileInputStream(src);
+        FileOutputStream outStream = new FileOutputStream(dst);
+        FileChannel inChannel = inStream.getChannel();
+        FileChannel outChannel = outStream.getChannel();
+        inChannel.transferTo(0, inChannel.size(), outChannel);
+        inStream.close();
+        outStream.close();
 	}
-
-	private static void copyUnprivileged(File src, File dst) throws IOException {
-		if (RootTools.isAccessGiven()) {
-			RootTools.copyFile(src.getPath(), dst.getPath(), false, false);
-		} else {
-			throw new IOException("No root permissions granted.");
-		}
-	}
-
-	private static void copyPrivileged(File src, File dst) throws IOException {
-		FileInputStream inStream = new FileInputStream(src);
-		FileOutputStream outStream = new FileOutputStream(dst);
-		FileChannel inChannel = inStream.getChannel();
-		FileChannel outChannel = outStream.getChannel();
-		inChannel.transferTo(0, inChannel.size(), outChannel);
-		inStream.close();
-		outStream.close();
-    }
 
     public static void clearCache()
     {
-        if(PrivilegeChecker.isPrivilegedApp()) {
-            File f = Environment.getDownloadCacheDirectory();
-            File[] files = f.listFiles();
-            if (files != null) {
-                Log.d(TAG, "Size: " + files.length);
-                for (File file : files) {
-                    String filename = file.getName();
+         File f = Environment.getDownloadCacheDirectory();
+         File[] files = f.listFiles();
+         if (files != null) {
+             Log.d(TAG, "Size: " + files.length);
+             for (File file : files) {
+                 String filename = file.getName();
 
-                    if (filename.endsWith(".zip")) {
-                        final boolean delete = file.delete();
-                        if (delete) {
-                            Log.d(TAG, "Deleted file " + filename);
-                        } else {
-                            Log.d(TAG, "Failed to delete file " + filename);
-                        }
-                    }
-                }
-            }
-        } else {
-            if(RootTools.isAccessGiven()) {
-                try {
-                    Shell.runRootCommand(new CommandCapture(0, "rm -f *.zip"));
-                } catch (IOException | TimeoutException |RootDeniedException e) {
-                    Log.w(TAG, "Failed to clear cache: " + e.getLocalizedMessage());
-                }
-            }
-        }
+                  if (filename.endsWith(".zip")) {
+                     final boolean delete = file.delete();
+                     if (delete) {
+                         Log.d(TAG, "Deleted file " + filename);
+                     } else {
+                        Log.d(TAG, "Failed to delete file " + filename);
+                     }
+                 }
+             }
+         }
     }
 
     public static boolean hasUnifiedPartition(Resources resources)
@@ -475,14 +445,8 @@ public class Utils
 // --Commented out by Inspection STOP (06/02/2015 12:25)
 
     public static boolean fileExists(String otaPackagePath) {
-        boolean fileExists;
-        if(PrivilegeChecker.isPrivilegedApp()){
-            File f = new File(otaPackagePath);
-            fileExists = f.exists();
-        }else {
-            fileExists = RootTools.exists(otaPackagePath);
-        }
-        return fileExists;
+        File f = new File(otaPackagePath);
+        return f.exists();
     }
 
     private final static String[] SHELL_COMMANDS_ERASE_DATA = {
@@ -513,35 +477,15 @@ public class Utils
     public final static String SHELL_COMMAND_ERASE_DALVIK_CACHE = "rm -rf /data/dalvik-cache";
     public final static String SHELL_COMMAND_EXIT = "exit";
 
-    public static void clearGappsData() throws RootDeniedException, IOException, InterruptedException {
-
-        if (PrivilegeChecker.isPrivilegedApp()) {
-            Process p = Runtime.getRuntime().exec(SHELL_COMMAND_ERASE_DALVIK_CACHE);
-            DataOutputStream os = new DataOutputStream(p.getOutputStream());
-            for (String tmpCmd : SHELL_COMMANDS_ERASE_DATA) {
-                os.writeBytes(tmpCmd+"\n");
-            }
-            os.writeBytes(SHELL_COMMAND_EXIT+"\n");
-            os.flush();
-            p.waitFor();
-        }else {
-            if(RootTools.isAccessGiven()) {
-                try {
-                    Shell.runRootCommand(new CommandCapture(0, SHELL_COMMAND_ERASE_DALVIK_CACHE));
-                } catch (TimeoutException e) {
-                    e.printStackTrace();
-                }
-                for (String tmpCmd : SHELL_COMMANDS_ERASE_DATA) {
-                    try {
-                        Shell.runRootCommand(new CommandCapture(0, tmpCmd));
-                    } catch (TimeoutException e) {
-                        e.printStackTrace();
-                    }
-                }
-            }else{
-                throw new RootDeniedException("Root Denied");
-            }
+    public static void clearGappsData() throws IOException, InterruptedException {
+        Process p = Runtime.getRuntime().exec(SHELL_COMMAND_ERASE_DALVIK_CACHE);
+        DataOutputStream os = new DataOutputStream(p.getOutputStream());
+        for (String tmpCmd : SHELL_COMMANDS_ERASE_DATA) {
+            os.writeBytes(tmpCmd+"\n");
         }
+        os.writeBytes(SHELL_COMMAND_EXIT+"\n");
+        os.flush();
+        p.waitFor();
     }
 
     public static String getPath(final Context context, final Uri uri)
