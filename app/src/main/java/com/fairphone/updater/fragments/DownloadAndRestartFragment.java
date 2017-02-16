@@ -41,7 +41,6 @@ import com.fairphone.updater.tools.Utils;
 
 import java.io.File;
 import java.io.IOException;
-import java.util.concurrent.TimeoutException;
 
 @SuppressLint("ValidFragment")
 public class DownloadAndRestartFragment extends BaseFragment
@@ -601,7 +600,7 @@ public class DownloadAndRestartFragment extends BaseFragment
             Resources resources = getResources();
 
             // we don't have the lastest.xml so get back to initial state
-            File updateDir = new File(Environment.getExternalStorageDirectory() + resources.getString(R.string.updaterFolder));
+            File updateDir = new File(getContext().getApplicationContext().getExternalFilesDir(null).getAbsolutePath() + File.separator);
 
 	        final boolean notDeleted = !updateDir.delete();
 	        if(notDeleted) {
@@ -901,7 +900,7 @@ public class DownloadAndRestartFragment extends BaseFragment
         else
         {
             Resources resources = mainActivity.getResources();
-            path = Environment.getExternalStorageDirectory() + resources.getString(R.string.updaterFolder) + Utils.getFilenameFromDownloadableItem(item, mIsVersion);
+            path = getContext().getApplicationContext().getExternalFilesDir(null).getAbsolutePath() + File.separator + Utils.getFilenameFromDownloadableItem(item, mIsVersion);
         }
         return path;
     }
