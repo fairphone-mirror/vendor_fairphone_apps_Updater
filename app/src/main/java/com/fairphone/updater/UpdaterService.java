@@ -34,7 +34,6 @@ import android.database.Cursor;
 import android.net.ConnectivityManager;
 import android.net.Uri;
 import android.os.Build;
-import android.os.Environment;
 import android.os.Handler;
 import android.os.IBinder;
 import android.os.SystemClock;
@@ -63,7 +62,6 @@ import java.util.Collections;
 import java.util.HashSet;
 import java.util.Locale;
 import java.util.Set;
-import java.util.concurrent.TimeoutException;
 
 
 public class UpdaterService extends Service
@@ -395,13 +393,7 @@ public class UpdaterService extends Service
         try
         {
             request = new Request(Uri.parse(url));
-            final File externalStoragePublicDirectory = new File(Environment.getExternalStorageDirectory() + resources.getString(R.string.updaterFolder));
-	        final boolean notMkDirs = !externalStoragePublicDirectory.mkdirs();
-	        if(notMkDirs && !externalStoragePublicDirectory.exists()) {
-		        throw new Exception("Couldn't create updater dir structures.");
-	        }
-
-	        request.setDestinationInExternalPublicDir(resources.getString(R.string.updaterFolder), fileName);
+            request.setDestinationInExternalFilesDir(getApplicationContext(), null, fileName);
             request.setAllowedNetworkTypes(DownloadManager.Request.NETWORK_WIFI);
             request.setAllowedOverRoaming(false);
             request.setTitle(resources.getString(R.string.fairphone_update_message_title));
@@ -479,7 +471,7 @@ public class UpdaterService extends Service
 
     private static void copyConfigToData(Context context) throws IOException {
         Resources resources = context.getApplicationContext().getResources();
-        String targetPath = Environment.getExternalStorageDirectory() + resources.getString(R.string.updaterFolder);
+        String targetPath = context.getExternalFilesDir(null).getAbsolutePath() + File.separator;
         FileInputStream inStream = new FileInputStream(targetPath + resources.getString(R.string.configFilename) + resources.getString(R.string.config_xml));
         FileOutputStream outStream = context.openFileOutput(resources.getString(R.string.configFilename) + resources.getString(R.string.config_xml), MODE_PRIVATE);
         FileChannel inChannel = inStream.getChannel();
@@ -550,7 +542,7 @@ public class UpdaterService extends Service
 
         boolean retVal = false;
         Resources resources = context.getApplicationContext().getResources();
-        String targetPath = Environment.getExternalStorageDirectory() + resources.getString(R.string.updaterFolder);
+        String targetPath = context.getExternalFilesDir(null).getAbsolutePath() + File.separator;
 
         String filePath = targetPath + resources.getString(R.string.configFilename) + resources.getString(R.string.config_zip);
 
