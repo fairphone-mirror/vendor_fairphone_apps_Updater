@@ -9,7 +9,6 @@ import android.content.DialogInterface;
 import android.content.res.Resources;
 import android.net.Uri;
 import android.os.Bundle;
-import android.os.Environment;
 import android.support.v4.app.FragmentManager;
 import android.util.Log;
 import android.view.LayoutInflater;
@@ -30,7 +29,6 @@ import com.fairphone.updater.data.Version;
 import com.fairphone.updater.fragments.ConfirmationPopupDialog.ConfirmationPopupDialogListener;
 import com.fairphone.updater.tools.Utils;
 
-import java.io.File;
 import java.net.MalformedURLException;
 import java.net.URL;
 import java.util.Locale;
@@ -273,13 +271,7 @@ public class VersionDetailFragment extends BaseFragment
         try
         {
             request = new Request(Uri.parse(url));
-            final File externalStoragePublicDirectory = new File(Environment.getExternalStorageDirectory() + resources.getString(R.string.updaterFolder));
-	        final boolean notMkDirs = !externalStoragePublicDirectory.mkdirs();
-	        if(notMkDirs && !externalStoragePublicDirectory.exists()) {
-		        throw new Exception("Couldn't create updater dir structures.");
-	        }
-
-	        request.setDestinationInExternalPublicDir(resources.getString(R.string.updaterFolder), fileName);
+            request.setDestinationInExternalFilesDir(getContext().getApplicationContext(), null, fileName);
             request.setAllowedNetworkTypes(DownloadManager.Request.NETWORK_WIFI);
             request.setAllowedOverRoaming(false);
 
