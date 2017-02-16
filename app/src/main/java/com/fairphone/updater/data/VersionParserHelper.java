@@ -3,7 +3,6 @@ package com.fairphone.updater.data;
 import android.content.Context;
 import android.content.res.Resources;
 import android.os.Build;
-import android.os.Environment;
 import android.util.Log;
 
 import com.fairphone.updater.R;
@@ -146,7 +145,7 @@ public class VersionParserHelper {
     {
         Resources resources = context.getResources();
         String filePath =
-                Environment.getExternalStorageDirectory() + resources.getString(R.string.updaterFolder) + resources.getString(R.string.configFilename);
+                context.getExternalFilesDir(null).getAbsolutePath() + File.separator + resources.getString(R.string.configFilename);
 
         removeFile(filePath + resources.getString(R.string.config_zip));
         removeZipContents(context);
@@ -156,7 +155,7 @@ public class VersionParserHelper {
     {
         Resources resources = context.getResources();
         String filePath =
-                Environment.getExternalStorageDirectory() + resources.getString(R.string.updaterFolder) + resources.getString(R.string.configFilename);
+                context.getExternalFilesDir(null).getAbsolutePath() + File.separator + resources.getString(R.string.configFilename);
 
         removeFile(filePath + resources.getString(R.string.config_xml));
         removeFile(filePath + resources.getString(R.string.config_sig));

@@ -600,7 +600,7 @@ public class DownloadAndRestartFragment extends BaseFragment
             Resources resources = getResources();
 
             // we don't have the lastest.xml so get back to initial state
-            File updateDir = new File(Environment.getExternalStorageDirectory() + resources.getString(R.string.updaterFolder));
+            File updateDir = new File(getContext().getApplicationContext().getExternalFilesDir(null).getAbsolutePath() + File.separator);
 
 	        final boolean notDeleted = !updateDir.delete();
 	        if(notDeleted) {
