@@ -330,6 +330,7 @@ public class Utils
         if (item != null)
         {
             filename.append(type);
+            filename.append(item.getId());
         }
         filename.append(".zip");
         return filename;
