@@ -120,7 +120,7 @@ public class DownloadAndRestartFragment extends BaseFragment
             version = new Version();
             version.setName(resources.getString(R.string.install) + " " + zipName);
             version.setDownloadLink(mainActivity.getZipFilePath());
-            version.setId(null);
+            version.setId(Version.ZIP_INSTALL_VERSION);
         } else
         {
             version = mainActivity.getSelectedVersion();
