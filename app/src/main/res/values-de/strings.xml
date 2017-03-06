@@ -23,10 +23,6 @@
     <string name="google_apps_disclaimer_agree">Ich akzeptiere</string>
     <string name="google_apps_disclaimer_description">Für das vollkommene mobile Android- und Google-Erlebnis, wie z. B. Google app store, benötigt dein Handy zusätzlichen Inhalt und eine Extra-Software. Leider können wir weder diesen Inhalt vorinstallieren noch können wir ihn direkt zur Verfügung stellen, da Fairphone noch keine Lizenz für diesen besitzt. Wir verhandeln aber im Moment mit dem Inhaltseigentümer, um diese Lizenz zu erhalten.\nTippe erneut unten auf « Ich akzeptiere », um diesen Inhalt von einer externen sicheren Quelle herunterzuladen. Du installierst diesen Inhalt auf deine eigene Verantwortung.\nWenn du nicht zustimmst, wird dein Handy natürlich immer noch mit den grundlegenden Android-Apps arbeiten, aber du wirst einige Dienste von Google nicht benutzen können.</string>
     <string name="google_apps_disclaimer_title">Installiere Google Apps</string>
-    <string name="google_apps_initial_title">Installiere\nGoogle Apps</string>
-    <string name="google_apps_installer_name">Google Apps-Installer</string>
-    <string name="google_apps_re_install_description">Entferne das oder\nklicke um zu reinstallieren</string>
-    <string name="google_apps_re_install_title">Google Apps wurden installiert</string>
     <string name="important_notice">Wichtige Information.</string>
     <string name="important_notice_message">Es ist wichtig, dass du dir bewusst bist: die Installation von einem anderen Betriebssystem kann deine Nutzer Erfahrung beeinflussen.</string>
     <string name="install">Installiere</string>

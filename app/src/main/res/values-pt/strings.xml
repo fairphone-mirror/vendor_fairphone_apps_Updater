@@ -23,10 +23,6 @@
     <string name="google_apps_disclaimer_agree">Concordo</string>
     <string name="google_apps_disclaimer_description">Para ter acesso à experiência Android e Google completa com a app store, o seu telefone precisa de conteúdo e software adicional. Infelizmente, como a Fairphone ainda não tem a licença necessária, não podemos pré-instalar este conteúdo, nem o podemos providenciar directamente. Estamos a trabalhar com o proprietário dos conteúdos para alterar isto.\nEscolha « Concordo » de seguida para descarregar o conteúdo de uma fonte externa segura. A instalação deste conteúdo é da sua responsabilidade.\nSe não concordar, o seu telefone continua a trabalhar com aplicações de Android básicas, mas irá perder alguns serviços Google.</string>
     <string name="google_apps_disclaimer_title">Instalar Google Apps</string>
-    <string name="google_apps_initial_title">Instalar\nGoogle Apps</string>
-    <string name="google_apps_installer_name">Instalador Google Apps</string>
-    <string name="google_apps_re_install_description">Remova isto ou\npressione para reinstalar</string>
-    <string name="google_apps_re_install_title">Google Apps instalado</string>
     <string name="important_notice">Aviso Importante</string>
     <string name="important_notice_message">É importante relembrar que a instalação de diferentes Sistemas Operativos pode alterar a experiência de utilização.</string>
     <string name="install">Instalar</string>
