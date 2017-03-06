@@ -120,9 +120,6 @@ public class UpdaterService extends Service
             downloadConfigFile(intent != null && intent.getBooleanExtra(EXTRA_FORCE_CONFIG_FILE_DOWNLOAD, false));
         }
 
-        // setup the gapps installer
-        GappsInstallerHelper.checkGappsAreInstalled(getApplicationContext());
-
         runInstallationDisclaimer(getApplicationContext());
 
         return Service.START_STICKY;
