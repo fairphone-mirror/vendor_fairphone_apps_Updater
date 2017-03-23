@@ -28,7 +28,7 @@
     <string name="install">Installation</string>
     <string name="install_update">Installer la mise à jour</string>
     <string name="installed">Installé</string>
-    <string name="invalid_md5_download_message">Fichier téléchargé incorrect : MD5 incorrect</string>
+    <string name="invalid_md5_download_message">Fichier téléchargé incorrect : MD5 incorrect.</string>
     <string name="invalid_signature_download_message">Fichier téléchargé incorrect : Signature incorrecte</string>
     <string name="latest_version">Dernière version</string>
     <string name="new_os">Nouveau système d’exploitation</string>
@@ -36,7 +36,7 @@
     <string name="no_space_available_sd_card_message">Pas d\'espace disponible sur la carte SD.</string>
     <string name="additional_download">Autre téléchargement</string>
     <string name="older_version_os_install_confirmation">Êtes-vous certain de vouloir continuer ?</string>
-    <string name="older_version_os_install_confirmation_checkbox">Je comprends et j\'accepte toutes les implications de cette installation.</string>
+    <string name="older_version_os_install_confirmation_checkbox">Je comprends et j\'accepte toutes les implications de cette installation</string>
     <string name="additional_downloads">Autre(s) téléchargement(s)</string>
     <string name="os_update_has_started_message">La mise à jour a démarré. Selon la vitesse de votre connexion réseau, cette opération peut prendre un certain temps.</string>
     <string name="other_os_options">Passer en mode avancé</string>
@@ -68,11 +68,20 @@
     <string name="reboot_failed">Erreur du redémarrage en mode restauration</string>
     <string name="wifi_discaimer_message_startup">Vous devez vous connecter à un réseau Wi-Fi pour vérifier l\'existence de mises à jour ou installer le logiciel.</string>
     <string name="appStoreReinstall">Réinstaller la boutique d\'applications</string>
-    <string name="app_store">App Stores</string>
+    <string name="app_store"/>
     <string name="got_it">OK</string>
     <string name="connect_to_wifi">Merci de vous connecter à un réseau Wi-Fi</string>
     <string name="charge_battery">Chargez votre batterie à au moins 40%</string>
     <string name="connect_to_internet">Assurez-vous d\'être connecté à internet</string>
 
 <string name="unprivileged_message">Doit faire partie du système</string>
-    </resources>
+    <string name="app_full_name"/>
+    <string name="beta_mode"/>
+    <string name="ok">OK</string>
+    <string name="cancel">Annuler</string>
+    <string name="settings">Paramètres</string>
+    <string name="dialog_missing_permission">Autorisation requise</string>
+    <string name="grant_permission_in_settings">Veuillez vérifier les paramètres relatifs aux autorisations.</string>
+    <string name="read_external_storage_permissions_rationale">L\'autorisation d\'accès au stockage est nécessaire pour installer la mise à jour.</string>
+
+</resources>
