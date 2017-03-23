@@ -1,6 +1,5 @@
 package com.fairphone.updater.fragments;
 
-import android.app.Activity;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.support.v4.app.Fragment;
@@ -13,18 +12,18 @@ public class BaseFragment extends Fragment
     SharedPreferences mSharedPreferences;
 
     @Override
-    public void onAttach(Activity activity)
+    public void onAttach(Context context)
     {
-        super.onAttach(activity);
+        super.onAttach(context);
         try
         {
-            mainActivity = (FairphoneUpdater) activity;
+            mainActivity = (FairphoneUpdater) context;
             
             mSharedPreferences = mainActivity.getSharedPreferences(FairphoneUpdater.FAIRPHONE_UPDATER_PREFERENCES, Context.MODE_PRIVATE);
 
         } catch (ClassCastException e)
         {
-            throw new ClassCastException(activity + " must implement " + FairphoneUpdater.class.getName() + ": " + e.getLocalizedMessage());
+            throw new ClassCastException(context + " must implement " + FairphoneUpdater.class.getName() + ": " + e.getLocalizedMessage());
         }
     }
 }
