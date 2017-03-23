@@ -1,16 +1,16 @@
 <resources xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <style name="AppTheme" parent="android:Theme.Holo.Light">
-        <item name="android:windowNoTitle">true</item>
+    <style name="AppTheme" parent="Theme.AppCompat.Light">
+        <item name="windowNoTitle">true</item>
         <item name="android:windowFullscreen">false</item>
-        <item name="android:buttonStyle">@style/Button</item>
-        <item name="android:progressBarStyle">@style/ProgressBar</item>
-        <item name="android:checkboxStyle">@style/CheckBox</item>
-        <item name="android:alertDialogTheme">@style/AlertDialog</item>
+        <item name="buttonStyle">@style/Button</item>
+        <item name="progressBarStyle">@style/ProgressBar</item>
+        <item name="checkboxStyle">@style/CheckBox</item>
+        <item name="alertDialogTheme">@style/AlertDialog</item>
     </style>
 
     <!-- ALERT DIALOG -->
-    <style name="AlertDialog" parent="android:Theme.Holo.Light">
+    <style name="AlertDialog" parent="Theme.AppCompat.Light">
         <item name="android:windowFrame">@color/transparent</item>
         <item name="android:windowBackground">@color/transparent</item>
         <item name="android:windowTitleStyle">@style/DialogTitleText</item>
@@ -20,12 +20,12 @@
         <item name="android:textAppearanceMedium">@style/DialogContentText</item>
         <item name="android:textAppearanceInverse">@style/DialogContentText</item>
         <!-- <item name="android:buttonBarStyle">@style/DialogButtonBar</item> -->
-        <item name="android:buttonBarButtonStyle">@style/DialogButtonSmall</item>
+        <item name="buttonBarButtonStyle">@style/DialogButtonSmall</item>
     </style>
 
     <style name="DialogTitleText" parent="@style/TextLight24BlueDark">
         <item name="android:gravity">center</item>
-        <item name="android:textAllCaps">true</item>
+        <item name="textAllCaps">true</item>
     </style>
 
     <style name="DialogContentText" parent="@style/TextRegular16BlueDark">
@@ -34,14 +34,14 @@
         <item name="android:paddingBottom">20dp</item>
     </style>
 
-    <style name="DialogButtonSmall" parent="@android:style/Widget.Holo.Light.ActionButton">
+    <style name="DialogButtonSmall" parent="Widget.AppCompat.Light.ActionButton">
         <item name="android:textSize">14sp</item>
         <item name="android:fontFamily">sans-serif-light</item>
-        <item name="android:textAllCaps">true</item>
+        <item name="textAllCaps">true</item>
     </style>
 
     <!-- CHECK BOX -->
-    <style name="CheckBox" parent="@android:style/Widget.CompoundButton.CheckBox">
+    <style name="CheckBox" parent="Widget.AppCompat.CompoundButton.CheckBox">
         <item name="android:button">@drawable/checkbox_button_grey</item>
         <item name="android:textColor">@color/grey</item>
         <item name="android:fontFamily">sans-serif</item>
@@ -66,7 +66,7 @@
     </style>
 
     <!-- PROGRESS BAR -->
-    <style name="ProgressBar" parent="@android:style/Widget.ProgressBar">
+    <style name="ProgressBar" parent="Widget.AppCompat.ProgressBar">
         <item name="android:indeterminate">false</item>
         <item name="android:indeterminateOnly">false</item>
         <item name="android:progressDrawable">@drawable/progress_bar_background</item>
@@ -75,7 +75,7 @@
     </style>
 
     <!-- BUTTONS -->
-    <style name="Button" parent="@android:style/Widget.Button">
+    <style name="Button" parent="Widget.AppCompat.Button">
         <item name="android:background">@drawable/button_grey_background</item>
         <item name="android:textColor">@color/white</item>
         <item name="android:textSize">24sp</item>
@@ -85,7 +85,7 @@
         <item name="android:paddingLeft">15dp</item>
         <item name="android:gravity">center</item>
         <item name="android:fontFamily">sans-serif-medium</item>
-        <item name="android:textAllCaps">true</item>
+        <item name="textAllCaps">true</item>
     </style>
 
     <style name="ButtonBlue" parent="@style/Button">
@@ -133,14 +133,14 @@
         <item name="android:textColor">@color/button_white_green_text</item>
     </style>
 
-    <style name="ButtonSmall" parent="@android:style/Widget.Button">
+    <style name="ButtonSmall" parent="Widget.AppCompat.Button">
         <item name="android:background">@drawable/button_grey_background</item>
         <item name="android:textColor">@color/white</item>
         <item name="android:textSize">16sp</item>
         <item name="android:padding">15dp</item>
         <item name="android:gravity">center</item>
         <item name="android:fontFamily">sans-serif</item>
-        <item name="android:textAllCaps">true</item>
+        <item name="textAllCaps">true</item>
     </style>
 
     <style name="ButtonSmallBlueDark" parent="@style/ButtonSmall">
@@ -178,7 +178,7 @@
         <item name="android:textColor">@color/white</item>
     </style>
 
-    <style name="ButtonText" parent="@android:style/Widget.Button">
+    <style name="ButtonText" parent="Widget.AppCompat.Button">
         <item name="android:background">@color/transparent</item>
         <item name="android:textColor">@color/button_text_grey_text</item>
         <item name="android:textSize">16sp</item>
@@ -202,7 +202,7 @@
         <item name="android:textColor">@color/button_text_white_text</item>
     </style>
 
-    <style name="ButtonTextBackground" parent="@android:style/Widget.Button">
+    <style name="ButtonTextBackground" parent="Widget.AppCompat.Button">
         <item name="android:background">@drawable/button_blue_text_background</item>
         <item name="android:textColor">@color/blue</item>
         <item name="android:textSize">16sp</item>

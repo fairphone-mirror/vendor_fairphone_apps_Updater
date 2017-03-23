@@ -1,7 +1,7 @@
 <resources xmlns:android="http://schemas.android.com/apk/res/android">
 
     <!-- BUTTONS -->
-    <style name="Button" parent="@android:style/Widget.Button">
+    <style name="Button" parent="Widget.AppCompat.Button">
         <item name="android:background">@drawable/button_grey_background</item>
         <item name="android:textColor">@color/white</item>
         <item name="android:textSize">20sp</item>
@@ -11,7 +11,7 @@
         <item name="android:paddingLeft">15dp</item>
         <item name="android:gravity">center</item>
         <item name="android:fontFamily">sans-serif-medium</item>
-        <item name="android:textAllCaps">true</item>
+        <item name="textAllCaps">true</item>
     </style>
 
     <!-- TEXT REGULAR -->
