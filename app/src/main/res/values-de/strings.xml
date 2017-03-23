@@ -23,17 +23,17 @@
     <string name="google_apps_disclaimer_agree">Ich akzeptiere</string>
     <string name="google_apps_disclaimer_description">Für das vollkommene mobile Android- und Google-Erlebnis, wie z. B. Google app store, benötigt dein Handy zusätzlichen Inhalt und eine Extra-Software. Leider können wir weder diesen Inhalt vorinstallieren noch können wir ihn direkt zur Verfügung stellen, da Fairphone noch keine Lizenz für diesen besitzt. Wir verhandeln aber im Moment mit dem Inhaltseigentümer, um diese Lizenz zu erhalten.\nTippe erneut unten auf « Ich akzeptiere », um diesen Inhalt von einer externen sicheren Quelle herunterzuladen. Du installierst diesen Inhalt auf deine eigene Verantwortung.\nWenn du nicht zustimmst, wird dein Handy natürlich immer noch mit den grundlegenden Android-Apps arbeiten, aber du wirst einige Dienste von Google nicht benutzen können.</string>
     <string name="google_apps_disclaimer_title">Installiere Google Apps</string>
-    <string name="important_notice">Wichtige Information.</string>
+    <string name="important_notice">Wichtige Information</string>
     <string name="important_notice_message">Es ist wichtig, dass du dir bewusst bist: die Installation von einem anderen Betriebssystem kann deine Nutzer Erfahrung beeinflussen.</string>
     <string name="install">Installiere</string>
     <string name="install_update">Installier Update</string>
     <string name="installed">Installiert</string>
-    <string name="invalid_md5_download_message">Ungültige Datei runtergeladen: Falsche MD5</string>
+    <string name="invalid_md5_download_message">Ungültige Datei runtergeladen: Falsche MD5.</string>
     <string name="invalid_signature_download_message">Ungültige Datei runtergeladen: Falsche Signatur</string>
     <string name="latest_version">Aktuelle Version</string>
     <string name="new_os">Neues Betriebssystem</string>
-    <string name="no_space_available_cache_message">Kein Platz verfügbar im Cache</string>
-    <string name="no_space_available_sd_card_message">Kein Platz verfügbar auf der SD Karte</string>
+    <string name="no_space_available_cache_message">Kein Platz verfügbar im Cache.</string>
+    <string name="no_space_available_sd_card_message">Kein Platz verfügbar auf der SD Karte.</string>
     <string name="additional_download">Weiterer Download</string>
     <string name="older_version_os_install_confirmation">Bist du sicher, dass du weitermachen willst?</string>
     <string name="older_version_os_install_confirmation_checkbox">Ich kenne und verstehe alle Konsequenzen dieser Installation</string>
@@ -75,4 +75,11 @@
     <string name="connect_to_internet">Stelle sicher, dass eine Internetverbindung besteht</string>
 
 <string name="unprivileged_message">Diese App funktioniert ausschliesslich als System App</string>
-    </resources>
+    <string name="ok">OK</string>
+    <string name="cancel">Stornieren</string>
+    <string name="settings">Einstellungen</string>
+    <string name="dialog_missing_permission">Berechtigungen</string>
+    <string name="grant_permission_in_settings"/>
+    <string name="read_external_storage_permissions_rationale"/>
+
+</resources>
