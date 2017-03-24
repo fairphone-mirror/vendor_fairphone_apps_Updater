@@ -20,9 +20,17 @@ RES_DIR := app/src/main/res
 
 LOCAL_MODULE_TAGS := optional
 
-LOCAL_STATIC_JAVA_LIBRARIES := android-common android-support-v4 fpucrashlytics
+LOCAL_STATIC_JAVA_LIBRARIES := android-common \
+                               android-support-v4 \
+                               android-support-v7-appcompat \
+                               fpucrashlytics
 
-LOCAL_RESOURCE_DIR := $(addprefix $(LOCAL_PATH)/, $(RES_DIR))
+LOCAL_AAPT_FLAGS := --auto-add-overlay
+LOCAL_AAPT_FLAGS += --extra-packages android.support.v7.appcompat
+
+LOCAL_RESOURCE_DIR := frameworks/support/v7/appcompat/res \
+                      $(addprefix $(LOCAL_PATH)/, $(RES_DIR))
+
 LOCAL_SRC_FILES := $(call all-java-files-under, app/src/main/java) $(call all-renderscript-files-under, app/src/main/java)
 #LOCAL_SDK_VERSION := current
 
