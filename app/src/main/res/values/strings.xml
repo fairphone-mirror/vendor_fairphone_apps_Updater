@@ -3,6 +3,7 @@
 
     <string name="app_name">Updater</string>
     <string name="app_full_name">Fairphone Updater</string>
+    <string name="app_package" translatable="false">com.fairphone.updater</string>
     <string name="fairphone">Fairphone</string>
     <string name="android">Android</string>
     <string name="updater_service">Updater Service</string>
@@ -76,5 +77,11 @@
     <string name="got_it">Got it</string>
     <string name="beta_mode">beta mode</string>
     <string name="connect_to_internet">Make sure you\'re connected to the internet</string>
+    <string name="ok">OK</string>
+    <string name="cancel">Cancel</string>
+    <string name="settings">Settings</string>
+    <string name="dialog_missing_permission">Permission required</string>
+    <string name="grant_permission_in_settings">Please grant the permission in the app settings.</string>
+    <string name="read_external_storage_permissions_rationale">The read external storage permission needs to be allowed order to install the update file.</string>
 
 </resources>

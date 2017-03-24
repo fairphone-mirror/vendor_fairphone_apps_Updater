@@ -1,5 +1,9 @@
 package com.fairphone.updater;
 
+import android.Manifest;
+import android.content.pm.PackageManager;
+import android.support.annotation.NonNull;
+import android.support.v4.app.ActivityCompat;
 import android.support.v7.app.AlertDialog;
 import android.content.DialogInterface;
 import android.content.Intent;
@@ -115,6 +119,23 @@ public class FairphoneUpdater extends AppCompatActivity
     {
         MAIN_FAIRPHONE, MAIN_ANDROID, MAIN_APP_STORE, FAIRPHONE, ANDROID, OTHER_OS, APP_STORE
     }
+
+    private static final int MISSING_PERMISSIONS_REQUEST_CODE = 0xCAFE;
+
+    private final DialogInterface.OnClickListener mAskPermissionListener = new DialogInterface.OnClickListener() {
+        @Override
+        public void onClick(DialogInterface dialog, int which) {
+            askForPermission();
+        }
+    };
+    private final DialogInterface.OnClickListener mOpenAppSettingsListener = new DialogInterface.OnClickListener() {
+        @Override
+        public void onClick(DialogInterface dialog, int which) {
+            final Intent intent = new Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS);
+            intent.setData(Uri.parse("package:" + getString(R.string.app_package)));
+            FairphoneUpdater.this.startActivity(intent);
+        }
+    };
 
     @Override
     protected void onCreate(Bundle savedInstanceState)
@@ -817,11 +838,22 @@ public class FairphoneUpdater extends AppCompatActivity
                     }
                     break;
                 case Intent.ACTION_VIEW:
-                    Uri data = intent.getData();
-                    if(data != null)
+                    Uri uri = intent.getData();
+                    if(uri != null)
                     {
+                        if ("file".equalsIgnoreCase(uri.getScheme())) {
+                            mZipPath = uri.getPath();
+                            updateStatePreference(UpdaterState.ZIP_INSTALL);
 
-                        String zipPath = Utils.getPath(this, data);
+                            if (ActivityCompat.checkSelfPermission(this, Manifest.permission.READ_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
+                                if (ActivityCompat.shouldShowRequestPermissionRationale(this, Manifest.permission.READ_EXTERNAL_STORAGE)) {
+                                    displayPermissionsRationale(true);
+                                } else {
+                                    askForPermission();
+                                }
+                            }
+                        }
+                        String zipPath = Utils.getPath(this, uri);
                         if(!TextUtils.isEmpty(zipPath)) {
                             mZipPath = zipPath;
                             updateStatePreference(UpdaterState.ZIP_INSTALL);
@@ -986,5 +1018,47 @@ public class FairphoneUpdater extends AppCompatActivity
     public String getPreferenceOtaDownloadUrl()
     {
         return mSharedPreferences.getString(FairphoneUpdater.PREFERENCE_OTA_DOWNLOAD_URL, getResources().getString(R.string.downloadUrl));
+    }
+
+    private void askForPermission() {
+        ActivityCompat.requestPermissions(this, new String[]{Manifest.permission.READ_EXTERNAL_STORAGE}, MISSING_PERMISSIONS_REQUEST_CODE);
+    }
+
+    /**
+     * Callback received when a permission(s) request has been completed.
+     */
+    @Override
+    public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions,
+                                           @NonNull int[] grantResults) {
+        if (requestCode == MISSING_PERMISSIONS_REQUEST_CODE) {
+            if (grantResults.length == 1 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+
+            } else {
+                displayPermissionsRationale(ActivityCompat.shouldShowRequestPermissionRationale(this, permissions[0]));
+            }
+        } else {
+            super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        }
+    }
+
+    private void displayPermissionsRationale(boolean canAsk) {
+        final AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        builder.setTitle(R.string.dialog_missing_permission)
+                .setNegativeButton(R.string.cancel, new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+                        finish();
+                    }
+                });
+
+        if (canAsk) {
+            builder.setMessage(getString(R.string.read_external_storage_permissions_rationale));
+            builder.setPositiveButton(R.string.ok, mAskPermissionListener);
+        } else {
+            builder.setMessage(getString(R.string.read_external_storage_permissions_rationale) + " " + getString(R.string.grant_permission_in_settings));
+            builder.setPositiveButton(R.string.settings, mOpenAppSettingsListener);
+        }
+
+        builder.show();
     }
 }
