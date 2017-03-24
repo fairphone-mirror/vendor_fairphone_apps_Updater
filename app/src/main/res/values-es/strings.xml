@@ -1,22 +1,22 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <resources>
 
-    <string name="app_name">Updater</string>
-    <string name="fairphone">Fairphone</string>
+    <string name="app_name"/>
+    <string name="fairphone"/>
     <string name="android">Android</string>
-    <string name="updater_service">Updater Service</string>
+    <string name="updater_service"/>
     <string name="a_different_os_from_the_current">un sistema operativo distinto al actual.</string>
     <string name="an_older_version_of_os">una versión anterior a la actual.</string>
-    <string name="android_os">Stock Android</string>
+    <string name="android_os"/>
     <string name="config_file_download_link_error_message">Error de descarga del archivo config. Link usado:</string>
-    <string name="dev_mode_message">Modo para desarrolladores activado para esta sesión.</string>
+    <string name="dev_mode_message">Modo para desarrolladores activado para esta sesión</string>
     <string name="device_not_supported_message">Dispositivo incompatible</string>
     <string name="download_complete">Descarga completa</string>
     <string name="download_started">Descarga iniciada</string>
-    <string name="erase_all_data_warning_message">Esta actualización borrará todos tus datos</string>
+    <string name="erase_all_data_warning_message">Esta actualización borrará todos tus datos.</string>
     <string name="erase_all_partitions_warning_message">Esta actualización borrará todos tus datos. Deseas continuar?</string>
     <string name="error_downloading">Error de descarga</string>
-    <string name="fairphone_os">Android for Fairphone</string>
+    <string name="fairphone_os"/>
     <string name="fairphone_update_message">Nueva actualización de sistema Fairphone disponible</string>
     <string name="fairphone_update_message_title">Comprobando actualizaciones</string>
     <string name="go_ahead_and_install_it">Instalar</string>
@@ -29,14 +29,14 @@
     <string name="install_update">Instalar actualización</string>
     <string name="installed">Instalado</string>
     <string name="invalid_md5_download_message">El archivo descargado es inválido: MD5 equivocado.</string>
-    <string name="invalid_signature_download_message">El archivo descargado es inválido: Firma equivocada.</string>
+    <string name="invalid_signature_download_message">El archivo descargado es inválido: Firma equivocada</string>
     <string name="latest_version">Última versión</string>
     <string name="new_os">Nuevo sistema operativo</string>
     <string name="no_space_available_cache_message">No hay espacio disponible en /cache.</string>
     <string name="no_space_available_sd_card_message">No hay espacio disponible en la tarjeta SD.</string>
     <string name="additional_download">Descarga adicional</string>
     <string name="older_version_os_install_confirmation">¿Seguro que deseas continuar?</string>
-    <string name="older_version_os_install_confirmation_checkbox">Comprendo y acepto las consecuencias de esta instalación.</string>
+    <string name="older_version_os_install_confirmation_checkbox">Comprendo y acepto las consecuencias de esta instalación</string>
     <string name="additional_downloads">Descarga(s) adicionales</string>
     <string name="os_update_has_started_message">Actualización en proceso. Puede tardar unos minutos dependiendo de la velocidad de tu red.</string>
     <string name="other_os_options">Accede al modo avanzado</string>
@@ -52,7 +52,7 @@
     <string name="wifi_discaimer_message">El archivo que estás intentando descargar es demasiado grande para conexiones móviles. Por favor, conéctate a un punto Wi-Fi e inténtalo de nuevo.</string>
     <string name="your_are_about_to_install">Estás a punto de instalar</string>
     <string name="your_current_os_version">La versión actual de tu sistema operativo</string>
-    <string name="your_os_is_up_to_date">Tu sistema operativo está actualizado.</string>
+    <string name="your_os_is_up_to_date">Tu sistema operativo está actualizado</string>
     <string name="fairphone_os_info">El sistema operativo Fairphone para Android tiene algunas modificaciones y adiciones como el widget Peace of Mind, el menu lateral y el widget con tus aplicaciones recientemente o más usadas.\n\nTe recomendamos instalar Fairphone Android en tu teléfono para tener la mejor experiencia de usuario.</string>
     <string name="android_os_info">Stock Android es la versión pura de Android sin modificaciones hechas por Fairphone.</string>
     <string name="about">acerca de</string>
@@ -68,11 +68,20 @@
     <string name="reboot_failed">Error al intentar reiniciar en modo de recuperación</string>
     <string name="wifi_discaimer_message_startup">Debes conectarte a un punto Wi-Fi para comprobar si existen nuevas actualizaciones o para instalar software.</string>
     <string name="appStoreReinstall">Reinstalar la tienda de aplicaciones (app store)</string>
-    <string name="app_store">App Stores</string>
+    <string name="app_store"/>
     <string name="got_it">Lo entiendo</string>
     <string name="connect_to_wifi">Conéctate a la red Wi-Fi</string>
     <string name="charge_battery">Asegúrate de que tu batería está cargada al menos un 40%</string>
     <string name="connect_to_internet">Asegúrate de que tienes conexión a internet</string>
 
 <string name="unprivileged_message">Este app solamente funciona como uno app de sistema</string>
+    <string name="ok">OK</string>
+    <string name="settings">Ajustes</string>
+    <string name="dialog_missing_permission">Permiso requerido</string>
+    <string name="cancel">Anular</string>
+    <string name="read_external_storage_permissions_rationale">Es necesario el permiso de almacenamiento para instalar el archivo de actualización.</string>
+
+<string name="grant_permission_in_settings">Por favor garantir el permiso de la configuración del app.</string>
+    <string name="app_full_name"/>
+    <string name="beta_mode"/>
     </resources>
