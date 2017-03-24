@@ -5,8 +5,8 @@
     <string name="fairphone">Fairphone</string>
     <string name="android">Android</string>
     <string name="updater_service">Updater Service</string>
-    <string name="a_different_os_from_the_current">een ander besturingssysteem dan je huidige</string>
-    <string name="an_older_version_of_os">een oudere versie van je huidige besturingssysteem</string>
+    <string name="a_different_os_from_the_current">een ander besturingssysteem dan je huidige.</string>
+    <string name="an_older_version_of_os">een oudere versie van je huidige besturingssysteem.</string>
     <string name="android_os">Stock Android</string>
     <string name="config_file_download_link_error_message">Fout tijdens downloaden configuratiebestand. Gebruikte link:</string>
     <string name="dev_mode_message">Ontwikkelaarsmodus aangezet voor deze sessie</string>
@@ -28,12 +28,12 @@
     <string name="install">Installeer</string>
     <string name="install_update">Installeer update</string>
     <string name="installed">Geïnstalleerd</string>
-    <string name="invalid_md5_download_message">Ongeldig bestand gedownload: verkeerde MD5</string>
+    <string name="invalid_md5_download_message">Ongeldig bestand gedownload: verkeerde MD5.</string>
     <string name="invalid_signature_download_message">Ongeldig bestand gedownload: foutieve handtekening</string>
     <string name="latest_version">Laatste versie</string>
     <string name="new_os">Nieuw besturingssysteem</string>
-    <string name="no_space_available_cache_message">Geen ruimte beschikbaar in /cache</string>
-    <string name="no_space_available_sd_card_message">Geen ruimte beschikbaar op de SD kaart</string>
+    <string name="no_space_available_cache_message">Geen ruimte beschikbaar in /cache.</string>
+    <string name="no_space_available_sd_card_message">Geen ruimte beschikbaar op de SD kaart.</string>
     <string name="additional_download">Overige download</string>
     <string name="older_version_os_install_confirmation">Weet je zeker dat je wilt doorgaan?</string>
     <string name="older_version_os_install_confirmation_checkbox">Ik ken en begrijp alle implicaties van het uitvoeren van deze installatie</string>
@@ -68,11 +68,20 @@
     <string name="reboot_failed">Fout bij herstarten van recovery</string>
     <string name="wifi_discaimer_message_startup">Je dient verbonden te zijn met een Wi-Fi netwerk voor het controleren op updates en het installeren van software.</string>
     <string name="appStoreReinstall">Herinstalleer de app store</string>
-    <string name="app_store">App Stores</string>
+    <string name="app_store"/>
     <string name="got_it">Ik snap het</string>
     <string name="connect_to_wifi">Maak verbinding met een Wi-Fi netwerk</string>
     <string name="charge_battery">Zorg ervoor dat je batterij minstens 40% opgeladen is</string>
     <string name="connect_to_internet">Zorg ervoor dat je bent verbonden met het internet</string>
 
 <string name="unprivileged_message">Deze app werkt enkel als een systeem app</string>
+    <string name="ok">OK</string>
+    <string name="cancel">Annuleer</string>
+    <string name="settings">Instellingen</string>
+    <string name="dialog_missing_permission">App-machtiging nodig</string>
+    <string name="grant_permission_in_settings">Gelieve de machtiging toestaan in de app instellingen.</string>
+    <string name="read_external_storage_permissions_rationale">De opslagruimte machtiging dient te worden toegestaan om de update te installeren.</string>
+
+<string name="app_full_name"/>
+    <string name="beta_mode"></string>
     </resources>

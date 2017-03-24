@@ -1,10 +1,10 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <resources>
 
-    <string name="app_name">Updater</string>
-    <string name="fairphone">Fairphone</string>
+    <string name="app_name"/>
+    <string name="fairphone"/>
     <string name="android">Android</string>
-    <string name="updater_service">Updater Service</string>
+    <string name="updater_service"/>
     <string name="a_different_os_from_the_current">ein anderes Betriebssystem als das aktuelle.</string>
     <string name="an_older_version_of_os">eine ältere Version von deinem aktuellen Betriebssytem.</string>
     <string name="android_os">Stock Android</string>
@@ -23,17 +23,17 @@
     <string name="google_apps_disclaimer_agree">Ich akzeptiere</string>
     <string name="google_apps_disclaimer_description">Für das vollkommene mobile Android- und Google-Erlebnis, wie z. B. Google app store, benötigt dein Handy zusätzlichen Inhalt und eine Extra-Software. Leider können wir weder diesen Inhalt vorinstallieren noch können wir ihn direkt zur Verfügung stellen, da Fairphone noch keine Lizenz für diesen besitzt. Wir verhandeln aber im Moment mit dem Inhaltseigentümer, um diese Lizenz zu erhalten.\nTippe erneut unten auf « Ich akzeptiere », um diesen Inhalt von einer externen sicheren Quelle herunterzuladen. Du installierst diesen Inhalt auf deine eigene Verantwortung.\nWenn du nicht zustimmst, wird dein Handy natürlich immer noch mit den grundlegenden Android-Apps arbeiten, aber du wirst einige Dienste von Google nicht benutzen können.</string>
     <string name="google_apps_disclaimer_title">Installiere Google Apps</string>
-    <string name="important_notice">Wichtige Information.</string>
+    <string name="important_notice">Wichtige Information</string>
     <string name="important_notice_message">Es ist wichtig, dass du dir bewusst bist: die Installation von einem anderen Betriebssystem kann deine Nutzer Erfahrung beeinflussen.</string>
     <string name="install">Installiere</string>
     <string name="install_update">Installier Update</string>
     <string name="installed">Installiert</string>
-    <string name="invalid_md5_download_message">Ungültige Datei runtergeladen: Falsche MD5</string>
+    <string name="invalid_md5_download_message">Ungültige Datei runtergeladen: Falsche MD5.</string>
     <string name="invalid_signature_download_message">Ungültige Datei runtergeladen: Falsche Signatur</string>
     <string name="latest_version">Aktuelle Version</string>
     <string name="new_os">Neues Betriebssystem</string>
-    <string name="no_space_available_cache_message">Kein Platz verfügbar im Cache</string>
-    <string name="no_space_available_sd_card_message">Kein Platz verfügbar auf der SD Karte</string>
+    <string name="no_space_available_cache_message">Kein Platz verfügbar im Cache.</string>
+    <string name="no_space_available_sd_card_message">Kein Platz verfügbar auf der SD Karte.</string>
     <string name="additional_download">Weiterer Download</string>
     <string name="older_version_os_install_confirmation">Bist du sicher, dass du weitermachen willst?</string>
     <string name="older_version_os_install_confirmation_checkbox">Ich kenne und verstehe alle Konsequenzen dieser Installation</string>
@@ -68,11 +68,20 @@
     <string name="reboot_failed">Fehler bei Neustart von Wiederherstellung</string>
     <string name="wifi_discaimer_message_startup">Du musst dich mit einem WLAN-Netzwerk verbinden um nach Updates zu suchen oder um Software zu installieren.</string>
     <string name="appStoreReinstall">Reinstalliere den app store</string>
-    <string name="app_store">App Stores</string>
+    <string name="app_store"></string>
     <string name="got_it">Ich verstehe</string>
     <string name="connect_to_wifi">Stell eine Verbindung zum WLAN her</string>
     <string name="charge_battery">Bitte lade die Batterie mindestens 40% auf</string>
     <string name="connect_to_internet">Stelle sicher, dass eine Internetverbindung besteht</string>
 
 <string name="unprivileged_message">Diese App funktioniert ausschliesslich als System App</string>
+    <string name="ok">OK</string>
+    <string name="cancel">Abbrechen</string>
+    <string name="settings">Einstellungen</string>
+    <string name="dialog_missing_permission">Berechtigungen benötigt</string>
+    <string name="grant_permission_in_settings">Bitte erteile die Berechtigung in den Einstellungen.</string>
+    <string name="read_external_storage_permissions_rationale">Die Speicher-Berechtigung wird benötigt um die Updatedatei zu installieren.</string>
+
+<string name="app_full_name"/>
+    <string name="beta_mode"/>
     </resources>

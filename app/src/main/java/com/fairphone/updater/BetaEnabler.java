@@ -1,7 +1,7 @@
 
 package com.fairphone.updater;
 
-import android.app.Activity;
+import android.support.v7.app.AppCompatActivity;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.os.Handler;
@@ -12,7 +12,7 @@ import android.widget.Toast;
 
 import com.fairphone.updater.tools.Utils;
 
-public class BetaEnabler extends Activity {
+public class BetaEnabler extends AppCompatActivity {
 
     public static final String BETA_ENABLED = "1";
     

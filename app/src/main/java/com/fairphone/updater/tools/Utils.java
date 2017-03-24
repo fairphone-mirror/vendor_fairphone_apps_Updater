@@ -16,7 +16,7 @@
 
 package com.fairphone.updater.tools;
 
-import android.app.Activity;
+import android.support.v7.app.AppCompatActivity;
 import android.app.AlarmManager;
 import android.app.DownloadManager;
 import android.app.PendingIntent;
@@ -571,7 +571,7 @@ public class Utils
         return UpdaterData.getInstance().getStore(GAPPS_STORE_NUMBER);
     }
 
-    public static void restartUpdater(Activity activity) {
+    public static void restartUpdater(AppCompatActivity activity) {
         Intent startActivity = new Intent(activity.getApplicationContext(), FairphoneUpdater.class);
         int pendingIntentId = 123456;
         PendingIntent pendingIntent = PendingIntent.getActivity(activity.getApplicationContext(), pendingIntentId, startActivity, PendingIntent.FLAG_CANCEL_CURRENT);
