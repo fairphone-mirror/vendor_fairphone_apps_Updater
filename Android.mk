@@ -22,8 +22,7 @@ LOCAL_MODULE_TAGS := optional
 
 LOCAL_STATIC_JAVA_LIBRARIES := android-common \
                                android-support-v4 \
-                               android-support-v7-appcompat \
-                               fpucrashlytics
+                               android-support-v7-appcompat
 
 LOCAL_AAPT_FLAGS := --auto-add-overlay
 LOCAL_AAPT_FLAGS += --extra-packages android.support.v7.appcompat
@@ -44,8 +43,6 @@ LOCAL_PRIVILEGED_MODULE := true
 include $(BUILD_PACKAGE)
 
 include $(CLEAR_VARS)
-
-LOCAL_PREBUILT_STATIC_JAVA_LIBRARIES := fpucrashlytics:app/libs/crashlytics.jar
 
 include $(BUILD_MULTI_PREBUILT)
 
