@@ -26,7 +26,6 @@ import android.widget.ImageButton;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import com.crashlytics.android.Crashlytics;
 import com.fairphone.updater.data.DownloadableItem;
 import com.fairphone.updater.data.Store;
 import com.fairphone.updater.data.UpdaterData;
@@ -45,8 +44,6 @@ public class FairphoneUpdater extends AppCompatActivity
 {
 
     private static final String TAG = FairphoneUpdater.class.getSimpleName();
-
-	private static final String CRASHLYTICS_OPT_IN = "crashlytics_opt_in"; // IMPORTANT: keep synced with Settings.Global.CRASHLYTICS_OPT_IN
 
     public static final String FAIRPHONE_UPDATER_NEW_VERSION_RECEIVED = "FairphoneUpdater.NEW.VERSION.RECEIVED";
 
@@ -146,16 +143,6 @@ public class FairphoneUpdater extends AppCompatActivity
         onNewIntent(getIntent());
         
         setContentView(R.layout.activity_updater);
-
-	    if (Settings.Global.getInt(getContentResolver(), CRASHLYTICS_OPT_IN, 0) == 1)
-        {
-            Log.d(TAG, "Crash reports active.");
-            try {
-                Crashlytics.start(this);
-            } catch(Exception e) {
-                Log.w(TAG, "Crashlytics failed to start");
-            }
-        }
 
         DEV_MODE_ENABLED = false;
 
