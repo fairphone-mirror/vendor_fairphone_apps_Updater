@@ -1,6 +1,5 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <resources>
-
     <string name="android">Android</string>
     <string name="a_different_os_from_the_current">un système d\'exploitation différent de l\'actuel.</string>
     <string name="an_older_version_of_os">une version antérieure de votre système d\'exploitation actuel.</string>
@@ -68,13 +67,11 @@
     <string name="connect_to_wifi">Merci de vous connecter à un réseau Wi-Fi</string>
     <string name="charge_battery">Chargez votre batterie à au moins 40%</string>
     <string name="connect_to_internet">Assurez-vous d\'être connecté à internet</string>
-
-<string name="unprivileged_message">Doit faire partie du système</string>
+    <string name="unprivileged_message">Doit faire partie du système</string>
     <string name="ok">OK</string>
     <string name="cancel">Annuler</string>
     <string name="settings">Paramètres</string>
     <string name="dialog_missing_permission">Autorisation requise</string>
     <string name="grant_permission_in_settings">Veuillez vérifier les paramètres relatifs aux autorisations.</string>
     <string name="read_external_storage_permissions_rationale">L\'autorisation d\'accès au stockage est nécessaire pour installer la mise à jour.</string>
-
 </resources>

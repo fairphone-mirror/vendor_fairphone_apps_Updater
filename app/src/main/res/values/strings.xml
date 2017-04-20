@@ -1,6 +1,5 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <resources>
-
     <string name="app_name" translatable="false">Updater</string>
     <string name="app_full_name" translatable="false">Fairphone Updater</string>
     <string name="app_package" translatable="false">com.fairphone.updater</string>
@@ -83,5 +82,4 @@
     <string name="dialog_missing_permission">Permission required</string>
     <string name="grant_permission_in_settings">Please grant the permission in the app settings.</string>
     <string name="read_external_storage_permissions_rationale">The storage permission needs to be allowed in order to install the update file.</string>
-
 </resources>

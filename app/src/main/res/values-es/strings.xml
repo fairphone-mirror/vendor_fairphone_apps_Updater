@@ -1,6 +1,5 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <resources>
-
     <string name="android">Android</string>
     <string name="a_different_os_from_the_current">un sistema operativo distinto al actual.</string>
     <string name="an_older_version_of_os">una versión anterior a la actual.</string>
@@ -68,13 +67,11 @@
     <string name="connect_to_wifi">Conéctate a la red Wi-Fi</string>
     <string name="charge_battery">Asegúrate de que tu batería está cargada al menos un 40%</string>
     <string name="connect_to_internet">Asegúrate de que tienes conexión a internet</string>
-
-<string name="unprivileged_message">Este app solamente funciona como uno app de sistema</string>
+    <string name="unprivileged_message">Este app solamente funciona como uno app de sistema</string>
     <string name="ok">OK</string>
     <string name="settings">Ajustes</string>
     <string name="dialog_missing_permission">Permiso requerido</string>
     <string name="cancel">Anular</string>
     <string name="read_external_storage_permissions_rationale">Es necesario el permiso de almacenamiento para instalar el archivo de actualización.</string>
-
-<string name="grant_permission_in_settings">Por favor garantir el permiso de la configuración del app.</string>
-    </resources>
+    <string name="grant_permission_in_settings">Por favor garantir el permiso de la configuración del app.</string>
+</resources>

@@ -1,6 +1,5 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <resources>
-
     <string name="android">Android</string>
     <string name="a_different_os_from_the_current">ein anderes Betriebssystem als das aktuelle.</string>
     <string name="an_older_version_of_os">eine ältere Version von deinem aktuellen Betriebssytem.</string>
@@ -68,13 +67,11 @@
     <string name="connect_to_wifi">Stell eine Verbindung zum WLAN her</string>
     <string name="charge_battery">Bitte lade die Batterie mindestens 40%% auf</string>
     <string name="connect_to_internet">Stelle sicher, dass eine Internetverbindung besteht</string>
-
-<string name="unprivileged_message">Diese App funktioniert ausschliesslich als System App</string>
+    <string name="unprivileged_message">Diese App funktioniert ausschliesslich als System App</string>
     <string name="ok">OK</string>
     <string name="cancel">Abbrechen</string>
     <string name="settings">Einstellungen</string>
     <string name="dialog_missing_permission">Berechtigungen benötigt</string>
     <string name="grant_permission_in_settings">Bitte erteile die Berechtigung in den Einstellungen.</string>
     <string name="read_external_storage_permissions_rationale">Die Speicher-Berechtigung wird benötigt um die Updatedatei zu installieren.</string>
-
-    </resources>
+</resources>

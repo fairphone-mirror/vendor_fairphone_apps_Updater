@@ -1,6 +1,5 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <resources>
-
     <string name="android">Android</string>
     <string name="a_different_os_from_the_current">een ander besturingssysteem dan je huidige.</string>
     <string name="an_older_version_of_os">een oudere versie van je huidige besturingssysteem.</string>
@@ -68,13 +67,11 @@
     <string name="connect_to_wifi">Maak verbinding met een Wi-Fi netwerk</string>
     <string name="charge_battery">Zorg ervoor dat je batterij minstens 40% opgeladen is</string>
     <string name="connect_to_internet">Zorg ervoor dat je bent verbonden met het internet</string>
-
-<string name="unprivileged_message">Deze app werkt enkel als een systeem app</string>
+    <string name="unprivileged_message">Deze app werkt enkel als een systeem app</string>
     <string name="ok">OK</string>
     <string name="cancel">Annuleer</string>
     <string name="settings">Instellingen</string>
     <string name="dialog_missing_permission">App-machtiging nodig</string>
     <string name="grant_permission_in_settings">Gelieve de machtiging toestaan in de app instellingen.</string>
     <string name="read_external_storage_permissions_rationale">De opslagruimte machtiging dient te worden toegestaan om de update te installeren.</string>
-
-    </resources>
+</resources>
