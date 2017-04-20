@@ -1,13 +1,9 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <resources>
 
-    <string name="app_name">Updater</string>
-    <string name="fairphone">Fairphone</string>
     <string name="android">Android</string>
-    <string name="updater_service">Updater Service</string>
     <string name="a_different_os_from_the_current">een ander besturingssysteem dan je huidige.</string>
     <string name="an_older_version_of_os">een oudere versie van je huidige besturingssysteem.</string>
-    <string name="android_os">Stock Android</string>
     <string name="config_file_download_link_error_message">Fout tijdens downloaden configuratiebestand. Gebruikte link:</string>
     <string name="dev_mode_message">Ontwikkelaarsmodus aangezet voor deze sessie</string>
     <string name="device_not_supported_message">Apparaat wordt niet ondersteund</string>
@@ -68,7 +64,6 @@
     <string name="reboot_failed">Fout bij herstarten van recovery</string>
     <string name="wifi_discaimer_message_startup">Je dient verbonden te zijn met een Wi-Fi netwerk voor het controleren op updates en het installeren van software.</string>
     <string name="appStoreReinstall">Herinstalleer de app store</string>
-    <string name="app_store"/>
     <string name="got_it">Ik snap het</string>
     <string name="connect_to_wifi">Maak verbinding met een Wi-Fi netwerk</string>
     <string name="charge_battery">Zorg ervoor dat je batterij minstens 40% opgeladen is</string>
@@ -82,6 +77,4 @@
     <string name="grant_permission_in_settings">Gelieve de machtiging toestaan in de app instellingen.</string>
     <string name="read_external_storage_permissions_rationale">De opslagruimte machtiging dient te worden toegestaan om de update te installeren.</string>
 
-<string name="app_full_name"/>
-    <string name="beta_mode"></string>
     </resources>

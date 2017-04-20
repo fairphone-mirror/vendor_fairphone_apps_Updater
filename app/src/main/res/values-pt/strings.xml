@@ -1,13 +1,9 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <resources>
 
-    <string name="app_name"/>
-    <string name="fairphone"/>
     <string name="android">Android</string>
-    <string name="updater_service"/>
-    <string name="a_different_os_from_the_current">um Sistema Operativo diferente do que o que está instalado.</string>
+    <string name="a_different_os_from_the_current">um Sistema <Op></Op>erativo diferente do que o que está instalado.</string>
     <string name="an_older_version_of_os">uma versão anterior do Sistema Operativo instalado.</string>
-    <string name="android_os"/>
     <string name="config_file_download_link_error_message">Erro ao descarregar o ficheiro de configuração. Link usado:</string>
     <string name="dev_mode_message">Modo de desenvolvimento activo para esta sessão</string>
     <string name="device_not_supported_message">Dispositivo não suportado</string>
@@ -68,7 +64,6 @@
     <string name="reboot_failed">Erro ao reiniciar para o modo de recuperação</string>
     <string name="wifi_discaimer_message_startup">Precisa de ligar o Wi-Fi para verificar se existem actualizações ou para instalar software.</string>
     <string name="appStoreReinstall">Reinstale a app store</string>
-    <string name="app_store"/>
     <string name="got_it">Entendi</string>
     <string name="connect_to_wifi">Por favor ligue-se a uma rede Wi-Fi</string>
     <string name="charge_battery">Por favor carregue a bateria até pelo menos 40%</string>
@@ -80,8 +75,6 @@
     <string name="grant_permission_in_settings">Por favor conceda permissão à configuração do aplicativo.</string>
     <string name="read_external_storage_permissions_rationale">É necessário permissão de armazenamento para instalar o arquivo de atualização.</string>
 
-<string name="app_full_name"/>
-    <string name="beta_mode"/>
     <string name="ok">OK</string>
     <string name="cancel">Anular</string>
     </resources>

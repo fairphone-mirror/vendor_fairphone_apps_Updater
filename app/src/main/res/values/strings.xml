@@ -1,15 +1,15 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <resources>
 
-    <string name="app_name">Updater</string>
-    <string name="app_full_name">Fairphone Updater</string>
+    <string name="app_name" translatable="false">Updater</string>
+    <string name="app_full_name" translatable="false">Fairphone Updater</string>
     <string name="app_package" translatable="false">com.fairphone.updater</string>
-    <string name="fairphone">Fairphone</string>
+    <string name="fairphone" translatable="false">Fairphone</string>
     <string name="android">Android</string>
-    <string name="updater_service">Updater Service</string>
+    <string name="updater_service" translatable="false">Updater Service</string>
     <string name="a_different_os_from_the_current">a different operating system from your current one.</string>
     <string name="an_older_version_of_os">an older version of your current operating system.</string>
-    <string name="android_os">Stock Android</string>
+    <string name="android_os" translatable="false">Stock Android</string>
     <string name="config_file_download_link_error_message">Error downloading config file. Link used:</string>
     <string name="dev_mode_message">Developer mode enabled for this session</string>
     <string name="device_not_supported_message">Device not supported</string>
@@ -71,11 +71,11 @@
     <string name="reboot_failed">Error rebooting to recovery</string>
     <string name="wifi_discaimer_message_startup">You need to connect to a Wi-Fi network to check for updates or install software.</string>
     <string name="appStoreReinstall">Reinstall the app store</string>
-    <string name="app_store">App Stores</string>
+    <string name="app_store" translatable="false">App Stores</string>
     <string name="connect_to_wifi">Please connect to a Wi-Fi network</string>
     <string name="charge_battery">Please charge your battery to at least 40%</string>
     <string name="got_it">Got it</string>
-    <string name="beta_mode">beta mode</string>
+    <string name="beta_mode" translatable="false">beta mode</string>
     <string name="connect_to_internet">Make sure you\'re connected to the internet</string>
     <string name="ok">OK</string>
     <string name="cancel">Cancel</string>
