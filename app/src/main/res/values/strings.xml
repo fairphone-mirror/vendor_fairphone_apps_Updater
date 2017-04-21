@@ -74,6 +74,4 @@
     <string name="dialog_missing_permission">Permission required</string>
     <string name="grant_permission_in_settings">Please grant the permission in the app settings.</string>
     <string name="read_external_storage_permissions_rationale">The storage permission needs to be allowed in order to install the update file.</string>
-    <string name="dialog_cannot_install_update">Cannot install update</string>
-    <string name="enable_google_app_in_settings">To start the installation, you must enable the Google App in Settings.</string>
 </resources>
