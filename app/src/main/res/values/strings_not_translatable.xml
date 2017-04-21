@@ -8,4 +8,5 @@
     <string name="android_os" translatable="false">Stock Android</string>
     <string name="app_store" translatable="false">App Stores</string>
     <string name="beta_mode" translatable="false">beta mode</string>
+    <string name="google_app_package" translatable="false">com.google.android.googlequicksearchbox</string>
 </resources>
