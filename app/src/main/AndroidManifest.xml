@@ -2,8 +2,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
           xmlns:tools="http://schemas.android.com/tools"
           package="com.fairphone.updater"
-    android:versionCode="13906"
-    android:versionName="1.39.6" >
+    android:versionCode="13907"
+    android:versionName="1.39.7" >
 
     <uses-sdk
         android:minSdkVersion="17"
