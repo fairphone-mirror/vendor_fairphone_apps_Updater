@@ -16,8 +16,6 @@
 
 package com.fairphone.updater.tools;
 
-import android.content.pm.ApplicationInfo;
-import android.content.pm.LauncherApps;
 import android.support.v7.app.AppCompatActivity;
 import android.app.AlarmManager;
 import android.app.DownloadManager;
@@ -61,7 +59,6 @@ import java.security.NoSuchAlgorithmException;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 import java.util.NoSuchElementException;
 import java.util.Scanner;
@@ -604,24 +601,5 @@ public class Utils
         String dateString = sdf.format(date);
         int intDate = Integer.valueOf(dateString);
         return intDate;
-    }
-
-    public static boolean isGoogleAppEnabled(Context context) {
-        PackageManager packageManager = context.getPackageManager();
-        Resources resources = context.getResources();
-        if (packageManager != null && resources != null) {
-            ApplicationInfo applicationInfo;
-            try {
-                applicationInfo =
-                        packageManager.getApplicationInfo(resources.getString(R.string.google_app_package), 0);
-            } catch (PackageManager.NameNotFoundException e) {
-                applicationInfo = null;
-            }
-            if (applicationInfo != null) {
-                return applicationInfo.enabled;
-            }
-        }
-        // if unsure we attempt to update
-        return true;
     }
 }

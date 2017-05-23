@@ -1,7 +1,6 @@
 package com.fairphone.updater.fragments;
 
 import android.annotation.SuppressLint;
-import android.content.Intent;
 import android.support.v7.app.AlertDialog;
 import android.app.DownloadManager;
 import android.app.DownloadManager.Request;
@@ -121,9 +120,8 @@ public class VersionDetailFragment extends BaseFragment
             {
                 boolean isWifiEnabled = Utils.isWiFiEnabled(mainActivity);
                 boolean isBatteryLevelOk = Utils.isBatteryLevelOk(mainActivity);
-                boolean isGoogleAppEnabled = Utils.isGoogleAppEnabled(mainActivity);
 
-                if (isWifiEnabled && isBatteryLevelOk && isGoogleAppEnabled)
+                if (isWifiEnabled && isBatteryLevelOk)
                 {
                     startDownload();
                 }
@@ -153,22 +151,6 @@ public class VersionDetailFragment extends BaseFragment
                         });
                         batteryDialog.create();
                         batteryDialog.show();
-                    }
-
-                    if(!isGoogleAppEnabled) {
-                        AlertDialog.Builder googleAppDialog = new AlertDialog.Builder(mainActivity);
-                        googleAppDialog.setTitle(R.string.dialog_cannot_install_update);
-                        googleAppDialog.setMessage(R.string.enable_google_app_in_settings);
-                        googleAppDialog.setPositiveButton(R.string.settings, new DialogInterface.OnClickListener() {
-                            public void onClick(DialogInterface dialog, int id) {
-                                final Intent intent = new Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS);
-                                intent.setData(Uri.parse("package:" + getString(R.string.google_app_package)));
-                                getActivity().startActivity(intent);
-                            }
-                        });
-                        googleAppDialog.setNegativeButton(R.string.cancel, null);
-                        googleAppDialog.create();
-                        googleAppDialog.show();
                     }
                 }
             }
