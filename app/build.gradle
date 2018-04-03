@@ -1,14 +1,13 @@
-// Module level gradle declarations
-
 apply plugin: 'com.android.application'
 
 android {
-    compileSdkVersion 23
-    buildToolsVersion '25.0.2'
+    compileSdkVersion 25
     defaultConfig {
         applicationId "com.fairphone.updater"
-        minSdkVersion 17
-        targetSdkVersion 23
+        minSdkVersion 19
+        targetSdkVersion 25
+        versionCode 13909
+        versionName "1.39.9"
     }
     buildTypes {
         release {
@@ -20,7 +19,7 @@ android {
 }
 
 dependencies {
-    compile 'com.android.support:appcompat-v7:23.4.0'
-    testCompile 'org.robolectric:robolectric:3.3'
-    testCompile 'junit:junit:4.12'
+    implementation 'com.android.support:appcompat-v7:25.4.0'
+    testImplementation 'org.robolectric:robolectric:3.8'
+    testImplementation 'junit:junit:4.12'
 }
