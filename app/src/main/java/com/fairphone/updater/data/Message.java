@@ -39,8 +39,7 @@ public class Message implements Comparable<Message> {
 
         if (mTitleMap.containsKey(language)) {
             title = mTitleMap.get(language);
-        }
-        else if (mTitleMap.containsKey(DEFAULT_MESSAGE_LANG)) {
+        } else if (mTitleMap.containsKey(DEFAULT_MESSAGE_LANG)) {
             title = mTitleMap.get(DEFAULT_MESSAGE_LANG);
         }
         return TextUtils.isEmpty(title) ? "" : title;
@@ -55,8 +54,7 @@ public class Message implements Comparable<Message> {
 
         if (mContentMap.containsKey(language)) {
             content = mContentMap.get(language);
-        }
-        else if (mContentMap.containsKey(DEFAULT_MESSAGE_LANG)) {
+        } else if (mContentMap.containsKey(DEFAULT_MESSAGE_LANG)) {
             content = mContentMap.get(DEFAULT_MESSAGE_LANG);
         }
         return TextUtils.isEmpty(content) ? "" : content;
@@ -71,8 +69,7 @@ public class Message implements Comparable<Message> {
 
         if (mBigTextMap.containsKey(language)) {
             bigText = mBigTextMap.get(language);
-        }
-        else if (mBigTextMap.containsKey(DEFAULT_MESSAGE_LANG)) {
+        } else if (mBigTextMap.containsKey(DEFAULT_MESSAGE_LANG)) {
             bigText = mBigTextMap.get(DEFAULT_MESSAGE_LANG);
         }
         return TextUtils.isEmpty(bigText) ? "" : bigText;

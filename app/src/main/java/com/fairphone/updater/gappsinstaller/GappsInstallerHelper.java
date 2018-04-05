@@ -17,12 +17,10 @@ package com.fairphone.updater.gappsinstaller;
 
 import com.fairphone.updater.tools.Utils;
 
-public class GappsInstallerHelper
-{
+public class GappsInstallerHelper {
     public static final String EXTRA_START_GAPPS_INSTALL = "com.fairphone.updater.gapps.EXTRA_START_GAPPS_INSTALL";
 
-    public static boolean areGappsInstalled()
-    {
+    public static boolean areGappsInstalled() {
         return Utils.fileExists("/system/app/OneTimeInitializer.apk") || Utils.fileExists("/system/priv-app/GoogleOneTimeInitializer.apk");
     }
 }

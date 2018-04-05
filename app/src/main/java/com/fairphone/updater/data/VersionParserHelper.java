@@ -29,9 +29,9 @@ public class VersionParserHelper {
     private static final String CURRENT_VERSION_BASEBAND_VERSION = "gsm.version.baseband";
 
     private static Version version;
-    public static Version getDeviceVersion(Context context)
-    {
-        if (version == null){
+
+    public static Version getDeviceVersion(Context context) {
+        if (version == null) {
             Version versionBuilder = new Version();
             String[] supportedDevices = context.getResources().getString(R.string.knownFPDevices).split(";");
             String modelWithoutSpaces = Build.MODEL.replaceAll("\\s", "");
@@ -40,7 +40,7 @@ public class VersionParserHelper {
                 knownFPDevice = knownFPDevice || device.equals(modelWithoutSpaces);
             }
 
-            if(modelWithoutSpaces.equals(context.getResources().getString(R.string.FP2Model))) {
+            if (modelWithoutSpaces.equals(context.getResources().getString(R.string.FP2Model))) {
                 // FP2
                 try {
                     versionBuilder.setId(getSystemData(context, CURRENT_VERSION_ID, knownFPDevice));
@@ -54,9 +54,8 @@ public class VersionParserHelper {
                 versionBuilder.setBasebandVersion(getSystemData(context, CURRENT_VERSION_BASEBAND_VERSION, knownFPDevice));
             } else {
                 // FP1(U)
-                try
-                {
-                    versionBuilder.setId(getSystemData(context, CURRENT_VERSION_NUMBER, knownFPDevice) );
+                try {
+                    versionBuilder.setId(getSystemData(context, CURRENT_VERSION_NUMBER, knownFPDevice));
                 } catch (NumberFormatException e) {
                     String defaultVersionNumber = context.getResources().getString(R.string.defaultVersionId);
                     Log.w(TAG, "Error parsing current version number. Defaulting to " + defaultVersionNumber + ": " + e.getLocalizedMessage());
@@ -77,8 +76,7 @@ public class VersionParserHelper {
         return version;
     }
 
-    private static String getSystemData(Context context, String property, boolean useDefaults)
-    {
+    private static String getSystemData(Context context, String property, boolean useDefaults) {
         String result;
         switch (property) {
             case CURRENT_VERSION_NUMBER:
@@ -107,29 +105,24 @@ public class VersionParserHelper {
         return result;
     }
 
-    public static Version getLatestVersion(Context context)
-    {
+    public static Version getLatestVersion(Context context) {
 
         Version latest = null;
         Resources resources = context.getResources();
         FileInputStream fis = null;
         try {
             fis = context.openFileInput(resources.getString(R.string.configFilename) + resources.getString(R.string.config_xml));
-        } catch (FileNotFoundException e){
+        } catch (FileNotFoundException e) {
         }
 
-        if (fis != null)
-        {
-            try
-            {
+        if (fis != null) {
+            try {
                 XmlParser xmlParser = new XmlParser();
                 UpdaterData updaterData = xmlParser.parse(fis);
                 latest = updaterData.getLatestVersion(getSystemData(context, CURRENT_VERSION_IMAGE_TYPE, true));
-            } catch (XmlPullParserException e)
-            {
+            } catch (XmlPullParserException e) {
                 Log.e(TAG, "Could not start the XML parser", e);
-            } catch (IOException e)
-            {
+            } catch (IOException e) {
                 Log.e(TAG, "Invalid data in File", e);
                 // remove the files
                 removeConfigFiles(context);
@@ -141,8 +134,7 @@ public class VersionParserHelper {
         return latest;
     }
 
-    public static void removeConfigFiles(Context context)
-    {
+    public static void removeConfigFiles(Context context) {
         Resources resources = context.getResources();
         String filePath =
                 context.getExternalFilesDir(null).getAbsolutePath() + File.separator + resources.getString(R.string.configFilename);
@@ -151,8 +143,7 @@ public class VersionParserHelper {
         removeZipContents(context);
     }
 
-    private static void removeZipContents(Context context)
-    {
+    private static void removeZipContents(Context context) {
         Resources resources = context.getResources();
         String filePath =
                 context.getExternalFilesDir(null).getAbsolutePath() + File.separator + resources.getString(R.string.configFilename);
@@ -161,11 +152,9 @@ public class VersionParserHelper {
         removeFile(filePath + resources.getString(R.string.config_sig));
     }
 
-    private static void removeFile(String filePath)
-    {
+    private static void removeFile(String filePath) {
         File file = new File(filePath);
-        if (file.exists())
-        {
+        if (file.exists()) {
             final boolean notDeleted = !file.delete();
             if (notDeleted) {
                 Log.d(TAG, "Couldn't delete file: " + file.getAbsolutePath());

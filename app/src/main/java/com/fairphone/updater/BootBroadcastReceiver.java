@@ -16,8 +16,6 @@
 
 package com.fairphone.updater;
 
-import java.util.Calendar;
-
 import android.app.AlarmManager;
 import android.app.PendingIntent;
 import android.content.BroadcastReceiver;
@@ -28,15 +26,15 @@ import android.content.SharedPreferences;
 import com.fairphone.updater.fragments.MainFragment;
 import com.fairphone.updater.tools.Utils;
 
-public class BootBroadcastReceiver extends BroadcastReceiver
-{
+import java.util.Calendar;
+
+public class BootBroadcastReceiver extends BroadcastReceiver {
     private static final int SERVICE_START_DELAY = 30;
     private final static long NOTIFICATION_INTERVAL_MILLIS = 1000 * Utils.SECONDS_IN_MINUTE * Utils.MINUTES_IN_HOUR * 8;
 
 
     @Override
-    public void onReceive(Context context, Intent intent)
-    {
+    public void onReceive(Context context, Intent intent) {
         //
         // if (Intent.ACTION_BOOT_COMPLETED.equals(intent.getAction()))
         // {

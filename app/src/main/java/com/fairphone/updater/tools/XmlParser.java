@@ -29,7 +29,7 @@ public class XmlParser {
      * @param fis A FileInputStream containing the XML to be parsed
      * @return an UpdaterData object
      * @throws XmlPullParserException This exception is thrown to signal XML Pull Parser related faults.
-     * @throws IOException Signals a general, I/O-related error.
+     * @throws IOException            Signals a general, I/O-related error.
      */
     public UpdaterData parse(FileInputStream fis) throws XmlPullParserException, IOException {
         try {
@@ -154,7 +154,7 @@ public class XmlParser {
                 version.setReleaseDate(readReleaseDate(parser));
             } else if (tagName.equals("md5sum")) {
                 version.setMd5Sum(readMd5sum(parser));
-            } else if(tagName.equals("thumbnail_link")) {
+            } else if (tagName.equals("thumbnail_link")) {
                 version.setThumbnailLink(readThumbnailLink(parser));
             } else if (tagName.equals("update_link")) {
                 version.setDownloadLink(readUpdateLink(parser));
@@ -162,7 +162,7 @@ public class XmlParser {
                 version.setVersionDependencies(readDependencies(parser));
             } else if (tagName.equals("erase_data_warning")) {
                 version.setEraseAllPartitionWarning();
-		skip(parser);
+                skip(parser);
             } else {
                 skip(parser);
             }
@@ -197,7 +197,7 @@ public class XmlParser {
             } else if (tagName.equals("update_link")) {
                 store.setDownloadLink(readUpdateLink(parser));
             } else if (tagName.equals("show_disclaimer")) {
-               store.setShowDisclaimer();
+                store.setShowDisclaimer();
             } else {
                 skip(parser);
             }

@@ -21,10 +21,8 @@ import com.fairphone.updater.R;
 import com.fairphone.updater.fragments.VersionDetailFragment.DetailLayoutType;
 
 @SuppressLint("ValidFragment")
-public class ConfirmationPopupDialog extends DialogFragment implements OnEditorActionListener
-{
-    public interface ConfirmationPopupDialogListener
-    {
+public class ConfirmationPopupDialog extends DialogFragment implements OnEditorActionListener {
+    public interface ConfirmationPopupDialogListener {
         void onFinishPopUpDialog(boolean result);
     }
 
@@ -32,12 +30,11 @@ public class ConfirmationPopupDialog extends DialogFragment implements OnEditorA
     private final ConfirmationPopupDialogListener mCallback;
     private final DetailLayoutType mLayoutType;
     private Button mOkButton;
-	private final boolean mIsOSChange;
+    private final boolean mIsOSChange;
     private final boolean mHasEraseAllDataWarning;
 
     public ConfirmationPopupDialog(String version, boolean isOSChange, boolean hasEraseAllDataWarning, DetailLayoutType layoutType,
-            ConfirmationPopupDialogListener callback)
-    {
+                                   ConfirmationPopupDialogListener callback) {
         // Empty constructor required for DialogFragment
         super();
 
@@ -49,14 +46,12 @@ public class ConfirmationPopupDialog extends DialogFragment implements OnEditorA
     }
 
     @Override
-    public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState)
-    {
+    public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         getDialog().getWindow().requestFeature(Window.FEATURE_NO_TITLE);
         View view;
         TextView versionNameText;
 
-        switch (mLayoutType)
-        {
+        switch (mLayoutType) {
             case UPDATE_ANDROID:
             case ANDROID:
                 view = inflater.inflate(R.layout.fragment_download_android_confirmation_popup, container);
@@ -75,63 +70,55 @@ public class ConfirmationPopupDialog extends DialogFragment implements OnEditorA
 
         TextView versionTypeText = (TextView) view.findViewById(R.id.version_type_text);
 
-        if (mIsOSChange)
-        {
+        if (mIsOSChange) {
             versionTypeText.setText(R.string.a_different_os_from_the_current);
         }
 
         TextView eraseAllDataWarning = (TextView) view.findViewById(R.id.erase_all_data_warning_text);
 
-        if (mHasEraseAllDataWarning)
-        {
+        if (mHasEraseAllDataWarning) {
             eraseAllDataWarning.setVisibility(View.VISIBLE);
-        }
-        else
-        {
+        } else {
             eraseAllDataWarning.setVisibility(View.GONE);
         }
 
         mOkButton = (Button) view.findViewById(R.id.confirmation_yes_button);
         mOkButton.setEnabled(false);
 
-        mOkButton.setOnClickListener(new OnClickListener()
-        {
+        mOkButton.setOnClickListener(new OnClickListener() {
             @Override
-            public void onClick(View v)
-            {
+            public void onClick(View v) {
                 ConfirmationPopupDialog.this.dismiss();
                 mCallback.onFinishPopUpDialog(true);
             }
         });
 
-	    Button mCancelButton = (Button) view.findViewById(R.id.confirmation_no_button);
+        Button mCancelButton = (Button) view.findViewById(R.id.confirmation_no_button);
 
         mCancelButton.setOnClickListener(new OnClickListener() {
 
-	        @Override
-	        public void onClick(View v) {
-		        ConfirmationPopupDialog.this.dismiss();
-		        mCallback.onFinishPopUpDialog(false);
-	        }
+            @Override
+            public void onClick(View v) {
+                ConfirmationPopupDialog.this.dismiss();
+                mCallback.onFinishPopUpDialog(false);
+            }
         });
 
-	    CheckBox mConfirmationCheckbox = (CheckBox) view.findViewById(R.id.confirmation_checkbox);
+        CheckBox mConfirmationCheckbox = (CheckBox) view.findViewById(R.id.confirmation_checkbox);
         mConfirmationCheckbox.setOnCheckedChangeListener(new OnCheckedChangeListener() {
 
-	        @Override
-	        public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
-		        mOkButton.setEnabled(isChecked);
-	        }
+            @Override
+            public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
+                mOkButton.setEnabled(isChecked);
+            }
         });
 
         return view;
     }
 
     @Override
-    public boolean onEditorAction(TextView v, int actionId, KeyEvent event)
-    {
-        if (EditorInfo.IME_ACTION_DONE == actionId)
-        {
+    public boolean onEditorAction(TextView v, int actionId, KeyEvent event) {
+        if (EditorInfo.IME_ACTION_DONE == actionId) {
             // Return input text to activity
             this.dismiss();
             return true;

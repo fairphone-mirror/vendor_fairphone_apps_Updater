@@ -22,8 +22,7 @@ import android.util.Log;
 import java.util.HashMap;
 import java.util.Map;
 
-public abstract class DownloadableItem
-{
+public abstract class DownloadableItem {
     private static final String TAG = DownloadableItem.class.getSimpleName();
 
     public static final String DEFAULT_NOTES_LANG = "en";
@@ -37,15 +36,14 @@ public abstract class DownloadableItem
     private String mOTAMd5Sum;
 
     protected String mBuildNumber;
-    
+
     private final Map<String, String> mReleaseNotesMap;
 
     private String mReleaseDate;
 
     private String mThumbnailImageLink;
 
-    DownloadableItem()
-    {
+    DownloadableItem() {
         mId = "";
         mName = "";
         mOTADownloadLink = "";
@@ -57,8 +55,7 @@ public abstract class DownloadableItem
         mReleaseNotesMap = new HashMap<>();
     }
 
-    DownloadableItem(DownloadableItem other)
-    {
+    DownloadableItem(DownloadableItem other) {
         mId = other.mId;
         mName = other.mName;
         mOTADownloadLink = other.mOTADownloadLink;
@@ -70,103 +67,81 @@ public abstract class DownloadableItem
         mReleaseNotesMap = other.mReleaseNotesMap;
     }
 
-    public String getId()
-    {
+    public String getId() {
         return mId;
     }
 
-    public void setId(String id)
-    {
+    public void setId(String id) {
         this.mId = id;
     }
 
-    public String getName()
-    {
+    public String getName() {
         return mName;
     }
 
-    public void setName(String name)
-    {
+    public void setName(String name) {
         this.mName = name;
     }
 
-    public String getDownloadLink()
-    {
+    public String getDownloadLink() {
         return mOTADownloadLink;
     }
 
-    public void setDownloadLink(String mDownloadLink)
-    {
+    public void setDownloadLink(String mDownloadLink) {
         this.mOTADownloadLink = mDownloadLink;
     }
 
-    public String getMd5Sum()
-    {
+    public String getMd5Sum() {
         return mOTAMd5Sum;
     }
 
-    public void setMd5Sum(String mMd5Sum)
-    {
+    public void setMd5Sum(String mMd5Sum) {
         this.mOTAMd5Sum = mMd5Sum;
     }
 
-    public boolean isNewerVersionThan(DownloadableItem item)
-    {
+    public boolean isNewerVersionThan(DownloadableItem item) {
 
         boolean result = false;
 
-        if (item != null)
-        {
+        if (item != null) {
             result = !this.mId.equals(item.mId);
-        }
-        else
-        {
+        } else {
             Log.e(TAG, "Invalid Number for Version");
         }
 
         return result;
     }
 
-    public void setBuildNumber(String buildNumber)
-    {
+    public void setBuildNumber(String buildNumber) {
         mBuildNumber = buildNumber;
     }
 
-    public String getBuildNumber()
-    {
+    public String getBuildNumber() {
         return mBuildNumber;
     }
 
-    public void setReleaseDate(String releaseDate)
-    {
+    public void setReleaseDate(String releaseDate) {
         mReleaseDate = releaseDate;
     }
 
-    public void setThumbnailLink(String thumbnailImageLink)
-    {
+    public void setThumbnailLink(String thumbnailImageLink) {
         mThumbnailImageLink = thumbnailImageLink;
     }
 
-    public String getThumbnailLink()
-    {
+    public String getThumbnailLink() {
         return mThumbnailImageLink;
     }
 
-    public void setReleaseNotes(String language, String releaseNotes)
-    {
+    public void setReleaseNotes(String language, String releaseNotes) {
         mReleaseNotesMap.put(language.toLowerCase(), releaseNotes);
     }
 
-    public String getReleaseNotes(String language)
-    {
+    public String getReleaseNotes(String language) {
         String releaseNotes = "";
 
-        if (mReleaseNotesMap.containsKey(language))
-        {
+        if (mReleaseNotesMap.containsKey(language)) {
             releaseNotes = mReleaseNotesMap.get(language);
-        }
-        else if (mReleaseNotesMap.containsKey(DEFAULT_NOTES_LANG))
-        {
+        } else if (mReleaseNotesMap.containsKey(DEFAULT_NOTES_LANG)) {
             releaseNotes = mReleaseNotesMap.get(DEFAULT_NOTES_LANG);
         }
         return TextUtils.isEmpty(releaseNotes) ? "" : releaseNotes;

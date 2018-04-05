@@ -9,8 +9,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class UpdaterData
-{
+public class UpdaterData {
 
     private static final String TAG = UpdaterData.class.getSimpleName();
 
@@ -28,17 +27,14 @@ public class UpdaterData
 
     private final Map<String, Message> mMessagesMap;
 
-    public static UpdaterData getInstance()
-    {
-        if (mInstance == null)
-        {
+    public static UpdaterData getInstance() {
+        if (mInstance == null) {
             mInstance = new UpdaterData();
         }
         return mInstance;
     }
 
-    private UpdaterData()
-    {
+    private UpdaterData() {
         mLatestAOSPVersionNumber = "0";
         mLatestFairphoneVersionNumber = "0";
         mAOSPVersionMap = new HashMap<>();
@@ -47,8 +43,7 @@ public class UpdaterData
         mMessagesMap = new HashMap<>();
     }
 
-    public void resetUpdaterData()
-    {
+    public void resetUpdaterData() {
         mLatestAOSPVersionNumber = "0";
         mLatestFairphoneVersionNumber = "0";
         mAOSPVersionMap.clear();
@@ -57,42 +52,34 @@ public class UpdaterData
         mMessagesMap.clear();
     }
 
-    public void setLatestAOSPVersionNumber(String latestVersion)
-    {
+    public void setLatestAOSPVersionNumber(String latestVersion) {
         mLatestAOSPVersionNumber = getLatestVersionFromTag(latestVersion);
     }
 
-    private static String getLatestVersionFromTag(String latestVersion)
-    {
+    private static String getLatestVersionFromTag(String latestVersion) {
         String latestVersionNumber;
-        try
-        {
+        try {
             latestVersionNumber = latestVersion;
-        } catch (NumberFormatException e)
-        {
+        } catch (NumberFormatException e) {
             Log.w(TAG, "Error decoding latest version number. Defaulting to 0: " + e.getLocalizedMessage());
             latestVersionNumber = "0";
         }
         return latestVersionNumber;
     }
 
-    public void setLatestFairphoneVersionNumber(String latestVersion)
-    {
+    public void setLatestFairphoneVersionNumber(String latestVersion) {
         mLatestFairphoneVersionNumber = getLatestVersionFromTag(latestVersion);
     }
 
-    public void addAOSPVersion(Version version)
-    {
+    public void addAOSPVersion(Version version) {
         mAOSPVersionMap.put(version.getId(), version);
     }
 
-    public void addFairphoneVersion(Version version)
-    {
+    public void addFairphoneVersion(Version version) {
         mFairphoneVersionMap.put(version.getId(), version);
     }
-    
-    public void addAppStore(Store store)
-    {
+
+    public void addAppStore(Store store) {
         mAppStoresMap.put(store.getId(), store);
     }
 
@@ -100,111 +87,88 @@ public class UpdaterData
         mMessagesMap.put(message.getId(), message);
     }
 
-    public Version getLatestVersion(String imageType)
-    {
+    public Version getLatestVersion(String imageType) {
         Version version = null;
-        if (Version.IMAGE_TYPE_AOSP.equalsIgnoreCase(imageType))
-        {
+        if (Version.IMAGE_TYPE_AOSP.equalsIgnoreCase(imageType)) {
             version = mAOSPVersionMap.get(mLatestAOSPVersionNumber);
-        }
-        else if (Version.IMAGE_TYPE_FAIRPHONE.equalsIgnoreCase(imageType))
-        {
+        } else if (Version.IMAGE_TYPE_FAIRPHONE.equalsIgnoreCase(imageType)) {
             version = mFairphoneVersionMap.get(mLatestFairphoneVersionNumber);
         }
 
         return version;
     }
 
-    private static List<Version> mapToOrderedVersionList(Collection<Version> a)
-    {
+    private static List<Version> mapToOrderedVersionList(Collection<Version> a) {
         List<Version> retval = new ArrayList<>();
-        for (Version version : a)
-        {
+        for (Version version : a) {
             retval.add(version);
         }
         Collections.sort(retval);
         return retval;
     }
-    
-    private static List<Store> mapToOrderedStoreList(Collection<Store> a)
-    {
+
+    private static List<Store> mapToOrderedStoreList(Collection<Store> a) {
         List<Store> retval = new ArrayList<>();
-        for (Store store : a)
-        {
+        for (Store store : a) {
             retval.add(store);
         }
         Collections.sort(retval);
         return retval;
     }
 
-    private static List<Message> mapToOrderedMessageList(Collection<Message> a)
-    {
+    private static List<Message> mapToOrderedMessageList(Collection<Message> a) {
         List<Message> retval = new ArrayList<>();
-        for (Message message : a)
-        {
+        for (Message message : a) {
             retval.add(message);
         }
         Collections.sort(retval);
         return retval;
     }
 
-    public List<Version> getAOSPVersionList()
-    {
-	    return mapToOrderedVersionList(mAOSPVersionMap.values());
+    public List<Version> getAOSPVersionList() {
+        return mapToOrderedVersionList(mAOSPVersionMap.values());
     }
 
-    public List<Version> getFairphoneVersionList()
-    {
-	    return mapToOrderedVersionList(mFairphoneVersionMap.values());
+    public List<Version> getFairphoneVersionList() {
+        return mapToOrderedVersionList(mFairphoneVersionMap.values());
     }
-    
-    public List<Store> getAppStoreList()
-    {
+
+    public List<Store> getAppStoreList() {
         return mapToOrderedStoreList(mAppStoresMap.values());
     }
 
-    public List<Message> getMessageList()
-    {
+    public List<Message> getMessageList() {
         return mapToOrderedMessageList(mMessagesMap.values());
     }
 
-    public Version getVersion(String imageType, String versionNumber)
-    {
+    public Version getVersion(String imageType, String versionNumber) {
         Version version = null;
-        if (Version.IMAGE_TYPE_AOSP.equalsIgnoreCase(imageType))
-        {
+        if (Version.IMAGE_TYPE_AOSP.equalsIgnoreCase(imageType)) {
             version = mAOSPVersionMap.get(versionNumber);
-        }
-        else if (Version.IMAGE_TYPE_FAIRPHONE.equalsIgnoreCase(imageType))
-        {
+        } else if (Version.IMAGE_TYPE_FAIRPHONE.equalsIgnoreCase(imageType)) {
             version = mFairphoneVersionMap.get(versionNumber);
         }
 
         return version;
     }
-    
-    public Store getStore(String storeNumber)
-    {
+
+    public Store getStore(String storeNumber) {
         return mAppStoresMap.get(storeNumber);
     }
 
-    public boolean isAOSPVersionListNotEmpty()
-    {
+    public boolean isAOSPVersionListNotEmpty() {
         return !mAOSPVersionMap.isEmpty();
     }
 
-    public boolean isFairphoneVersionListNotEmpty()
-    {
+    public boolean isFairphoneVersionListNotEmpty() {
         return !mFairphoneVersionMap.isEmpty();
     }
-    
-    public boolean isAppStoreListEmpty()
-    {
+
+    public boolean isAppStoreListEmpty() {
         return mAppStoresMap.isEmpty();
     }
 
-    public boolean isMessageListEmpty()
-    {
+    public boolean isMessageListEmpty() {
         return mMessagesMap.isEmpty();
     }
 }

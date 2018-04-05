@@ -1,10 +1,9 @@
-
 package com.fairphone.updater;
 
-import android.support.v7.app.AppCompatActivity;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.os.Handler;
+import android.support.v7.app.AppCompatActivity;
 import android.view.View;
 import android.view.View.OnClickListener;
 import android.widget.Button;
@@ -15,15 +14,15 @@ import com.fairphone.updater.tools.Utils;
 public class BetaEnabler extends AppCompatActivity {
 
     public static final String BETA_ENABLED = "1";
-    
+
     @Override
     protected void onResume() {
         super.onResume();
         setContentView(R.layout.activity_beta_enabler);
-        
+
         Button b = (Button) findViewById(R.id.beta_activator);
-        
-        if(!isBetaEnabled()){
+
+        if (!isBetaEnabled()) {
             b.setEnabled(true);
             b.setText(R.string.enable_beta);
             b.setOnClickListener(new OnClickListener() {
@@ -51,9 +50,9 @@ public class BetaEnabler extends AppCompatActivity {
         }
     }
 
-    private boolean isBetaEnabled(){
+    private boolean isBetaEnabled() {
         SharedPreferences settings = getSharedPreferences(FairphoneUpdater.FAIRPHONE_UPDATER_PREFERENCES, Context.MODE_PRIVATE);
         return settings.getBoolean(FairphoneUpdater.PREFERENCE_BETA_MODE, getResources().getBoolean(R.bool.defaultBetaStatus));
     }
-    
+
 }

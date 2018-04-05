@@ -39,8 +39,7 @@ import java.security.spec.X509EncodedKeySpec;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipInputStream;
 
-public class RSAUtils
-{
+public class RSAUtils {
 
     private static final String TAG = RSAUtils.class.getSimpleName();
 
@@ -68,22 +67,17 @@ public class RSAUtils
 //    }
 // --Commented out by Inspection STOP (06/02/2015 12:27)
 
-    private static PublicKey readPublicKeyFromPemFormat(Context context) throws IOException, NoSuchAlgorithmException, InvalidKeySpecException
-    {
+    private static PublicKey readPublicKeyFromPemFormat(Context context) throws IOException, NoSuchAlgorithmException, InvalidKeySpecException {
 
         InputStream in = context.getResources().openRawResource(R.raw.public_key);
         BufferedReader pemReader = new BufferedReader(new InputStreamReader(in));
 
         StringBuilder content = new StringBuilder();
         String line;
-        while ((line = pemReader.readLine()) != null)
-        {
-            if (line.contains("-----BEGIN PUBLIC KEY-----"))
-            {
-                while ((line = pemReader.readLine()) != null)
-                {
-                    if (line.contains("-----END PUBLIC KEY"))
-                    {
+        while ((line = pemReader.readLine()) != null) {
+            if (line.contains("-----BEGIN PUBLIC KEY-----")) {
+                while ((line = pemReader.readLine()) != null) {
+                    if (line.contains("-----END PUBLIC KEY")) {
                         break;
                     }
                     content.append(line.trim());
@@ -91,8 +85,7 @@ public class RSAUtils
                 break;
             }
         }
-        if (line == null)
-        {
+        if (line == null) {
             throw new IOException("PUBLIC KEY" + " not found");
         }
 
@@ -101,22 +94,20 @@ public class RSAUtils
         return keyFactory.generatePublic(new X509EncodedKeySpec(Base64.decode(content.toString(), Base64.DEFAULT)));
     }
 
-    private static byte[] readSignature(String input) throws IOException
-    {
+    private static byte[] readSignature(String input) throws IOException {
         File sigFile = new File(input);
         int fileSize = (int) sigFile.length();
         FileInputStream signStream = new FileInputStream(sigFile);
         byte[] signBytes = new byte[fileSize];
         int readBytes = signStream.read(signBytes);
         signStream.close();
-        if(readBytes != fileSize){
+        if (readBytes != fileSize) {
             throw new IOException("Read failure");
         }
         return signBytes;
     }
 
-    private static boolean verifySignature(String input, byte[] sign, PublicKey pubKey) throws Exception
-    {
+    private static boolean verifySignature(String input, byte[] sign, PublicKey pubKey) throws Exception {
         Signature sg = Signature.getInstance(RSAUtils.SIGNATURE_ALGORITHM);
         sg.initVerify(pubKey);
         Log.i(TAG, "Signature Object Info: ");
@@ -129,7 +120,7 @@ public class RSAUtils
         byte[] buff = new byte[fileSize];
         int readBytes = in.read(buff);
         in.close();
-        if(readBytes != fileSize){
+        if (readBytes != fileSize) {
             throw new Exception("Read failure");
         }
 
@@ -140,15 +131,13 @@ public class RSAUtils
         return ok;
     }
 
-    public static boolean checkFileSignature(Context context, String filePath, String targetPath)
-    {
+    public static boolean checkFileSignature(Context context, String filePath, String targetPath) {
         boolean valid = false;
 
         unzip(filePath, targetPath);
 
         Resources resources = context.getResources();
-        try
-        {
+        try {
             String filename = resources.getString(R.string.configFilename);
             String fileXmlExt = resources.getString(R.string.config_xml);
             String fileSigExt = resources.getString(R.string.config_sig);
@@ -156,21 +145,18 @@ public class RSAUtils
             PublicKey pubKey = RSAUtils.readPublicKeyFromPemFormat(context);
             byte[] sign = RSAUtils.readSignature(targetPath + filename + fileSigExt);
             valid = RSAUtils.verifySignature(targetPath + filename + fileXmlExt, sign, pubKey);
-        } catch (Exception e)
-        {
-            Log.d(TAG, "File signature verification failed: "+ e.getLocalizedMessage());
+        } catch (Exception e) {
+            Log.d(TAG, "File signature verification failed: " + e.getLocalizedMessage());
         }
         return valid;
     }
 
-    public static void unzip(String filePath, String targetPath)
-    {
+    public static void unzip(String filePath, String targetPath) {
         File path = new File(targetPath);
         boolean notMkDirs = !path.mkdirs();
-        if(notMkDirs && !path.exists()){
+        if (notMkDirs && !path.exists()) {
             Log.e(TAG, "Couldn't create path: " + targetPath);
-        }
-        else {
+        } else {
             try {
                 FileInputStream fin = new FileInputStream(filePath);
                 ZipInputStream zin = new ZipInputStream(fin);
@@ -203,15 +189,13 @@ public class RSAUtils
         }
     }
 
-    private static void _dirChecker(String dir, String location)
-    {
+    private static void _dirChecker(String dir, String location) {
         String targetPath = location + dir;
         File f = new File(targetPath);
 
-        if (!f.isDirectory())
-        {
+        if (!f.isDirectory()) {
             boolean notMkDirs = !f.mkdirs();
-            if(notMkDirs && !f.exists()){
+            if (notMkDirs && !f.exists()) {
                 Log.e(TAG, "Couldn't create path: " + targetPath);
             }
         }

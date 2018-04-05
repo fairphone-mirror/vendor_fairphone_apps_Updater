@@ -29,10 +29,9 @@ import com.fairphone.updater.fragments.VersionDetailFragment.DetailLayoutType;
 import com.fairphone.updater.gappsinstaller.GappsInstallerHelper;
 import com.fairphone.updater.tools.Utils;
 
-public class MainFragment extends BaseFragment
-{
+public class MainFragment extends BaseFragment {
 
-	private static final String TAG = MainFragment.class.getSimpleName();
+    private static final String TAG = MainFragment.class.getSimpleName();
     public static final String SHARED_PREFERENCES_ENABLE_GAPPS = "SHARED_PREFERENCES_ENABLE_GAPPS_POPUP";
 
     private LinearLayout mVersionUpToDateGroup;
@@ -46,41 +45,35 @@ public class MainFragment extends BaseFragment
     private Version mDeviceVersion;
     private BroadcastReceiver newVersionbroadcastReceiver;
 
-	private RelativeLayout mGappsIcon;
+    private RelativeLayout mGappsIcon;
     private Button mGappsButton;
     private Button mGappsDismissButton;
     private LinearLayout mDevModeUrlContainer;
     private EditText mDevModeUrlEditText;
     private Button mDevModeUrlButton;
-	private int mIsDevModeCounter;
+    private int mIsDevModeCounter;
 
     @Override
-    public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState)
-    {
+    public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         // Inflate the layout for this fragment
         View view = inflater.inflate(R.layout.fragment_main, container, false);
 
         setupLayout(inflater, view);
-	    mDevModeUrlContainer.setVisibility(FairphoneUpdater.DEV_MODE_ENABLED ? View.VISIBLE : View.GONE);
-	    mIsDevModeCounter = FairphoneUpdater.DEV_MODE_ENABLED ? 0 : 10;
+        mDevModeUrlContainer.setVisibility(FairphoneUpdater.DEV_MODE_ENABLED ? View.VISIBLE : View.GONE);
+        mIsDevModeCounter = FairphoneUpdater.DEV_MODE_ENABLED ? 0 : 10;
 
-	    return view;
+        return view;
     }
 
-    private void updateHeader()
-    {
-        if (Version.IMAGE_TYPE_FAIRPHONE.equalsIgnoreCase(mDeviceVersion.getImageType()))
-        {
+    private void updateHeader() {
+        if (Version.IMAGE_TYPE_FAIRPHONE.equalsIgnoreCase(mDeviceVersion.getImageType())) {
             mainActivity.updateHeader(HeaderType.MAIN_FAIRPHONE, "", false);
-        }
-        else if (Version.IMAGE_TYPE_AOSP.equalsIgnoreCase(mDeviceVersion.getImageType()))
-        {
+        } else if (Version.IMAGE_TYPE_AOSP.equalsIgnoreCase(mDeviceVersion.getImageType())) {
             mainActivity.updateHeader(HeaderType.MAIN_ANDROID, "", false);
         }
     }
 
-    private void setupLayout(LayoutInflater inflater, View view)
-    {
+    private void setupLayout(LayoutInflater inflater, View view) {
         setupCurrentVersionGroup(inflater, view);
 
         // Version up to date group
@@ -103,9 +96,9 @@ public class MainFragment extends BaseFragment
         mGappsIcon = (RelativeLayout) view.findViewById(R.id.gapps_reminder_group);
 
         // Dev mode
-        mDevModeUrlEditText = (EditText)view.findViewById(R.id.dev_mode_url_edit_text);
-        mDevModeUrlButton = (Button)view.findViewById(R.id.dev_mode_url_ok_button);
-        mDevModeUrlContainer = (LinearLayout)view.findViewById(R.id.dev_mode_url_container);
+        mDevModeUrlEditText = (EditText) view.findViewById(R.id.dev_mode_url_edit_text);
+        mDevModeUrlButton = (Button) view.findViewById(R.id.dev_mode_url_ok_button);
+        mDevModeUrlContainer = (LinearLayout) view.findViewById(R.id.dev_mode_url_container);
 
         mDevModeUrlEditText.setText(FairphoneUpdater.otaDevDownloadUrl);
 
@@ -124,121 +117,94 @@ public class MainFragment extends BaseFragment
 
     }
 
-    private boolean getGappsInstalationButtonState()
-    {
+    private boolean getGappsInstalationButtonState() {
         boolean showGappsGroup = mSharedPreferences.getBoolean(SHARED_PREFERENCES_ENABLE_GAPPS, true);
         boolean gappsNotInstalled = !GappsInstallerHelper.areGappsInstalled();
         boolean hasStoreInfo = Utils.getGappsStore() != null;
-        return  showGappsGroup && gappsNotInstalled && hasStoreInfo;
+        return showGappsGroup && gappsNotInstalled && hasStoreInfo;
     }
 
-    private void disableGappsInstalationButton()
-    {
+    private void disableGappsInstalationButton() {
         Editor edit = mSharedPreferences.edit();
         edit.putBoolean(SHARED_PREFERENCES_ENABLE_GAPPS, false);
 
         edit.apply();
     }
 
-    private void setupCurrentVersionGroup(LayoutInflater inflater, View view)
-    {
-	    LinearLayout mCurrentVersionGroup = (LinearLayout) view.findViewById(R.id.current_version_group);
+    private void setupCurrentVersionGroup(LayoutInflater inflater, View view) {
+        LinearLayout mCurrentVersionGroup = (LinearLayout) view.findViewById(R.id.current_version_group);
 
         View updateGroupView = null;
-        if (Version.IMAGE_TYPE_FAIRPHONE.equalsIgnoreCase(mainActivity.getDeviceVersion().getImageType()))
-        {
+        if (Version.IMAGE_TYPE_FAIRPHONE.equalsIgnoreCase(mainActivity.getDeviceVersion().getImageType())) {
             updateGroupView = inflater.inflate(R.layout.fragment_main_update_available_fairphone, mCurrentVersionGroup);
-        }
-        else if (Version.IMAGE_TYPE_AOSP.equalsIgnoreCase(mainActivity.getDeviceVersion().getImageType()))
-        {
+        } else if (Version.IMAGE_TYPE_AOSP.equalsIgnoreCase(mainActivity.getDeviceVersion().getImageType())) {
             updateGroupView = inflater.inflate(R.layout.fragment_main_update_available_android, mCurrentVersionGroup);
         }
-        if (updateGroupView != null)
-        {
+        if (updateGroupView != null) {
             updateGroupView.setLayoutParams(mCurrentVersionGroup.getLayoutParams());
         }
     }
 
-    private void enableGappsGroup(boolean showAndEnable)
-    {
-        if (showAndEnable)
-        {
+    private void enableGappsGroup(boolean showAndEnable) {
+        if (showAndEnable) {
             mGappsIcon.setVisibility(View.VISIBLE);
 
-            mGappsButton.setOnClickListener(new OnClickListener()
-            {
+            mGappsButton.setOnClickListener(new OnClickListener() {
 
                 @Override
-                public void onClick(View v)
-                {
+                public void onClick(View v) {
                     startGappsInstall();
                 }
             });
 
-            mGappsDismissButton.setOnClickListener(new OnClickListener()
-            {
+            mGappsDismissButton.setOnClickListener(new OnClickListener() {
 
                 @Override
-                public void onClick(View v)
-                {
+                public void onClick(View v) {
                     mGappsIcon.setVisibility(View.GONE);
                     disableGappsInstalationButton();
                 }
             });
-        }
-        else
-        {
+        } else {
             mGappsIcon.setVisibility(View.GONE);
         }
     }
 
-    private void startGappsInstall()
-    {
+    private void startGappsInstall() {
         Fragment gappsFragment = mainActivity.startGappsInstall();
         mainActivity.changeFragment(gappsFragment);
     }
 
-    private void updateOtherOSOptionsGroup()
-    {
-        if (UpdaterData.getInstance().isFairphoneVersionListNotEmpty() || UpdaterData.getInstance().isAOSPVersionListNotEmpty())
-        {
+    private void updateOtherOSOptionsGroup() {
+        if (UpdaterData.getInstance().isFairphoneVersionListNotEmpty() || UpdaterData.getInstance().isAOSPVersionListNotEmpty()) {
             mOtherOSOptionsGroup.setVisibility(View.VISIBLE);
-            mOtherOSOptionsButton.setOnClickListener(new OnClickListener()
-            {
+            mOtherOSOptionsButton.setOnClickListener(new OnClickListener() {
 
                 @Override
-                public void onClick(View v)
-                {
+                public void onClick(View v) {
                     OtherOSOptionsFragment newFragment = new OtherOSOptionsFragment();
                     mainActivity.changeFragment(newFragment);
                 }
             });
-        }
-        else
-        {
+        } else {
             mOtherOSOptionsGroup.setVisibility(View.GONE);
         }
     }
 
-    void toogleUpdateAvailableGroup()
-    {
+    void toogleUpdateAvailableGroup() {
         updateCurrentVersionGroup();
 
-        if (mainActivity.isUpdateAvailable())
-        {
+        if (mainActivity.isUpdateAvailable()) {
             mVersionUpToDateGroup.setVisibility(View.GONE);
             mUpdateAvailableGroup.setVisibility(View.VISIBLE);
 
             updateUpdateAvailableGroup();
-        }
-        else
-        {
-            if (mUpdateAvailableGroup != null)
-            {
+        } else {
+            if (mUpdateAvailableGroup != null) {
                 mUpdateAvailableGroup.setVisibility(View.GONE);
             }
-            
-            if( mVersionUpToDateGroup != null){
+
+            if (mVersionUpToDateGroup != null) {
                 mVersionUpToDateGroup.setVisibility(View.VISIBLE);
             }
         }
@@ -246,20 +212,16 @@ public class MainFragment extends BaseFragment
         updateOtherOSOptionsGroup();
     }
 
-    private void updateUpdateAvailableGroup()
-    {
+    private void updateUpdateAvailableGroup() {
         mUpdateAvailableNameText.setText(mainActivity.getLatestVersionName());
-        mUpdateAvailableInstallButton.setOnClickListener(new OnClickListener()
-        {
+        mUpdateAvailableInstallButton.setOnClickListener(new OnClickListener() {
 
             @Override
-            public void onClick(View v)
-            {
+            public void onClick(View v) {
                 VersionDetailFragment fragment = new VersionDetailFragment(true);
 
                 Version latestVersion = mainActivity.getLatestVersion();
-                if (latestVersion != null)
-                {
+                if (latestVersion != null) {
                     fragment.setupFragment(latestVersion, getDetailLayoutFromDeviceVersion(latestVersion));
                     mainActivity.changeFragment(fragment);
                 }
@@ -267,45 +229,34 @@ public class MainFragment extends BaseFragment
         });
     }
 
-    private static VersionDetailFragment.DetailLayoutType getDetailLayoutFromDeviceVersion(Version latestVersion)
-    {
+    private static VersionDetailFragment.DetailLayoutType getDetailLayoutFromDeviceVersion(Version latestVersion) {
         VersionDetailFragment.DetailLayoutType type = DetailLayoutType.UPDATE_FAIRPHONE;
-        if (Version.IMAGE_TYPE_FAIRPHONE.equalsIgnoreCase(latestVersion.getImageType()))
-        {
+        if (Version.IMAGE_TYPE_FAIRPHONE.equalsIgnoreCase(latestVersion.getImageType())) {
             type = DetailLayoutType.UPDATE_FAIRPHONE;
-        }
-        else if (Version.IMAGE_TYPE_AOSP.equalsIgnoreCase(latestVersion.getImageType()))
-        {
+        } else if (Version.IMAGE_TYPE_AOSP.equalsIgnoreCase(latestVersion.getImageType())) {
             type = DetailLayoutType.UPDATE_ANDROID;
         }
         return type;
     }
 
-    private void updateCurrentVersionGroup()
-    {
+    private void updateCurrentVersionGroup() {
         String currentVersionName = mainActivity.getDeviceVersionName();
 
-        if (mVersionUpToDateCurrentVersionNameText != null)
-        {
+        if (mVersionUpToDateCurrentVersionNameText != null) {
             mVersionUpToDateCurrentVersionNameText.setText(currentVersionName);
-            mVersionUpToDateCurrentVersionNameText.setOnClickListener(new OnClickListener()
-            {
+            mVersionUpToDateCurrentVersionNameText.setOnClickListener(new OnClickListener() {
                 @Override
-                public void onClick(View v)
-                {
+                public void onClick(View v) {
                     onEnableDevMode();
                 }
             });
         }
 
-        if (mUpdateAvailableCurrentVersionNameText != null)
-        {
+        if (mUpdateAvailableCurrentVersionNameText != null) {
             mUpdateAvailableCurrentVersionNameText.setText(currentVersionName);
-            mUpdateAvailableCurrentVersionNameText.setOnClickListener(new OnClickListener()
-            {
+            mUpdateAvailableCurrentVersionNameText.setOnClickListener(new OnClickListener() {
                 @Override
-                public void onClick(View v)
-                {
+                public void onClick(View v) {
                     onEnableDevMode();
                 }
             });
@@ -313,8 +264,7 @@ public class MainFragment extends BaseFragment
     }
 
     @Override
-    public void onResume()
-    {
+    public void onResume() {
         super.onResume();
         setupBroadcastReceiver();
         registerBroadCastReceiver();
@@ -328,34 +278,26 @@ public class MainFragment extends BaseFragment
     }
 
     @Override
-    public void onPause()
-    {
+    public void onPause() {
         super.onPause();
 
         unregisterBroadCastReceiver();
     }
 
-    void setupBroadcastReceiver()
-    {
-        newVersionbroadcastReceiver = new BroadcastReceiver()
-        {
+    void setupBroadcastReceiver() {
+        newVersionbroadcastReceiver = new BroadcastReceiver() {
 
             @Override
-            public void onReceive(Context context, Intent intent)
-            {
+            public void onReceive(Context context, Intent intent) {
                 String action = intent.getAction();
 
-                if (FairphoneUpdater.FAIRPHONE_UPDATER_NEW_VERSION_RECEIVED.equals(action))
-                {
+                if (FairphoneUpdater.FAIRPHONE_UPDATER_NEW_VERSION_RECEIVED.equals(action)) {
                     mainActivity.updateLatestVersionFromConfig();
-                    if (mainActivity.getCurrentUpdaterState() != UpdaterState.DOWNLOAD && mainActivity.getCurrentUpdaterState() != UpdaterState.PREINSTALL)
-                    {
+                    if (mainActivity.getCurrentUpdaterState() != UpdaterState.DOWNLOAD && mainActivity.getCurrentUpdaterState() != UpdaterState.PREINSTALL) {
                         toogleUpdateAvailableGroup();
                         enableGappsGroup(getGappsInstalationButtonState());
                     }
-                }
-                else if (FairphoneUpdater.FAIRPHONE_UPDATER_CONFIG_DOWNLOAD_FAILED.equals(action))
-                {
+                } else if (FairphoneUpdater.FAIRPHONE_UPDATER_CONFIG_DOWNLOAD_FAILED.equals(action)) {
                     String link = intent.getStringExtra(FairphoneUpdater.FAIRPHONE_UPDATER_CONFIG_DOWNLOAD_LINK);
                     Toast.makeText(context.getApplicationContext(),
                             context.getResources().getString(R.string.config_file_download_link_error_message) + " " + link, Toast.LENGTH_LONG).show();
@@ -364,39 +306,34 @@ public class MainFragment extends BaseFragment
         };
     }
 
-    private void registerBroadCastReceiver()
-    {
+    private void registerBroadCastReceiver() {
         IntentFilter iFilter = new IntentFilter();
         iFilter.addAction(FairphoneUpdater.FAIRPHONE_UPDATER_NEW_VERSION_RECEIVED);
         iFilter.addAction(FairphoneUpdater.FAIRPHONE_UPDATER_CONFIG_DOWNLOAD_FAILED);
         mainActivity.registerReceiver(newVersionbroadcastReceiver, iFilter);
     }
 
-    private void unregisterBroadCastReceiver()
-    {
+    private void unregisterBroadCastReceiver() {
         mainActivity.unregisterReceiver(newVersionbroadcastReceiver);
     }
 
-	public void onEnableDevMode()
-	{
-		if (!FairphoneUpdater.DEV_MODE_ENABLED)
-		{
-			mIsDevModeCounter--;
+    public void onEnableDevMode() {
+        if (!FairphoneUpdater.DEV_MODE_ENABLED) {
+            mIsDevModeCounter--;
 
-			Log.d(TAG, "Developer mode in " + mIsDevModeCounter + " Clicks...");
+            Log.d(TAG, "Developer mode in " + mIsDevModeCounter + " Clicks...");
 
-			if (mIsDevModeCounter <= 0)
-			{
-				FairphoneUpdater.DEV_MODE_ENABLED = true;
+            if (mIsDevModeCounter <= 0) {
+                FairphoneUpdater.DEV_MODE_ENABLED = true;
 
-				Toast.makeText(mainActivity.getApplicationContext(), getResources().getString(R.string.dev_mode_message), Toast.LENGTH_LONG).show();
+                Toast.makeText(mainActivity.getApplicationContext(), getResources().getString(R.string.dev_mode_message), Toast.LENGTH_LONG).show();
 
-				Log.d(TAG, "Developer mode enabled for this session");
+                Log.d(TAG, "Developer mode enabled for this session");
 
-				mDevModeUrlContainer.setVisibility(FairphoneUpdater.DEV_MODE_ENABLED ? View.VISIBLE : View.GONE);
-				mainActivity.forceConfigDownload();
-				//Utils.downloadConfigFile(this, true);
-			}
-		}
-	}
+                mDevModeUrlContainer.setVisibility(FairphoneUpdater.DEV_MODE_ENABLED ? View.VISIBLE : View.GONE);
+                mainActivity.forceConfigDownload();
+                //Utils.downloadConfigFile(this, true);
+            }
+        }
+    }
 }

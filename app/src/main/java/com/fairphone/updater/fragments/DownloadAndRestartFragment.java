@@ -1,7 +1,6 @@
 package com.fairphone.updater.fragments;
 
 import android.annotation.SuppressLint;
-import android.support.v7.app.AlertDialog;
 import android.app.DownloadManager;
 import android.app.ProgressDialog;
 import android.content.BroadcastReceiver;
@@ -17,6 +16,7 @@ import android.os.AsyncTask;
 import android.os.Bundle;
 import android.os.Environment;
 import android.os.RecoverySystem;
+import android.support.v7.app.AlertDialog;
 import android.text.TextUtils;
 import android.util.Log;
 import android.view.LayoutInflater;
@@ -43,8 +43,7 @@ import java.io.File;
 import java.io.IOException;
 
 @SuppressLint("ValidFragment")
-public class DownloadAndRestartFragment extends BaseFragment
-{
+public class DownloadAndRestartFragment extends BaseFragment {
 
     private static final int PROGRESS_BAR_UPDATE_FREQUENCY_IN_MILLIS = 1000;
 
@@ -74,27 +73,22 @@ public class DownloadAndRestartFragment extends BaseFragment
     private long mLatestUpdateDownloadId;
     private TextView mDownloadCompleteLabel;
 
-    public DownloadAndRestartFragment(boolean isVersion)
-    {
+    public DownloadAndRestartFragment(boolean isVersion) {
         super();
 
         mIsVersion = isVersion;
     }
 
     @Override
-    public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState)
-    {
+    public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         // Inflate the layout for this fragment
         mIsZipInstall = UpdaterState.ZIP_INSTALL == mainActivity.getCurrentUpdaterState();
         View view;
-        if (mIsVersion)
-        {
+        if (mIsVersion) {
             mSelectedVersion = getSelectedVersion();
             view = inflateViewByImageType(inflater, container);
             mSelectedStore = null;
-        }
-        else
-        {
+        } else {
             mSelectedStore = mainActivity.getSelectedStore();
             view = inflateStoreView(inflater, container);
             mSelectedVersion = null;
@@ -107,7 +101,7 @@ public class DownloadAndRestartFragment extends BaseFragment
 
     private Version getSelectedVersion() {
         Version version;
-        if(mIsZipInstall) {
+        if (mIsZipInstall) {
             Resources resources = mainActivity.getResources();
 
             //Get the zip file name
@@ -121,59 +115,48 @@ public class DownloadAndRestartFragment extends BaseFragment
             version.setName(resources.getString(R.string.install) + " " + zipName);
             version.setDownloadLink(mainActivity.getZipFilePath());
             version.setId(Version.ZIP_INSTALL_VERSION);
-        } else
-        {
+        } else {
             version = mainActivity.getSelectedVersion();
         }
         return version;
     }
 
-    private View inflateViewByImageType(LayoutInflater inflater, ViewGroup container)
-    {
+    private View inflateViewByImageType(LayoutInflater inflater, ViewGroup container) {
         View view = inflater.inflate(R.layout.fragment_download_fairphone, container, false);
-        if (mSelectedVersion != null)
-        {
-            if (Version.IMAGE_TYPE_AOSP.equalsIgnoreCase(mSelectedVersion.getImageType()))
-            {
+        if (mSelectedVersion != null) {
+            if (Version.IMAGE_TYPE_AOSP.equalsIgnoreCase(mSelectedVersion.getImageType())) {
                 view = inflater.inflate(R.layout.fragment_download_android, container, false);
-            }
-            else if (Version.IMAGE_TYPE_FAIRPHONE.equalsIgnoreCase(mSelectedVersion.getImageType()))
-            {
+            } else if (Version.IMAGE_TYPE_FAIRPHONE.equalsIgnoreCase(mSelectedVersion.getImageType())) {
                 view = inflater.inflate(R.layout.fragment_download_fairphone, container, false);
             }
         }
         return view;
     }
 
-    private static View inflateStoreView(LayoutInflater inflater, ViewGroup container)
-    {
+    private static View inflateStoreView(LayoutInflater inflater, ViewGroup container) {
 
-	    return inflater.inflate(R.layout.fragment_download_app_store, container, false);
+        return inflater.inflate(R.layout.fragment_download_app_store, container, false);
     }
 
-    private void toggleDownloadProgressAndRestart()
-    {
+    private void toggleDownloadProgressAndRestart() {
         UpdaterState state = mainActivity.getCurrentUpdaterState();
-        switch (state)
-        {
+        switch (state) {
             case DOWNLOAD:
-	            mVersionInstallGroup.setVisibility(View.GONE);
-	            mVersionDownloadingGroup.setVisibility(View.VISIBLE);
+                mVersionInstallGroup.setVisibility(View.GONE);
+                mVersionDownloadingGroup.setVisibility(View.VISIBLE);
                 setupDownloadState();
                 break;
 
             case PREINSTALL:
             case ZIP_INSTALL:
-	            mVersionDownloadingGroup.setVisibility(View.GONE);
-	            mVersionInstallGroup.setVisibility(View.VISIBLE);
+                mVersionDownloadingGroup.setVisibility(View.GONE);
+                mVersionInstallGroup.setVisibility(View.VISIBLE);
 
-                mRestartButton.setOnClickListener(new OnClickListener()
-                {
+                mRestartButton.setOnClickListener(new OnClickListener() {
 
                     @Override
-                    public void onClick(View v)
-                    {
-                        if(Utils.isBatteryLevelOk(mainActivity)) {
+                    public void onClick(View v) {
+                        if (Utils.isBatteryLevelOk(mainActivity)) {
                             if (mIsVersion) {
                                 showEraseAllDataWarning();
                             } else if (mSelectedStore != null) {
@@ -208,15 +191,12 @@ public class DownloadAndRestartFragment extends BaseFragment
 
         }
 
-        mCancelButton.setOnClickListener(new OnClickListener()
-        {
+        mCancelButton.setOnClickListener(new OnClickListener() {
 
             @Override
-            public void onClick(View v)
-            {
+            public void onClick(View v) {
                 abortUpdateProcess("");
-                if(Utils.hasUnifiedPartition(mainActivity.getResources()))
-                {
+                if (Utils.hasUnifiedPartition(mainActivity.getResources())) {
                     Utils.clearCache();
                 }
                 mainActivity.runOnUiThread(new Runnable() {
@@ -229,64 +209,44 @@ public class DownloadAndRestartFragment extends BaseFragment
         });
     }
 
-    private void showEraseAllDataWarning()
-    {
-        if (mSelectedVersion != null && mSelectedVersion.hasEraseAllPartitionWarning())
-        {
+    private void showEraseAllDataWarning() {
+        if (mSelectedVersion != null && mSelectedVersion.hasEraseAllPartitionWarning()) {
             new AlertDialog.Builder(mainActivity).setTitle(android.R.string.dialog_alert_title).setMessage(R.string.erase_all_partitions_warning_message)
-                    .setPositiveButton(android.R.string.yes, new DialogInterface.OnClickListener()
-                    {
+                    .setPositiveButton(android.R.string.yes, new DialogInterface.OnClickListener() {
 
                         @Override
-                        public void onClick(DialogInterface dialog, int which)
-                        {
+                        public void onClick(DialogInterface dialog, int which) {
                             setupPreInstallState();
                         }
-                    }).setNegativeButton(android.R.string.no, new DialogInterface.OnClickListener()
-                    {
-                        public void onClick(DialogInterface dialog, int which)
-                        {
-                            // do nothing
-                        }
-                    }).show();
-        }
-        else
-        {
+                    }).setNegativeButton(android.R.string.no, new DialogInterface.OnClickListener() {
+                public void onClick(DialogInterface dialog, int which) {
+                    // do nothing
+                }
+            }).show();
+        } else {
             setupPreInstallState();
         }
     }
 
-    private void updateHeader()
-    {
-        if (mIsVersion && mSelectedVersion != null)
-        {
-            if (Version.IMAGE_TYPE_FAIRPHONE.equalsIgnoreCase(mSelectedVersion.getImageType()))
-            {
+    private void updateHeader() {
+        if (mIsVersion && mSelectedVersion != null) {
+            if (Version.IMAGE_TYPE_FAIRPHONE.equalsIgnoreCase(mSelectedVersion.getImageType())) {
                 mainActivity.updateHeader(HeaderType.MAIN_FAIRPHONE, "", false);
-            }
-            else if (Version.IMAGE_TYPE_AOSP.equalsIgnoreCase(mSelectedVersion.getImageType()))
-            {
+            } else if (Version.IMAGE_TYPE_AOSP.equalsIgnoreCase(mSelectedVersion.getImageType())) {
                 mainActivity.updateHeader(HeaderType.MAIN_ANDROID, "", false);
             }
-        }
-        else if (mSelectedStore != null)
-        {
+        } else if (mSelectedStore != null) {
             mainActivity.updateHeader(HeaderType.MAIN_APP_STORE, "", false);
-        }
-        else
-        {
+        } else {
             mainActivity.updateHeader(HeaderType.MAIN_FAIRPHONE, "", false);
         }
     }
 
-    private void startDownloadProgressUpdateThread()
-    {
-        new Thread(new Runnable()
-        {
+    private void startDownloadProgressUpdateThread() {
+        new Thread(new Runnable() {
 
             @Override
-            public void run()
-            {
+            public void run() {
                 boolean downloading = true;
 
                 long latestUpdateDownloadId = mainActivity.getLatestDownloadId();
@@ -294,43 +254,33 @@ public class DownloadAndRestartFragment extends BaseFragment
                 int count = GET_LATEST_DOWNLOAD_ID_RETRIES;
 
                 // Wait a sensible amount of time to get a correct reference to the download
-                while ((latestUpdateDownloadId <= 0) && count > 0)
-                {
-                    try
-                    {
+                while ((latestUpdateDownloadId <= 0) && count > 0) {
+                    try {
                         Thread.sleep(Utils.DELAY_HALF_SECOND);
                         count--;
                         latestUpdateDownloadId = mainActivity.getLatestDownloadId();
-                    } catch (InterruptedException e)
-                    {
+                    } catch (InterruptedException e) {
                         e.printStackTrace();
                     }
                 }
 
-                while (mDownloadManager != null && latestUpdateDownloadId != 0 && downloading)
-                {
+                while (mDownloadManager != null && latestUpdateDownloadId != 0 && downloading) {
 
                     DownloadManager.Query q = new DownloadManager.Query();
                     q.setFilterById(latestUpdateDownloadId);
 
                     Cursor cursor = mDownloadManager != null ? mDownloadManager.query(q) : null;
 
-                    if (cursor != null && cursor.moveToFirst())
-                    {
-                        try
-                        {
+                    if (cursor != null && cursor.moveToFirst()) {
+                        try {
                             int bytes_downloaded = cursor.getInt(cursor.getColumnIndex(DownloadManager.COLUMN_BYTES_DOWNLOADED_SO_FAR));
                             int bytes_total = cursor.getInt(cursor.getColumnIndex(DownloadManager.COLUMN_TOTAL_SIZE_BYTES));
 
-                            if ((bytes_total + Utils.BUFFER_SIZE_10_MBYTES) > Utils.getAvailablePartitionSizeInBytes(Environment.getExternalStorageDirectory()))
-                            {
+                            if ((bytes_total + Utils.BUFFER_SIZE_10_MBYTES) > Utils.getAvailablePartitionSizeInBytes(Environment.getExternalStorageDirectory())) {
                                 downloading = false;
                                 abortUpdateProcess(getResources().getString(R.string.no_space_available_sd_card_message));
-                            }
-                            else
-                            {
-                                switch (cursor.getInt(cursor.getColumnIndex(DownloadManager.COLUMN_STATUS)))
-                                {
+                            } else {
+                                switch (cursor.getInt(cursor.getColumnIndex(DownloadManager.COLUMN_STATUS))) {
                                     case DownloadManager.STATUS_SUCCESSFUL:
                                     case DownloadManager.STATUS_FAILED:
                                         downloading = false;
@@ -345,30 +295,23 @@ public class DownloadAndRestartFragment extends BaseFragment
                                 mVersionDownloadProgressBar.setProgress(bytes_downloaded);
                                 mVersionDownloadProgressBar.setMax(bytes_total);
                             }
-                        } catch (Exception e)
-                        {
+                        } catch (Exception e) {
                             downloading = false;
                             Log.e(TAG, "Error updating download progress: " + e.getMessage());
                         }
 
                         cursor.close();
-                        try
-                        {
+                        try {
                             Thread.sleep(PROGRESS_BAR_UPDATE_FREQUENCY_IN_MILLIS);
-                        } catch (InterruptedException e)
-                        {
+                        } catch (InterruptedException e) {
                             e.printStackTrace();
                         }
-                    }
-                    else
-                    {
-                        if (cursor != null)
-                        {
+                    } else {
+                        if (cursor != null) {
                             downloading = false;
                             cursor.close();
                         }
-                        if (mDownloadManager == null)
-                        {
+                        if (mDownloadManager == null) {
                             downloading = false;
                         }
                     }
@@ -377,8 +320,7 @@ public class DownloadAndRestartFragment extends BaseFragment
         }).start();
     }
 
-    private void setupLayout(View view)
-    {
+    private void setupLayout(View view) {
         mDownloadVersionName = (TextView) view.findViewById(R.id.download_version_name_text);
         mDownloadCompleteLabel = (TextView) view.findViewById(R.id.download_complete_label);
 
@@ -394,8 +336,7 @@ public class DownloadAndRestartFragment extends BaseFragment
     }
 
     @Override
-    public void onResume()
-    {
+    public void onResume() {
         super.onResume();
 
         setupInstallationReceivers();
@@ -407,32 +348,24 @@ public class DownloadAndRestartFragment extends BaseFragment
         updateHeader();
 
         DownloadableItem item = mIsVersion ? mSelectedVersion : mSelectedStore;
-        if (item != null)
-        {
+        if (item != null) {
             mDownloadVersionName.setText(mainActivity.getItemName(item, mIsVersion));
-            if(mIsZipInstall)
-            {
+            if (mIsZipInstall) {
                 mDownloadCompleteLabel.setVisibility(View.GONE);
-            }
-            else
-            {
+            } else {
                 mDownloadCompleteLabel.setVisibility(View.VISIBLE);
             }
         }
         toggleDownloadProgressAndRestart();
     }
 
-    private void registerNetworkStatusBroadcastReceiver()
-    {
-		unregisterNetworkStatusBroadcastReceiver();
+    private void registerNetworkStatusBroadcastReceiver() {
+        unregisterNetworkStatusBroadcastReceiver();
         // Setup monitoring for future connectivity status changes
-		mNetworkStateReceiver = new BroadcastReceiver()
-        {
+        mNetworkStateReceiver = new BroadcastReceiver() {
             @Override
-            public void onReceive(Context context, Intent intent)
-            {
-                if (intent.getBooleanExtra(ConnectivityManager.EXTRA_NO_CONNECTIVITY, false))
-                {
+            public void onReceive(Context context, Intent intent) {
+                if (intent.getBooleanExtra(ConnectivityManager.EXTRA_NO_CONNECTIVITY, false)) {
                     Log.w(TAG, "Aborted due to connection failure.");
                     abortUpdateProcess("");
                     mainActivity.runOnUiThread(new Runnable() {
@@ -449,10 +382,8 @@ public class DownloadAndRestartFragment extends BaseFragment
         mainActivity.registerReceiver(mNetworkStateReceiver, filter);
     }
 
-    private void unregisterNetworkStatusBroadcastReceiver()
-    {
-        if (mNetworkStateReceiver != null)
-        {
+    private void unregisterNetworkStatusBroadcastReceiver() {
+        if (mNetworkStateReceiver != null) {
             mainActivity.unregisterReceiver(mNetworkStateReceiver);
 
             mNetworkStateReceiver = null;
@@ -460,8 +391,7 @@ public class DownloadAndRestartFragment extends BaseFragment
     }
 
     @Override
-    public void onPause()
-    {
+    public void onPause() {
         super.onPause();
 
         unregisterBroadCastReceiver();
@@ -469,29 +399,24 @@ public class DownloadAndRestartFragment extends BaseFragment
         unregisterNetworkStatusBroadcastReceiver();
     }
 
-    private void setupInstallationReceivers()
-    {
+    private void setupInstallationReceivers() {
         mDownloadManager = (DownloadManager) mainActivity.getSystemService(Context.DOWNLOAD_SERVICE);
 
         mDownloadBroadCastReceiver = new DownloadBroadCastReceiver();
     }
 
-    private void registerDownloadBroadCastReceiver()
-    {
+    private void registerDownloadBroadCastReceiver() {
         mainActivity.registerReceiver(mDownloadBroadCastReceiver, new IntentFilter(DownloadManager.ACTION_DOWNLOAD_COMPLETE));
     }
 
-    private void unregisterBroadCastReceiver()
-    {
+    private void unregisterBroadCastReceiver() {
         mainActivity.unregisterReceiver(mDownloadBroadCastReceiver);
     }
 
-    private class DownloadBroadCastReceiver extends BroadcastReceiver
-    {
+    private class DownloadBroadCastReceiver extends BroadcastReceiver {
 
         @Override
-        public void onReceive(Context context, Intent intent)
-        {
+        public void onReceive(Context context, Intent intent) {
 
             mainActivity.getLatestUpdateDownloadIdFromSharedPreference();
 
@@ -499,26 +424,22 @@ public class DownloadAndRestartFragment extends BaseFragment
         }
     }
 
-    private void updateDownloadFile()
-    {
+    private void updateDownloadFile() {
 
         long downloadId = mainActivity.getLatestDownloadId();
 
-        if (downloadId != 0)
-        {
+        if (downloadId != 0) {
             DownloadManager.Query query = new DownloadManager.Query();
 
             query.setFilterById(downloadId);
 
             Cursor cursor = mDownloadManager != null ? mDownloadManager.query(query) : null;
 
-            if (cursor != null && cursor.moveToFirst())
-            {
+            if (cursor != null && cursor.moveToFirst()) {
                 int columnIndex = cursor.getColumnIndex(DownloadManager.COLUMN_STATUS);
                 int status = cursor.getInt(columnIndex);
 
-                switch (status)
-                {
+                switch (status) {
 
                     case DownloadManager.STATUS_SUCCESSFUL:
                         mainActivity.updateStatePreference(UpdaterState.PREINSTALL);
@@ -532,13 +453,10 @@ public class DownloadAndRestartFragment extends BaseFragment
                         Resources resources = getResources();
                         DownloadableItem item = mIsVersion ? mSelectedVersion : mSelectedStore;
                         String error;
-                        if (item != null)
-                        {
+                        if (item != null) {
                             String downloadTitle = Utils.getDownloadTitleFromDownloadableItem(getResources(), item, mIsVersion);
                             error = resources.getString(R.string.error_downloading) + " " + downloadTitle;
-                        }
-                        else
-                        {
+                        } else {
                             error = resources.getString(R.string.error_downloading);
                         }
                         abortUpdateProcess(error);
@@ -553,15 +471,12 @@ public class DownloadAndRestartFragment extends BaseFragment
                     default:
                         break;
                 }
-            }
-            else
-            {
+            } else {
                 abortUpdateProcess("");
 
             }
 
-            if (cursor != null)
-            {
+            if (cursor != null) {
                 cursor.close();
             }
         }
@@ -571,16 +486,13 @@ public class DownloadAndRestartFragment extends BaseFragment
     // PRE INSTALL
     // ************************************************************************************
 
-    private void setupPreInstallState()
-    {
+    private void setupPreInstallState() {
         Resources resources = mainActivity.getResources();
         DownloadableItem item = mIsVersion ? mSelectedVersion : mSelectedStore;
-        if (item != null)
-        {
+        if (item != null) {
             File file = new File(getDownloadPath(item));
 
-            if (file.exists())
-            {
+            if (file.exists()) {
                 copyUpdateToCache(file);
             }
         }
@@ -590,36 +502,32 @@ public class DownloadAndRestartFragment extends BaseFragment
     // DOWNLOAD UPDATE
     // ************************************************************************************
 
-    void setupDownloadState()
-    {
+    void setupDownloadState() {
         DownloadableItem item = mIsVersion ? mSelectedVersion : mSelectedStore;
 
         // setup the download state views
-        if (item == null)
-        {
+        if (item == null) {
             Resources resources = getResources();
 
             // we don't have the lastest.xml so get back to initial state
             File updateDir = new File(getContext().getApplicationContext().getExternalFilesDir(null).getAbsolutePath() + File.separator);
 
-	        final boolean notDeleted = !updateDir.delete();
-	        if(notDeleted) {
-		        Log.d(TAG, "Unable to delete " + updateDir.getAbsolutePath());
-	        }
+            final boolean notDeleted = !updateDir.delete();
+            if (notDeleted) {
+                Log.d(TAG, "Unable to delete " + updateDir.getAbsolutePath());
+            }
 
-	        abortUpdateProcess("");
+            abortUpdateProcess("");
 
             return;
         }
 
         // if there is a download ID on the shared preferences
-        if (mLatestUpdateDownloadId == 0)
-        {
+        if (mLatestUpdateDownloadId == 0) {
             mLatestUpdateDownloadId = mainActivity.getLatestUpdateDownloadIdFromSharedPreference();
 
             // invalid download Id
-            if (mLatestUpdateDownloadId == 0)
-            {
+            if (mLatestUpdateDownloadId == 0) {
                 abortUpdateProcess("");
                 return;
             }
@@ -628,8 +536,7 @@ public class DownloadAndRestartFragment extends BaseFragment
         updateDownloadFile();
     }
 
-    private void startPreInstall()
-    {
+    private void startPreInstall() {
         final Resources resources = getResources();
         DownloadableItem item = mIsVersion ? mSelectedVersion : mSelectedStore;
 
@@ -637,8 +544,7 @@ public class DownloadAndRestartFragment extends BaseFragment
 
         boolean fileNotExists = !Utils.fileExists(otaPackagePath);
 
-        if (fileNotExists)
-        {
+        if (fileNotExists) {
             abortUpdateProcess(resources.getString(R.string.file_not_found_message) + ": " + otaPackagePath);
             mainActivity.runOnUiThread(new Runnable() {
                 @Override
@@ -646,9 +552,7 @@ public class DownloadAndRestartFragment extends BaseFragment
                     mainActivity.onBackPressed();
                 }
             });
-        }
-        else if (item != null)
-        {
+        } else if (item != null) {
             new Thread(new Runnable() {
                 @SuppressLint("CommitPrefEdits")
                 @Override
@@ -657,8 +561,7 @@ public class DownloadAndRestartFragment extends BaseFragment
                     editor.remove(UpdaterService.PREFERENCE_REINSTALL_GAPPS);
                     editor.commit();
 
-                    if (Utils.hasUnifiedPartition(resources))
-                    {
+                    if (Utils.hasUnifiedPartition(resources)) {
                         removeLastUpdateDownload();
                     }
 
@@ -694,9 +597,7 @@ public class DownloadAndRestartFragment extends BaseFragment
                     }
                 }
             }).start();
-        }
-        else
-        {
+        } else {
             Log.e(TAG, "Null item");
             abortUpdateProcess("");
             mainActivity.runOnUiThread(new Runnable() {
@@ -709,40 +610,30 @@ public class DownloadAndRestartFragment extends BaseFragment
         }
     }
 
-    private void clearConfigFile()
-    {
+    private void clearConfigFile() {
         long cfgFile = mainActivity.getConfigFileDownloadIdFromSharedPreference();
-        if (cfgFile != 0 && mDownloadManager != null)
-        {
+        if (cfgFile != 0 && mDownloadManager != null) {
             mDownloadManager.remove(cfgFile);
         }
         mainActivity.clearConfigFileDownloadId();
         VersionParserHelper.removeConfigFiles(mainActivity);
     }
 
-    private void copyUpdateToCache(File file)
-    {
-        if (Utils.canCopyToCache(file))
-        {
+    private void copyUpdateToCache(File file) {
+        if (Utils.canCopyToCache(file)) {
             DownloadableItem item = mIsVersion ? mSelectedVersion : mSelectedStore;
 
-            if (item != null)
-            {
+            if (item != null) {
                 if (copyTask != null) {
                     return;
                 }
                 copyTask = new CopyFileToCacheTask();
                 copyTask.execute(file.getPath(), Environment.getDownloadCacheDirectory() + "/" + Utils.getFilenameFromDownloadableItem(item, mIsVersion));
-            }
-            else
-            {
+            } else {
                 abortUpdateProcess(getResources().getString(R.string.no_space_available_cache_message));
             }
-        }
-        else
-        {
-            if (Utils.hasUnifiedPartition(getResources()))
-            {
+        } else {
+            if (Utils.hasUnifiedPartition(getResources())) {
                 Log.w(TAG, "No space on cache. Defaulting to Sdcard");
                 abortUpdateProcess(getResources().getString(R.string.no_space_available_cache_message));
             }
@@ -773,15 +664,13 @@ public class DownloadAndRestartFragment extends BaseFragment
             p = Runtime.getRuntime().exec(resource.getString(R.string.removeText2SpeechCommand));
             p.waitFor();
         } catch (IOException | InterruptedException e) {
-            Log.d(TAG, "Failed to remove files from data:" +e);
+            Log.d(TAG, "Failed to remove files from data:" + e);
         }
     }
 
-    void removeLastUpdateDownload()
-    {
+    void removeLastUpdateDownload() {
         long latestUpdateDownloadId = mainActivity.getLatestUpdateDownloadIdFromSharedPreference();
-        if (latestUpdateDownloadId != 0 && mDownloadManager != null)
-        {
+        if (latestUpdateDownloadId != 0 && mDownloadManager != null) {
             // residue download ID
             mDownloadManager.remove(latestUpdateDownloadId);
 
@@ -789,18 +678,15 @@ public class DownloadAndRestartFragment extends BaseFragment
         }
     }
 
-    private class CopyFileToCacheTask extends AsyncTask<String, Integer, Integer>
-    {
+    private class CopyFileToCacheTask extends AsyncTask<String, Integer, Integer> {
 
         ProgressDialog mProgress;
 
         @Override
-        protected Integer doInBackground(String... params)
-        {
+        protected Integer doInBackground(String... params) {
 
             // check the correct number of
-            if (params.length != 2)
-            {
+            if (params.length != 2) {
                 return -1;
             }
 
@@ -814,8 +700,7 @@ public class DownloadAndRestartFragment extends BaseFragment
 
             DownloadableItem item = mIsVersion ? mSelectedVersion : mSelectedStore;
 
-            if (!(Utils.checkMD5(item.getMd5Sum(), otaOriginalFile) || mIsZipInstall))
-            {
+            if (!(Utils.checkMD5(item.getMd5Sum(), otaOriginalFile) || mIsZipInstall)) {
                 mainActivity.runOnUiThread(new Runnable() {
                     @Override
                     public void run() {
@@ -829,14 +714,12 @@ public class DownloadAndRestartFragment extends BaseFragment
                     }
                 });
                 removeLastUpdateDownload();
-            }
-            else if (otaOriginalFile.exists())
-            {
-	            try {
-		            Utils.copy(otaOriginalFile, otaDestinyFile);
-	            } catch (IOException e) {
+            } else if (otaOriginalFile.exists()) {
+                try {
+                    Utils.copy(otaOriginalFile, otaDestinyFile);
+                } catch (IOException e) {
                     String error = mainActivity.getResources().getString(R.string.copy_to_cache_failed_message);
-		            Log.e(TAG, error + ": " + originalFilePath + ". " + e.getLocalizedMessage());
+                    Log.e(TAG, error + ": " + originalFilePath + ". " + e.getLocalizedMessage());
                     abortUpdateProcess(error);
                     mainActivity.runOnUiThread(new Runnable() {
                         @Override
@@ -844,10 +727,8 @@ public class DownloadAndRestartFragment extends BaseFragment
                             mainActivity.onBackPressed();
                         }
                     });
-	            }
-            }
-            else
-            {
+                }
+            } else {
                 Resources resources = mainActivity.getResources();
                 String error = resources.getString(R.string.copy_to_cache_failed_message) + ". " + resources.getString(R.string.file_not_found_message) + ": " + originalFilePath;
                 Log.e(TAG, error);
@@ -863,26 +744,21 @@ public class DownloadAndRestartFragment extends BaseFragment
             return 1;
         }
 
-        protected void onProgressUpdate(Integer... progress)
-        {
+        protected void onProgressUpdate(Integer... progress) {
 
         }
 
-        protected void onPreExecute()
-        {
-            if (mProgress == null)
-            {
+        protected void onPreExecute() {
+            if (mProgress == null) {
                 String title = "";
                 String message = mainActivity.getResources().getString(R.string.please_be_patient);
                 mProgress = ProgressDialog.show(mainActivity, title, message, true, false);
             }
         }
 
-        protected void onPostExecute(Integer result)
-        {
+        protected void onPostExecute(Integer result) {
             // disable the spinner
-            if (mProgress != null)
-            {
+            if (mProgress != null) {
                 mProgress.dismiss();
                 mProgress = null;
             }
@@ -890,24 +766,19 @@ public class DownloadAndRestartFragment extends BaseFragment
         }
     }
 
-    private String getDownloadPath(DownloadableItem item)
-    {
+    private String getDownloadPath(DownloadableItem item) {
         String path;
-        if(mIsZipInstall)
-        {
-           path = mainActivity.getZipFilePath();
-        }
-        else
-        {
+        if (mIsZipInstall) {
+            path = mainActivity.getZipFilePath();
+        } else {
             Resources resources = mainActivity.getResources();
             path = getContext().getApplicationContext().getExternalFilesDir(null).getAbsolutePath() + File.separator + Utils.getFilenameFromDownloadableItem(item, mIsVersion);
         }
         return path;
     }
 
-    public void abortUpdateProcess(final String reason)
-    {
-        if(!TextUtils.isEmpty(reason)) {
+    public void abortUpdateProcess(final String reason) {
+        if (!TextUtils.isEmpty(reason)) {
             mainActivity.runOnUiThread(new Runnable() {
                 @Override
                 public void run() {

@@ -1,21 +1,20 @@
 package com.fairphone.updater;
 
 import android.Manifest;
-import android.content.pm.PackageManager;
-import android.support.annotation.NonNull;
-import android.support.v4.app.ActivityCompat;
-import android.support.v7.app.AlertDialog;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.SharedPreferences.Editor;
+import android.content.pm.PackageManager;
 import android.content.res.Resources;
 import android.net.Uri;
 import android.os.Bundle;
-import android.provider.Settings;
+import android.support.annotation.NonNull;
+import android.support.v4.app.ActivityCompat;
 import android.support.v4.app.Fragment;
 import android.support.v4.app.FragmentManager;
 import android.support.v4.app.FragmentTransaction;
+import android.support.v7.app.AlertDialog;
 import android.support.v7.app.AppCompatActivity;
 import android.text.Html;
 import android.text.TextUtils;
@@ -40,8 +39,7 @@ import com.fairphone.updater.gappsinstaller.GappsInstallerHelper;
 import com.fairphone.updater.tools.PrivilegeChecker;
 import com.fairphone.updater.tools.Utils;
 
-public class FairphoneUpdater extends AppCompatActivity
-{
+public class FairphoneUpdater extends AppCompatActivity {
 
     private static final String TAG = FairphoneUpdater.class.getSimpleName();
 
@@ -68,18 +66,17 @@ public class FairphoneUpdater extends AppCompatActivity
     public static final String FAIRPHONE_UPDATER_CONFIG_DOWNLOAD_LINK = "FairphoneUpdater.ConfigFile.Download.LINK";
 
     public static final String PREFERENCE_SELECTED_STORE_NUMBER = "SelectedStoreNumber";
-    
+
     public static final String PREFERENCE_OTA_DOWNLOAD_URL = "OtaDownloadUrl";
 
     public static final String PREFERENCE_BETA_MODE = "BetaMode";
-    
+
     private static final String TAG_FIRST_FRAGMENT = "FIRST_FRAGMENT";
     private String mZipPath;
     private AlertDialog internetOffDialog;
 
 
-	public static enum UpdaterState
-    {
+    public static enum UpdaterState {
         NORMAL, DOWNLOAD, PREINSTALL, ZIP_INSTALL
     }
 
@@ -112,8 +109,8 @@ public class FairphoneUpdater extends AppCompatActivity
     private Store mSelectedStore;
 
     private TextView headerMainAppStoreText;
-    public enum HeaderType
-    {
+
+    public enum HeaderType {
         MAIN_FAIRPHONE, MAIN_ANDROID, MAIN_APP_STORE, FAIRPHONE, ANDROID, OTHER_OS, APP_STORE
     }
 
@@ -135,13 +132,12 @@ public class FairphoneUpdater extends AppCompatActivity
     };
 
     @Override
-    protected void onCreate(Bundle savedInstanceState)
-    {
+    protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         mSharedPreferences = getSharedPreferences(FAIRPHONE_UPDATER_PREFERENCES, MODE_PRIVATE);
 
         onNewIntent(getIntent());
-        
+
         setContentView(R.layout.activity_updater);
 
         DEV_MODE_ENABLED = false;
@@ -168,9 +164,9 @@ public class FairphoneUpdater extends AppCompatActivity
         isDeviceSupported();
 
         isPriviligedApp();
-        
+
         setupBetaStatus();
-        
+
         // check current state
         mCurrentState = getCurrentUpdaterState();
 
@@ -179,12 +175,9 @@ public class FairphoneUpdater extends AppCompatActivity
             mSharedPreferences.edit().remove(UpdaterService.LAST_CONFIG_DOWNLOAD_IN_MS).apply();
         }
 
-        if (mDeviceVersion != null)
-        {
+        if (mDeviceVersion != null) {
             mLatestVersion = isConfigLoaded ? UpdaterData.getInstance().getLatestVersion(mDeviceVersion.getImageType()) : null;
-        }
-        else
-        {
+        } else {
             mLatestVersion = null;
         }
 
@@ -198,32 +191,25 @@ public class FairphoneUpdater extends AppCompatActivity
     }
 
 
-    
-    void setupBetaStatus()
-    {
+    void setupBetaStatus() {
         BETA_MODE_ENABLED = mSharedPreferences.getBoolean(PREFERENCE_BETA_MODE, getResources().getBoolean(R.bool.defaultBetaStatus));
     }
 
-    private void isDeviceSupported()
-    {
-        if(Utils.isDeviceUnsupported(this))
-        {
+    private void isDeviceSupported() {
+        if (Utils.isDeviceUnsupported(this)) {
             Toast.makeText(this, R.string.device_not_supported_message, Toast.LENGTH_LONG).show();
             finish();
         }
     }
 
-    private void isPriviligedApp()
-    {
-        if(!PrivilegeChecker.isPrivilegedApp())
-        {
+    private void isPriviligedApp() {
+        if (!PrivilegeChecker.isPrivilegedApp()) {
             Toast.makeText(this, R.string.unprivileged_message, Toast.LENGTH_LONG).show();
             finish();
         }
     }
 
-    void getSelectedVersionFromSharedPreferences()
-    {
+    void getSelectedVersionFromSharedPreferences() {
         String versionImageType = mSharedPreferences.getString(PREFERENCE_SELECTED_VERSION_TYPE, "");
         String versionNumber = "0";
         try {
@@ -234,8 +220,7 @@ public class FairphoneUpdater extends AppCompatActivity
         mSelectedVersion = UpdaterData.getInstance().getVersion(versionImageType, versionNumber);
     }
 
-    void getSelectedStoreFromSharedPreferences()
-    {
+    void getSelectedStoreFromSharedPreferences() {
         String storeNumber = "-1";
         try {
             storeNumber = mSharedPreferences.getString(PREFERENCE_SELECTED_STORE_NUMBER, "-1");
@@ -245,13 +230,11 @@ public class FairphoneUpdater extends AppCompatActivity
         mSelectedStore = UpdaterData.getInstance().getStore(storeNumber);
     }
 
-    public UpdaterState getCurrentUpdaterState()
-    {
+    public UpdaterState getCurrentUpdaterState() {
 
         String currentState = mSharedPreferences.getString(PREFERENCE_CURRENT_UPDATER_STATE, null);
 
-        if (TextUtils.isEmpty(currentState))
-        {
+        if (TextUtils.isEmpty(currentState)) {
             currentState = UpdaterState.NORMAL.name();
 
             updateStatePreference(UpdaterState.NORMAL);
@@ -260,13 +243,11 @@ public class FairphoneUpdater extends AppCompatActivity
         return UpdaterState.valueOf(currentState);
     }
 
-    long getLongPreference(String key)
-    {
+    long getLongPreference(String key) {
         return mSharedPreferences.getLong(key, 0);
     }
 
-    void savePreference(String key, long value)
-    {
+    void savePreference(String key, long value) {
         Editor editor = mSharedPreferences.edit();
 
         editor.putLong(key, value);
@@ -274,7 +255,7 @@ public class FairphoneUpdater extends AppCompatActivity
         editor.commit();
     }
 
-    public void changeOTADownloadURL(String newUrl){
+    public void changeOTADownloadURL(String newUrl) {
         otaDevDownloadUrl = TextUtils.isEmpty(newUrl) ? getResources().getString(R.string.downloadUrl) : newUrl;
 
         Editor editor = mSharedPreferences.edit();
@@ -282,12 +263,11 @@ public class FairphoneUpdater extends AppCompatActivity
         editor.commit();
     }
 
-    public void forceConfigDownload(){
+    public void forceConfigDownload() {
         Utils.startUpdaterService(getApplicationContext(), true);
     }
 
-    private void initHeaderViews()
-    {
+    private void initHeaderViews() {
         headerMainFairphoneText = (TextView) findViewById(R.id.header_main_fairphone_text);
         headerMainAndroidText = (TextView) findViewById(R.id.header_main_android_text);
         headerMainAppStoreText = (TextView) findViewById(R.id.header_main_app_store_text);
@@ -296,11 +276,9 @@ public class FairphoneUpdater extends AppCompatActivity
         headerOtherOSText = (TextView) findViewById(R.id.header_other_os_text);
         headerAppStoreText = (TextView) findViewById(R.id.header_app_store_text);
 
-        OnClickListener headerBackPressListener = new OnClickListener()
-        {
+        OnClickListener headerBackPressListener = new OnClickListener() {
             @Override
-            public void onClick(View v)
-            {
+            public void onClick(View v) {
                 onBackPressed();
             }
         };
@@ -313,29 +291,25 @@ public class FairphoneUpdater extends AppCompatActivity
         headerFairphoneInfoButton = (ImageButton) findViewById(R.id.header_fairphone_info_button);
         headerAndroidInfoButton = (ImageButton) findViewById(R.id.header_android_info_button);
 
-        headerFairphoneInfoButton.setOnClickListener(new OnClickListener()
-        {
+        headerFairphoneInfoButton.setOnClickListener(new OnClickListener() {
 
             @Override
-            public void onClick(View v)
-            {
+            public void onClick(View v) {
                 showInfoPopupDialog(DetailLayoutType.FAIRPHONE);
             }
         });
 
-        headerAndroidInfoButton.setOnClickListener(new OnClickListener()
-        {
+        headerAndroidInfoButton.setOnClickListener(new OnClickListener() {
 
             @Override
-            public void onClick(View v)
-            {
+            public void onClick(View v) {
                 showInfoPopupDialog(DetailLayoutType.ANDROID);
             }
         });
     }
 
     private void setupHeader() {
-        if(BETA_MODE_ENABLED) {
+        if (BETA_MODE_ENABLED) {
             String input = "<br /><small><font color=" + getResources().getColor(R.color.design_pink) + ">" + getResources().getString(R.string.beta_mode) + "</font></small>";
             headerMainFairphoneText.append(Html.fromHtml(input));
             headerMainAndroidText.append(Html.fromHtml(input));
@@ -343,36 +317,30 @@ public class FairphoneUpdater extends AppCompatActivity
         }
     }
 
-    private void showInfoPopupDialog(DetailLayoutType layoutType)
-    {
+    private void showInfoPopupDialog(DetailLayoutType layoutType) {
         FragmentManager fm = getSupportFragmentManager();
         InfoPopupDialog popupDialog = new InfoPopupDialog(layoutType);
         popupDialog.show(fm, layoutType.name());
     }
 
     @Override
-    public void onBackPressed()
-    {
+    public void onBackPressed() {
         Fragment fragment = getTopFragment();
-        if (fragment != null && fragment instanceof DownloadAndRestartFragment && getCurrentUpdaterState() != UpdaterState.NORMAL)
-        {
+        if (fragment != null && fragment instanceof DownloadAndRestartFragment && getCurrentUpdaterState() != UpdaterState.NORMAL) {
             ((DownloadAndRestartFragment) fragment).abortUpdateProcess("");
         }
 
-        if (fragment != null && TAG_FIRST_FRAGMENT.equals(fragment.getTag()))
-        {
+        if (fragment != null && TAG_FIRST_FRAGMENT.equals(fragment.getTag())) {
             clearSelectedItems();
             finish();
         }
-        
+
         super.onBackPressed();
     }
 
-    public void updateHeader(HeaderType type, String headerText, boolean showInfo)
-    {
+    public void updateHeader(HeaderType type, String headerText, boolean showInfo) {
 
-        switch (type)
-        {
+        switch (type) {
             case FAIRPHONE:
                 headerMainFairphoneText.setVisibility(View.GONE);
                 headerMainAndroidText.setVisibility(View.GONE);
@@ -384,8 +352,7 @@ public class FairphoneUpdater extends AppCompatActivity
 
                 headerFairphoneText.setText(headerText);
 
-                if (showInfo && mIsFirstTimeFairphone)
-                {
+                if (showInfo && mIsFirstTimeFairphone) {
                     showInfoPopupDialog(DetailLayoutType.UPDATE_FAIRPHONE);
                     Editor editor = mSharedPreferences.edit();
 
@@ -410,8 +377,7 @@ public class FairphoneUpdater extends AppCompatActivity
 
                 headerAndroidText.setText(headerText);
 
-                if (showInfo && mIsFirstTimeAndroid)
-                {
+                if (showInfo && mIsFirstTimeAndroid) {
                     showInfoPopupDialog(DetailLayoutType.UPDATE_ANDROID);
                     Editor editor = mSharedPreferences.edit();
 
@@ -435,8 +401,7 @@ public class FairphoneUpdater extends AppCompatActivity
                 headerOtherOSText.setVisibility(View.GONE);
                 headerAppStoreText.setText(headerText);
 
-                if (showInfo && mIsFirstTimeAppStore)
-                {
+                if (showInfo && mIsFirstTimeAppStore) {
                     showInfoPopupDialog(DetailLayoutType.APP_STORE);
                     Editor editor = mSharedPreferences.edit();
 
@@ -477,7 +442,7 @@ public class FairphoneUpdater extends AppCompatActivity
                 headerFairphoneInfoButton.setVisibility(View.GONE);
                 headerAndroidInfoButton.setVisibility(View.GONE);
                 break;
-                
+
             case MAIN_APP_STORE:
                 headerMainFairphoneText.setVisibility(View.GONE);
                 headerMainAndroidText.setVisibility(View.GONE);
@@ -507,18 +472,15 @@ public class FairphoneUpdater extends AppCompatActivity
         }
     }
 
-    private void setupFragments(Bundle savedInstanceState)
-    {
+    private void setupFragments(Bundle savedInstanceState) {
         // Check that the activity is using the layout version with
         // the fragment_container FrameLayout
-        if (findViewById(R.id.fragment_holder) != null)
-        {
+        if (findViewById(R.id.fragment_holder) != null) {
 
             // However, if we're being restored from a previous state,
             // then we don't need to do anything and should return or else
             // we could end up with overlapping fragments.
-            if (savedInstanceState != null)
-            {
+            if (savedInstanceState != null) {
                 return;
             }
 
@@ -529,62 +491,46 @@ public class FairphoneUpdater extends AppCompatActivity
             // an
             // Intent, pass the Intent's extras to the fragment as arguments
             Intent intent = getIntent();
-            if (intent != null)
-            {
+            if (intent != null) {
                 Bundle bundle = intent.getExtras();
-                if (bundle != null)
-                {
+                if (bundle != null) {
                     firstFragment.setArguments(bundle);
                 }
             }
 
             // Add the fragment to the 'fragment_container' FrameLayout
             FragmentManager fragManager = getSupportFragmentManager();
-            if (fragManager != null)
-            {
+            if (fragManager != null) {
                 FragmentTransaction transation = fragManager.beginTransaction();
                 transation.add(R.id.fragment_holder, firstFragment, TAG_FIRST_FRAGMENT);
                 transation.addToBackStack(TAG_FIRST_FRAGMENT);
                 transation.commit();
-            }
-            else
-            {
+            } else {
                 Log.e(TAG, "setupFragments - Couldn't get FragmentManager");
             }
         }
     }
 
-    public Fragment getFragmentFromState()
-    {
+    public Fragment getFragmentFromState() {
         Fragment firstFragment;
-        switch (mCurrentState)
-        {
+        switch (mCurrentState) {
             case PREINSTALL:
             case DOWNLOAD:
-                if (mSelectedVersion != null)
-                {
+                if (mSelectedVersion != null) {
                     firstFragment = new DownloadAndRestartFragment(true);
-                }
-                else if (mSelectedStore != null)
-                {
+                } else if (mSelectedStore != null) {
                     firstFragment = new DownloadAndRestartFragment(false);
-                } else 
-                {
+                } else {
                     firstFragment = new MainFragment();
                     updateStatePreference(UpdaterState.NORMAL);
                 }
                 break;
             case NORMAL:
-                if(mLaunchGapps)
-                {
-                    firstFragment = startGappsInstall();  
-                }
-                else if (getTopFragment() != null)
-                {
+                if (mLaunchGapps) {
+                    firstFragment = startGappsInstall();
+                } else if (getTopFragment() != null) {
                     firstFragment = getTopFragment();
-                }
-                else
-                {
+                } else {
                     firstFragment = new MainFragment();
                 }
                 break;
@@ -599,78 +545,60 @@ public class FairphoneUpdater extends AppCompatActivity
         return firstFragment;
     }
 
-    public void changeFragment(Fragment newFragment)
-    {
+    public void changeFragment(Fragment newFragment) {
         Fragment topFragment = getTopFragment();
-        if ( newFragment != null && ( topFragment == null || !newFragment.getClass().equals(topFragment.getClass())) )
-        {
-            if(topFragment != null && newFragment instanceof MainFragment)
-            {
-                if(TAG_FIRST_FRAGMENT.equals(topFragment.getTag()))
-                {
+        if (newFragment != null && (topFragment == null || !newFragment.getClass().equals(topFragment.getClass()))) {
+            if (topFragment != null && newFragment instanceof MainFragment) {
+                if (TAG_FIRST_FRAGMENT.equals(topFragment.getTag())) {
                     return;
                 }
             }
-            
+
             FragmentManager fragManager = getSupportFragmentManager();
-            if (fragManager != null)
-            {
+            if (fragManager != null) {
                 FragmentTransaction transaction = fragManager.beginTransaction();
                 // Replace whatever is in the fragment_container view with this
                 // fragment,
                 // and add the transaction to the back stack so the user can
                 // navigate
                 // back
-				transaction.setCustomAnimations(R.anim.enter, R.anim.exit, R.anim.pop_enter, R.anim.pop_exit);
+                transaction.setCustomAnimations(R.anim.enter, R.anim.exit, R.anim.pop_enter, R.anim.pop_exit);
                 transaction.replace(R.id.fragment_holder, newFragment);
                 transaction.addToBackStack(null);
 
                 // Commit the transaction
                 transaction.commit();
-            }
-            else
-            {
+            } else {
                 Log.e(TAG, "changeFragment - Couldn't get FragmentManager");
             }
         }
     }
 
-    Fragment getTopFragment()
-    {
+    Fragment getTopFragment() {
         Fragment topFragment = null;
         FragmentManager fragManager = getSupportFragmentManager();
-        if (fragManager != null)
-        {
+        if (fragManager != null) {
             topFragment = fragManager.findFragmentById(R.id.fragment_holder);
-        }
-        else
-        {
+        } else {
             Log.e(TAG, "getTopFragment - Couldn't get FragmentManager");
         }
         return topFragment;
     }
 
-    public boolean isUpdateAvailable()
-    {
+    public boolean isUpdateAvailable() {
         boolean update = false;
-        if (mLatestVersion != null)
-        {
-	        update = mLatestVersion.isNewerVersionThan(mDeviceVersion);
+        if (mLatestVersion != null) {
+            update = mLatestVersion.isNewerVersionThan(mDeviceVersion);
         }
         return update;
     }
 
-    public String getItemName(DownloadableItem item, boolean isVersion)
-    {
+    public String getItemName(DownloadableItem item, boolean isVersion) {
         String itemName = "";
-        if (item != null)
-        {
-            if(isVersion)
-            {
+        if (item != null) {
+            if (isVersion) {
                 itemName = ((Version) item).getHumanReadableName();
-            }
-            else
-            {
+            } else {
                 itemName = getStoreName((Store) item);
             }
         }
@@ -678,63 +606,49 @@ public class FairphoneUpdater extends AppCompatActivity
     }
 
 
-
-    public static String getStoreName(Store store)
-    {
+    public static String getStoreName(Store store) {
         String itemName = "";
-        if (store != null)
-        {
+        if (store != null) {
             itemName = store.getName();
         }
         return itemName;
     }
 
-    public String getDeviceVersionName()
-    {
+    public String getDeviceVersionName() {
         return mDeviceVersion.getHumanReadableName();
     }
 
-    public String getLatestVersionName()
-    {
+    public String getLatestVersionName() {
         return mLatestVersion.getHumanReadableName();
     }
 
-    public Version getDeviceVersion()
-    {
+    public Version getDeviceVersion() {
         return mDeviceVersion;
     }
 
-    public Version getLatestVersion()
-    {
+    public Version getLatestVersion() {
         return mLatestVersion;
     }
 
-    public Version getSelectedVersion()
-    {
+    public Version getSelectedVersion() {
         return mSelectedVersion;
     }
 
-    public Store getSelectedStore()
-    {
+    public Store getSelectedStore() {
         return mSelectedStore;
     }
 
-    public static HeaderType getHeaderTypeFromImageType(String imageType)
-    {
+    public static HeaderType getHeaderTypeFromImageType(String imageType) {
         HeaderType type = HeaderType.MAIN_FAIRPHONE;
-        if (Version.IMAGE_TYPE_AOSP.equalsIgnoreCase(imageType))
-        {
+        if (Version.IMAGE_TYPE_AOSP.equalsIgnoreCase(imageType)) {
             type = HeaderType.ANDROID;
-        }
-        else if (Version.IMAGE_TYPE_FAIRPHONE.equalsIgnoreCase(imageType))
-        {
+        } else if (Version.IMAGE_TYPE_FAIRPHONE.equalsIgnoreCase(imageType)) {
             type = HeaderType.FAIRPHONE;
         }
         return type;
     }
 
-    public void setSelectedVersion(Version selectedVersion)
-    {
+    public void setSelectedVersion(Version selectedVersion) {
         String versionNumber = selectedVersion != null ? selectedVersion.getId() : "0";
         String versionImageType = selectedVersion != null ? selectedVersion.getImageType() : "";
 
@@ -744,14 +658,12 @@ public class FairphoneUpdater extends AppCompatActivity
         clearSelectedStore("-1");
     }
 
-    public void clearSelectedItems()
-    {
+    public void clearSelectedItems() {
         clearSelectedVersion("0", "");
         clearSelectedStore("-1");
     }
 
-    private void clearSelectedVersion(String versionNumber, String versionImageType)
-    {
+    private void clearSelectedVersion(String versionNumber, String versionImageType) {
         Editor editor = mSharedPreferences.edit();
         editor.putString(PREFERENCE_SELECTED_VERSION_NUMBER, versionNumber);
         editor.putString(PREFERENCE_SELECTED_VERSION_TYPE, versionImageType);
@@ -760,8 +672,7 @@ public class FairphoneUpdater extends AppCompatActivity
         mSelectedVersion = null;
     }
 
-    public void setSelectedStore(Store selectedStore)
-    {
+    public void setSelectedStore(Store selectedStore) {
         String storeNumber = selectedStore != null ? selectedStore.getId() : "-1";
 
         clearSelectedStore(storeNumber);
@@ -770,8 +681,7 @@ public class FairphoneUpdater extends AppCompatActivity
         clearSelectedVersion("0", "");
     }
 
-    private void clearSelectedStore(String storeNumber)
-    {
+    private void clearSelectedStore(String storeNumber) {
         Editor editor = mSharedPreferences.edit();
         editor.putString(PREFERENCE_SELECTED_STORE_NUMBER, storeNumber);
         editor.commit();
@@ -779,41 +689,35 @@ public class FairphoneUpdater extends AppCompatActivity
         mSelectedStore = null;
     }
 
-    public void resetLastUpdateDownloadId()
-    {
+    public void resetLastUpdateDownloadId() {
         mLatestUpdateDownloadId = 0;
         savePreference(PREFERENCE_DOWNLOAD_ID, mLatestUpdateDownloadId);
         setSelectedVersion(null);
     }
 
-    private Version getLatestVersionFromConfig()
-    {
+    private Version getLatestVersionFromConfig() {
         Version latest = null;
-        if (mDeviceVersion != null)
-        {
+        if (mDeviceVersion != null) {
             latest = UpdaterData.getInstance().getLatestVersion(mDeviceVersion.getImageType());
         }
         return latest;
     }
 
-    public void updateLatestVersionFromConfig()
-    {
+    public void updateLatestVersionFromConfig() {
         mLatestVersion = getLatestVersionFromConfig();
     }
 
     private boolean mLaunchGapps = false;
 
     @Override
-    protected void onNewIntent(Intent intent)
-    {
+    protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
         setIntent(intent);
         mLaunchGapps = false;
 
-        if(intent != null) {
-            String action =  TextUtils.isEmpty(intent.getAction()) ? "" : intent.getAction();
-            switch (action)
-            {
+        if (intent != null) {
+            String action = TextUtils.isEmpty(intent.getAction()) ? "" : intent.getAction();
+            switch (action) {
                 case GappsInstallerHelper.EXTRA_START_GAPPS_INSTALL:
                     if (checkStartGappsInstall(intent)) {
                         mLaunchGapps = true;
@@ -826,8 +730,7 @@ public class FairphoneUpdater extends AppCompatActivity
                     break;
                 case Intent.ACTION_VIEW:
                     Uri uri = intent.getData();
-                    if(uri != null)
-                    {
+                    if (uri != null) {
                         if ("file".equalsIgnoreCase(uri.getScheme())) {
                             mZipPath = uri.getPath();
                             updateStatePreference(UpdaterState.ZIP_INSTALL);
@@ -841,12 +744,10 @@ public class FairphoneUpdater extends AppCompatActivity
                             }
                         }
                         String zipPath = Utils.getPath(this, uri);
-                        if(!TextUtils.isEmpty(zipPath)) {
+                        if (!TextUtils.isEmpty(zipPath)) {
                             mZipPath = zipPath;
                             updateStatePreference(UpdaterState.ZIP_INSTALL);
-                        }
-                        else
-                        {
+                        } else {
                             mZipPath = "";
                         }
                     }
@@ -858,57 +759,50 @@ public class FairphoneUpdater extends AppCompatActivity
         }
     }
 
-    private static boolean checkStartGappsInstall(Intent intent)
-    {
+    private static boolean checkStartGappsInstall(Intent intent) {
         return intent != null && GappsInstallerHelper.EXTRA_START_GAPPS_INSTALL.equals(intent.getAction());
     }
 
-	@Override
-	protected void onPause() {
-		super.onPause();
-		if(internetOffDialog != null) {
+    @Override
+    protected void onPause() {
+        super.onPause();
+        if (internetOffDialog != null) {
             internetOffDialog.cancel();
             internetOffDialog = null;
-		}
-	}
+        }
+    }
 
-	@Override
-    protected void onResume()
-    {
+    @Override
+    protected void onResume() {
         super.onResume();
 
         // check current state
         mCurrentState = getCurrentUpdaterState();
-        if(mCurrentState == UpdaterState.ZIP_INSTALL)
-        {
+        if (mCurrentState == UpdaterState.ZIP_INSTALL) {
             updateStatePreference(TextUtils.isEmpty(mZipPath) ? UpdaterState.NORMAL : UpdaterState.ZIP_INSTALL);
         }
 
         boolean isConfigLoaded = UpdaterService.readUpdaterData(this);
         mDeviceVersion = VersionParserHelper.getDeviceVersion(this);
 
-        if (mDeviceVersion != null)
-        {
+        if (mDeviceVersion != null) {
             mLatestVersion = isConfigLoaded ? UpdaterData.getInstance().getLatestVersion(mDeviceVersion.getImageType()) : null;
-        }
-        else
-        {
+        } else {
             mLatestVersion = null;
         }
 
         getSelectedVersionFromSharedPreferences();
         getSelectedStoreFromSharedPreferences();
-        
+
         changeFragment(getFragmentFromState());
 
         // Show internet disable dialog if in a blank state and no internet is available
-        if(     internetOffDialog == null &&
+        if (internetOffDialog == null &&
                 mCurrentState == UpdaterState.NORMAL &&
                 !Utils.isInternetEnabled(this) &&
                 UpdaterData.getInstance().isAppStoreListEmpty() &&
-			    !UpdaterData.getInstance().isAOSPVersionListNotEmpty() &&
-			    !UpdaterData.getInstance().isFairphoneVersionListNotEmpty())
-        {
+                !UpdaterData.getInstance().isAOSPVersionListNotEmpty() &&
+                !UpdaterData.getInstance().isFairphoneVersionListNotEmpty()) {
             Resources resources = getResources();
 
             AlertDialog.Builder internetOffDialogBuilder = new AlertDialog.Builder(this);
@@ -917,47 +811,38 @@ public class FairphoneUpdater extends AppCompatActivity
             internetOffDialogBuilder.setIcon(resources.getDrawable(R.drawable.ic_import_export_fpblue_24dp));
 
             internetOffDialogBuilder.setPositiveButton(resources.getString(R.string.got_it), new DialogInterface.OnClickListener() {
-			    public void onClick(DialogInterface dialog, int id) {
-				    // do nothing, since the state is still the same
-			    }
-		    });
+                public void onClick(DialogInterface dialog, int id) {
+                    // do nothing, since the state is still the same
+                }
+            });
             internetOffDialog = internetOffDialogBuilder.create();
             internetOffDialog.show();
         }
     }
 
-    public Fragment startGappsInstall()
-    {
+    public Fragment startGappsInstall() {
         mSelectedStore = Utils.getGappsStore();
 
         VersionDetailFragment fragment = new VersionDetailFragment(false);
 
-        if (mSelectedStore != null)
-        {
+        if (mSelectedStore != null) {
             fragment.setupAppStoreFragment(mSelectedStore);
-        }
-        else
-        {
+        } else {
             fragment = null;
         }
-        
+
         return fragment;
     }
 
-    private void startService()
-    {
-        if (mCurrentState == UpdaterState.NORMAL)
-        {
+    private void startService() {
+        if (mCurrentState == UpdaterState.NORMAL) {
             Utils.startUpdaterService(this, true);
-        }
-        else
-        {
+        } else {
             Utils.startUpdaterService(this, false);
         }
     }
 
-    public void updateStatePreference(UpdaterState newState)
-    {
+    public void updateStatePreference(UpdaterState newState) {
         mCurrentState = newState;
 
         Editor editor = mSharedPreferences.edit();
@@ -967,43 +852,35 @@ public class FairphoneUpdater extends AppCompatActivity
         editor.commit();
     }
 
-    public long getLatestDownloadId()
-    {
+    public long getLatestDownloadId() {
         return mLatestUpdateDownloadId;
     }
 
-    public long getLatestUpdateDownloadIdFromSharedPreference()
-    {
-        if (mLatestUpdateDownloadId == 0)
-        {
+    public long getLatestUpdateDownloadIdFromSharedPreference() {
+        if (mLatestUpdateDownloadId == 0) {
             mLatestUpdateDownloadId = getLongPreference(PREFERENCE_DOWNLOAD_ID);
         }
         return mLatestUpdateDownloadId;
     }
 
-    public void saveLatestUpdateDownloadId(long latestUpdateDownloadId)
-    {
+    public void saveLatestUpdateDownloadId(long latestUpdateDownloadId) {
         mLatestUpdateDownloadId = latestUpdateDownloadId;
         savePreference(PREFERENCE_DOWNLOAD_ID, mLatestUpdateDownloadId);
     }
-    
-    public long getConfigFileDownloadIdFromSharedPreference()
-    {
+
+    public long getConfigFileDownloadIdFromSharedPreference() {
         return getLongPreference(UpdaterService.PREFERENCE_LAST_CONFIG_DOWNLOAD_ID);
     }
-    
-    public void clearConfigFileDownloadId()
-    {
+
+    public void clearConfigFileDownloadId() {
         savePreference(UpdaterService.PREFERENCE_LAST_CONFIG_DOWNLOAD_ID, 0L);
     }
 
-    public String getZipFilePath()
-    {
+    public String getZipFilePath() {
         return mZipPath;
     }
 
-    public String getPreferenceOtaDownloadUrl()
-    {
+    public String getPreferenceOtaDownloadUrl() {
         return mSharedPreferences.getString(FairphoneUpdater.PREFERENCE_OTA_DOWNLOAD_URL, getResources().getString(R.string.downloadUrl));
     }
 

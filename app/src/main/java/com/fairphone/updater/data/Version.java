@@ -27,8 +27,7 @@ import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-public class Version extends DownloadableItem implements Comparable<Version>
-{
+public class Version extends DownloadableItem implements Comparable<Version> {
     private static final String TAG = Version.class.getSimpleName();
 
     private static final String DEPENDENCY_SEPARATOR = ",";
@@ -49,8 +48,7 @@ public class Version extends DownloadableItem implements Comparable<Version>
 
     private String mBasebandVersion;
 
-    public Version()
-    {
+    public Version() {
         super();
         mDependencies = new ArrayList<>();
         mAndroidVersion = "";
@@ -59,8 +57,7 @@ public class Version extends DownloadableItem implements Comparable<Version>
         mBasebandVersion = "";
     }
 
-    public Version(Version other)
-    {
+    public Version(Version other) {
         super(other);
         mDependencies = other.mDependencies;
         mAndroidVersion = other.mAndroidVersion;
@@ -69,47 +66,37 @@ public class Version extends DownloadableItem implements Comparable<Version>
         mBasebandVersion = other.mBasebandVersion;
     }
 
-    public void setEraseAllPartitionWarning()
-    {
+    public void setEraseAllPartitionWarning() {
         mErasePartitionsWarning = true;
     }
 
-    public boolean hasEraseAllPartitionWarning()
-    {
+    public boolean hasEraseAllPartitionWarning() {
         return mErasePartitionsWarning;
     }
 
-    public void setAndroidVersion(String mAndroid)
-    {
+    public void setAndroidVersion(String mAndroid) {
         this.mAndroidVersion = mAndroid;
     }
 
-    public void setImageType(String imageType)
-    {
+    public void setImageType(String imageType) {
         mImageType = imageType;
     }
 
-    public String getImageType()
-    {
+    public String getImageType() {
         return mImageType;
     }
 
-    public String getImageTypeDescription(Resources resources)
-    {
+    public String getImageTypeDescription(Resources resources) {
         return Version.getImageTypeDescription(mImageType, resources);
     }
 
-    private static String getImageTypeDescription(String imageType, Resources resources)
-    {
+    private static String getImageTypeDescription(String imageType, Resources resources) {
         String description = resources.getString(R.string.fairphone);
-        if (!TextUtils.isEmpty(imageType))
-        {
-            if (imageType.equalsIgnoreCase(IMAGE_TYPE_AOSP))
-            {
+        if (!TextUtils.isEmpty(imageType)) {
+            if (imageType.equalsIgnoreCase(IMAGE_TYPE_AOSP)) {
                 description = resources.getString(R.string.android);
             }
-            if (imageType.equalsIgnoreCase(IMAGE_TYPE_FAIRPHONE))
-            {
+            if (imageType.equalsIgnoreCase(IMAGE_TYPE_FAIRPHONE)) {
                 description = resources.getString(R.string.fairphone);
             }
         }
@@ -137,47 +124,31 @@ public class Version extends DownloadableItem implements Comparable<Version>
 // --Commented out by Inspection STOP (06/02/2015 12:25)
 
     @Override
-    public int compareTo(@SuppressWarnings("NullableProblems") Version another)
-    {
+    public int compareTo(@SuppressWarnings("NullableProblems") Version another) {
         int retVal;
-        if (another != null)
-        {
-            if (!this.getId().equals(another.getId()) && this.mImageType.equalsIgnoreCase(another.mImageType))
-            {
+        if (another != null) {
+            if (!this.getId().equals(another.getId()) && this.mImageType.equalsIgnoreCase(another.mImageType)) {
                 retVal = 1;
-            }
-            else if (this.getId() == another.getId() && this.mImageType.equalsIgnoreCase(another.mImageType))
-            {
+            } else if (this.getId() == another.getId() && this.mImageType.equalsIgnoreCase(another.mImageType)) {
                 retVal = 0;
-            }
-            else
-            {
+            } else {
                 retVal = -1;
             }
-        }
-        else
-        {
+        } else {
             retVal = 1;
         }
         return retVal;
     }
 
-    public void setVersionDependencies(String dependencyList)
-    {
-        if (TextUtils.isEmpty(dependencyList))
-        {
+    public void setVersionDependencies(String dependencyList) {
+        if (TextUtils.isEmpty(dependencyList)) {
             mDependencies.clear();
-        }
-        else
-        {
+        } else {
             String[] dependencies = dependencyList.split(DEPENDENCY_SEPARATOR);
-            for (String dependency : dependencies)
-            {
-                try
-                {
+            for (String dependency : dependencies) {
+                try {
                     mDependencies.add(Integer.valueOf(dependency));
-                } catch (NumberFormatException e)
-                {
+                } catch (NumberFormatException e) {
                     Log.e(TAG, "Invalid dependency: " + e.getLocalizedMessage());
                 }
             }
@@ -193,26 +164,28 @@ public class Version extends DownloadableItem implements Comparable<Version>
 
     /**
      * This method retrieves the int.int.int part of the fingerprint
+     *
      * @return the version as string or empty string if no version was found
      */
-    public String getBuildNumberFromId(){
+    public String getBuildNumberFromId() {
         String id = getId();
         Pattern pattern = Pattern.compile(".*?(\\d+)(\\.)(\\d+)(\\.)(\\d+)", Pattern.CASE_INSENSITIVE | Pattern.DOTALL);    // is this pattern sufficient?
         Matcher matcher = pattern.matcher(id);                             // get version number from fingerprint
         if (matcher.find()) {
-            return  matcher.group(1) + "." +matcher.group(3) + "." + matcher.group(5);
+            return matcher.group(1) + "." + matcher.group(3) + "." + matcher.group(5);
         }
-        Log.d(TAG,String.format("Failed to determine version number from fingerprint: %s",id));
+        Log.d(TAG, String.format("Failed to determine version number from fingerprint: %s", id));
         return ""; /* we don't know what version is here */
     }
 
     /**
      * This method constructs the current version type from the device fingerprint
+     *
      * @return A human (english) version type to be displayed on the screen
      */
     public String getCurrentImageType() {
         String id = getId();
-        if(id.contains("gms")) {
+        if (id.contains("gms")) {
             return "Fairphone OS";
         } else if (id.contains("sibon")) {
             return "Fairphone Open";

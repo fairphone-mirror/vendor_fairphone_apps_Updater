@@ -1,7 +1,6 @@
 package com.fairphone.updater.fragments;
 
 import android.annotation.SuppressLint;
-import android.support.v7.app.AlertDialog;
 import android.app.DownloadManager;
 import android.app.DownloadManager.Request;
 import android.content.Context;
@@ -10,6 +9,7 @@ import android.content.res.Resources;
 import android.net.Uri;
 import android.os.Bundle;
 import android.support.v4.app.FragmentManager;
+import android.support.v7.app.AlertDialog;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -34,13 +34,11 @@ import java.net.URL;
 import java.util.Locale;
 
 @SuppressLint("ValidFragment")
-public class VersionDetailFragment extends BaseFragment
-{
+public class VersionDetailFragment extends BaseFragment {
 
     private static final String TAG = VersionDetailFragment.class.getSimpleName();
 
-    public static enum DetailLayoutType
-    {
+    public static enum DetailLayoutType {
         UPDATE_FAIRPHONE, UPDATE_ANDROID, LATEST_FAIRPHONE, FAIRPHONE, ANDROID, APP_STORE
     }
 
@@ -58,16 +56,14 @@ public class VersionDetailFragment extends BaseFragment
     private Store mSelectedStore;
     private final boolean mIsVersion;
 
-    public VersionDetailFragment(boolean isVersion)
-    {
+    public VersionDetailFragment(boolean isVersion) {
         super();
 
         mIsVersion = isVersion;
     }
 
     @Override
-    public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState)
-    {
+    public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         // Inflate the layout for this fragment
         View view = setLayoutType(inflater, container);
 
@@ -76,11 +72,9 @@ public class VersionDetailFragment extends BaseFragment
         return view;
     }
 
-    private View setLayoutType(LayoutInflater inflater, ViewGroup container)
-    {
+    private View setLayoutType(LayoutInflater inflater, ViewGroup container) {
         View view;
-        switch (mDetailLayoutType)
-        {
+        switch (mDetailLayoutType) {
             case UPDATE_ANDROID:
             case ANDROID:
                 view = inflater.inflate(R.layout.fragment_version_detail_android, container, false);
@@ -98,8 +92,7 @@ public class VersionDetailFragment extends BaseFragment
         return view;
     }
 
-    private void setupLayout(View view)
-    {
+    private void setupLayout(View view) {
         mVersion_details_title_text = (TextView) view.findViewById(R.id.version_details_title_text);
         mVersion_details_name_text = (TextView) view.findViewById(R.id.version_details_name_text);
 
@@ -108,26 +101,20 @@ public class VersionDetailFragment extends BaseFragment
         mDownload_and_update_button = (Button) view.findViewById(R.id.download_and_update_button);
     }
 
-    private void setupDownloadAndUpdateButton()
-    {
+    private void setupDownloadAndUpdateButton() {
         setDownloadAndUpdateButtonText();
 
-        mDownload_and_update_button.setOnClickListener(new OnClickListener()
-        {
+        mDownload_and_update_button.setOnClickListener(new OnClickListener() {
 
             @Override
-            public void onClick(View v)
-            {
+            public void onClick(View v) {
                 boolean isWifiEnabled = Utils.isWiFiEnabled(mainActivity);
                 boolean isBatteryLevelOk = Utils.isBatteryLevelOk(mainActivity);
 
-                if (isWifiEnabled && isBatteryLevelOk)
-                {
+                if (isWifiEnabled && isBatteryLevelOk) {
                     startDownload();
-                }
-                else
-                {
-                    if(!isWifiEnabled) {
+                } else {
+                    if (!isWifiEnabled) {
                         AlertDialog.Builder wifiDialog = new AlertDialog.Builder(mainActivity);
                         wifiDialog.setIcon(R.drawable.ic_signal_wifi_4_bar_fpblue_24dp);
                         wifiDialog.setTitle(R.string.connect_to_wifi);
@@ -140,7 +127,7 @@ public class VersionDetailFragment extends BaseFragment
                         wifiDialog.show();
                     }
 
-                    if(!isBatteryLevelOk) {
+                    if (!isBatteryLevelOk) {
                         AlertDialog.Builder batteryDialog = new AlertDialog.Builder(mainActivity);
                         batteryDialog.setIcon(R.drawable.ic_battery_std_fpblue_24dp);
                         batteryDialog.setTitle(R.string.charge_battery);
@@ -157,10 +144,8 @@ public class VersionDetailFragment extends BaseFragment
         });
     }
 
-    private void setDownloadAndUpdateButtonText()
-    {
-        switch (mDetailLayoutType)
-        {
+    private void setDownloadAndUpdateButtonText() {
+        switch (mDetailLayoutType) {
             case UPDATE_ANDROID:
             case UPDATE_FAIRPHONE:
                 mDownload_and_update_button.setText(R.string.install_update);
@@ -175,63 +160,50 @@ public class VersionDetailFragment extends BaseFragment
         }
     }
 
-    private void updateReleaseNotesText()
-    {
+    private void updateReleaseNotesText() {
         DownloadableItem item = mIsVersion ? mSelectedVersion : mSelectedStore;
-        if (item != null)
-        {
+        if (item != null) {
             mVersion_release_notes_text.setText(item.getReleaseNotes(Locale.getDefault().getLanguage()));
         }
     }
 
-    private void updateVersionName()
-    {
+    private void updateVersionName() {
         DownloadableItem item = mIsVersion ? mSelectedVersion : mSelectedStore;
 
         mVersion_details_title_text.setText(mVersionDetailsTitle);
-        if (item != null)
-        {
+        if (item != null) {
             mVersion_details_name_text.setText(mainActivity.getItemName(item, mIsVersion));
         }
     }
 
-    public void setupFragment(Version selectedVersion, DetailLayoutType detailType)
-    {
+    public void setupFragment(Version selectedVersion, DetailLayoutType detailType) {
         mSelectedVersion = selectedVersion;
 
         mDetailLayoutType = detailType;
         mSelectedStore = null;
     }
 
-    public void setupAppStoreFragment(Store selectedStore)
-    {
+    public void setupAppStoreFragment(Store selectedStore) {
         mSelectedStore = selectedStore;
 
         mDetailLayoutType = DetailLayoutType.APP_STORE;
         mSelectedVersion = null;
     }
 
-    private void setHeaderAndVersionDetailsTitles()
-    {
+    private void setHeaderAndVersionDetailsTitles() {
 
         Resources resources = mainActivity.getResources();
         Version deviceVersion = mainActivity.getDeviceVersion();
 
-        if (mIsVersion && mSelectedVersion != null)
-        {
+        if (mIsVersion && mSelectedVersion != null) {
             mHeaderType = FairphoneUpdater.getHeaderTypeFromImageType(mSelectedVersion.getImageType());
-        }
-        else if (mSelectedStore != null)
-        {
+        } else if (mSelectedStore != null) {
             mHeaderType = HeaderType.APP_STORE;
-        }
-        else
-        {
+        } else {
             mHeaderType = HeaderType.FAIRPHONE;
         }
 
-        switch (mDetailLayoutType)
-        {
+        switch (mDetailLayoutType) {
             case UPDATE_FAIRPHONE:
             case UPDATE_ANDROID:
                 mHeaderText = resources.getString(R.string.install_update);
@@ -263,21 +235,18 @@ public class VersionDetailFragment extends BaseFragment
         }
     }
 
-    private Request createDownloadRequest(String url, String fileName, String downloadTitle)
-    {
+    private Request createDownloadRequest(String url, String fileName, String downloadTitle) {
 
         Resources resources = getResources();
         Request request;
-        try
-        {
+        try {
             request = new Request(Uri.parse(url));
             request.setDestinationInExternalFilesDir(getContext().getApplicationContext(), null, fileName);
             request.setAllowedNetworkTypes(DownloadManager.Request.NETWORK_WIFI);
             request.setAllowedOverRoaming(false);
 
             request.setTitle(downloadTitle);
-        } catch (Exception e)
-        {
+        } catch (Exception e) {
             Log.w(TAG, "Error setting the download request: " + e.getLocalizedMessage());
             request = null;
         }
@@ -285,24 +254,20 @@ public class VersionDetailFragment extends BaseFragment
         return request;
     }
 
-    void startUpdateDownload()
-    {
+    void startUpdateDownload() {
         DownloadableItem item = mIsVersion ? mSelectedVersion : mSelectedStore;
 
         boolean isWifiEnabled = Utils.isWiFiEnabled(mainActivity);
         boolean isBatteryLevelOk = Utils.isBatteryLevelOk(mainActivity);
 
-        if (isWifiEnabled && isBatteryLevelOk)
-        {
-            if (item != null)
-            {
+        if (isWifiEnabled && isBatteryLevelOk) {
+            if (item != null) {
                 // set the download for the latest version on the download
                 // manager
                 String fileName = Utils.getFilenameFromDownloadableItem(item, mIsVersion);
                 String downloadTitle = Utils.getDownloadTitleFromDownloadableItem(getResources(), item, mIsVersion);
-                String download_link =  item.getDownloadLink();
-                if (!(download_link.startsWith("http://") || download_link.startsWith("https://")))
-                {
+                String download_link = item.getDownloadLink();
+                if (!(download_link.startsWith("http://") || download_link.startsWith("https://"))) {
                     // If the download URL is a relative path, make it an absolute
                     download_link = mainActivity.getPreferenceOtaDownloadUrl() + "/" + download_link;
                     // Sanitize URL - e.g. turn http://a.b//c/./d/../e to http://a.b/c/e
@@ -316,35 +281,30 @@ public class VersionDetailFragment extends BaseFragment
                     }
                 }
                 Request request = createDownloadRequest(download_link, fileName, downloadTitle);
-                if (request != null && mDownloadManager != null)
-                {
+                if (request != null && mDownloadManager != null) {
                     //Guarantee that only we have only one download
                     long oldDownloadId = mainActivity.getLatestUpdateDownloadIdFromSharedPreference();
-                    if(oldDownloadId != 0){
+                    if (oldDownloadId != 0) {
                         mDownloadManager.remove(oldDownloadId);
                         mainActivity.saveLatestUpdateDownloadId(0);
                     }
-                    
+
                     long mLatestUpdateDownloadId = mDownloadManager.enqueue(request);
 
                     // save it on the shared preferences
                     mainActivity.saveLatestUpdateDownloadId(mLatestUpdateDownloadId);
 
                     // change state to download
-	                mainActivity.updateStatePreference(UpdaterState.DOWNLOAD);
-	                mainActivity.changeFragment(mainActivity.getFragmentFromState());
-                }
-                else
-                {
+                    mainActivity.updateStatePreference(UpdaterState.DOWNLOAD);
+                    mainActivity.changeFragment(mainActivity.getFragmentFromState());
+                } else {
                     Toast.makeText(mainActivity, getResources().getString(R.string.error_downloading) + " " + downloadTitle, Toast.LENGTH_LONG).show();
                 }
             }
-        }
-        else
-        {
+        } else {
             Resources resources = this.getResources();
 
-            if(!isWifiEnabled) {
+            if (!isWifiEnabled) {
                 AlertDialog.Builder wifiDialog = new AlertDialog.Builder(mainActivity);
                 wifiDialog.setIcon(R.drawable.ic_signal_wifi_4_bar_fpblue_24dp);
                 wifiDialog.setTitle(resources.getString(R.string.connect_to_wifi));
@@ -357,7 +317,7 @@ public class VersionDetailFragment extends BaseFragment
                 wifiDialog.show();
             }
 
-            if(!isBatteryLevelOk) {
+            if (!isBatteryLevelOk) {
                 AlertDialog.Builder batteryDialog = new AlertDialog.Builder(mainActivity);
                 batteryDialog.setIcon(R.drawable.ic_battery_std_fpblue_24dp);
                 batteryDialog.setTitle(resources.getString(R.string.charge_battery));
@@ -373,8 +333,7 @@ public class VersionDetailFragment extends BaseFragment
     }
 
     @Override
-    public void onResume()
-    {
+    public void onResume() {
         super.onResume();
 
         mDownloadManager = (DownloadManager) mainActivity.getSystemService(Context.DOWNLOAD_SERVICE);
@@ -386,122 +345,87 @@ public class VersionDetailFragment extends BaseFragment
         setupDownloadAndUpdateButton();
     }
 
-    private void showPopupDialog(String version, boolean hasEraseAllDataWarning, ConfirmationPopupDialogListener listener)
-    {
+    private void showPopupDialog(String version, boolean hasEraseAllDataWarning, ConfirmationPopupDialogListener listener) {
         FragmentManager fm = getActivity().getSupportFragmentManager();
         ConfirmationPopupDialog popupDialog =
                 new ConfirmationPopupDialog(version, mIsOSChange, hasEraseAllDataWarning, mDetailLayoutType, listener);
         popupDialog.show(fm, version);
     }
 
-    void startDownload()
-    {
-        if (mIsVersion && mSelectedVersion != null)
-        {
-            if (mIsOSChange)
-            {
+    void startDownload() {
+        if (mIsVersion && mSelectedVersion != null) {
+            if (mIsOSChange) {
                 showPopupDialog(mSelectedVersion.getHumanReadableName(), mSelectedVersion.hasEraseAllPartitionWarning(),
-                        new ConfirmationPopupDialogListener()
-                        {
+                        new ConfirmationPopupDialogListener() {
 
                             @Override
-                            public void onFinishPopUpDialog(boolean isOk)
-                            {
-                                if (isOk)
-                                {
+                            public void onFinishPopUpDialog(boolean isOk) {
+                                if (isOk) {
                                     mainActivity.setSelectedVersion(mSelectedVersion);
                                     showEraseAllDataWarning(true);
                                 }
                             }
                         });
-            }
-            else
-            {
+            } else {
                 mainActivity.setSelectedVersion(mSelectedVersion);
                 showEraseAllDataWarning(false);
             }
-        }
-        else if (mSelectedStore != null)
-        {
+        } else if (mSelectedStore != null) {
             mainActivity.setSelectedStore(mSelectedStore);
             showStoreDisclaimer();
         }
     }
 
-    private void showEraseAllDataWarning(boolean bypassEraseAllWarning)
-    {
+    private void showEraseAllDataWarning(boolean bypassEraseAllWarning) {
 
         final UpdaterState currentState = mainActivity.getCurrentUpdaterState();
 
-        if (mSelectedVersion != null && mSelectedVersion.hasEraseAllPartitionWarning() && !bypassEraseAllWarning)
-        {
+        if (mSelectedVersion != null && mSelectedVersion.hasEraseAllPartitionWarning() && !bypassEraseAllWarning) {
             new AlertDialog.Builder(mainActivity).setTitle(android.R.string.dialog_alert_title).setMessage(R.string.erase_all_partitions_warning_message)
-                    .setPositiveButton(android.R.string.yes, new DialogInterface.OnClickListener()
-                    {
+                    .setPositiveButton(android.R.string.yes, new DialogInterface.OnClickListener() {
 
                         @Override
-                        public void onClick(DialogInterface dialog, int which)
-                        {
-                            if (currentState == UpdaterState.NORMAL)
-                            {
+                        public void onClick(DialogInterface dialog, int which) {
+                            if (currentState == UpdaterState.NORMAL) {
                                 startUpdateDownload();
                             }
                         }
-                    }).setNegativeButton(android.R.string.no, new DialogInterface.OnClickListener()
-                    {
-                        public void onClick(DialogInterface dialog, int which)
-                        {
-                            mainActivity.setSelectedVersion(null);
-                        }
-                    }).show();
-        }
-        else
-        {
-            if (currentState == UpdaterState.NORMAL)
-            {
+                    }).setNegativeButton(android.R.string.no, new DialogInterface.OnClickListener() {
+                public void onClick(DialogInterface dialog, int which) {
+                    mainActivity.setSelectedVersion(null);
+                }
+            }).show();
+        } else {
+            if (currentState == UpdaterState.NORMAL) {
                 startUpdateDownload();
-            }
-            else
-            {
+            } else {
                 mainActivity.setSelectedVersion(null);
             }
         }
     }
 
-    void showStoreDisclaimer()
-    {
+    void showStoreDisclaimer() {
         final UpdaterState currentState = mainActivity.getCurrentUpdaterState();
 
-        if (mSelectedStore != null && mSelectedStore.showDisclaimer())
-        {
+        if (mSelectedStore != null && mSelectedStore.showDisclaimer()) {
             new AlertDialog.Builder(mainActivity).setTitle(R.string.google_apps_disclaimer_title).setMessage(R.string.google_apps_disclaimer_description)
-                    .setPositiveButton(R.string.google_apps_disclaimer_agree, new DialogInterface.OnClickListener()
-                    {
+                    .setPositiveButton(R.string.google_apps_disclaimer_agree, new DialogInterface.OnClickListener() {
 
                         @Override
-                        public void onClick(DialogInterface dialog, int which)
-                        {
-                            if (currentState == UpdaterState.NORMAL)
-                            {
+                        public void onClick(DialogInterface dialog, int which) {
+                            if (currentState == UpdaterState.NORMAL) {
                                 startUpdateDownload();
                             }
                         }
-                    }).setNegativeButton(android.R.string.cancel, new DialogInterface.OnClickListener()
-                    {
-                        public void onClick(DialogInterface dialog, int which)
-                        {
-                            mainActivity.setSelectedStore(null);
-                        }
-                    }).show();
-        }
-        else
-        {
-            if (currentState == UpdaterState.NORMAL)
-            {
+                    }).setNegativeButton(android.R.string.cancel, new DialogInterface.OnClickListener() {
+                public void onClick(DialogInterface dialog, int which) {
+                    mainActivity.setSelectedStore(null);
+                }
+            }).show();
+        } else {
+            if (currentState == UpdaterState.NORMAL) {
                 startUpdateDownload();
-            }
-            else
-            {
+            } else {
                 mainActivity.setSelectedStore(null);
             }
         }

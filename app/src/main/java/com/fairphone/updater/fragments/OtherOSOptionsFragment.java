@@ -12,16 +12,14 @@ import com.fairphone.updater.R;
 import com.fairphone.updater.data.UpdaterData;
 import com.fairphone.updater.fragments.VersionListFragment.ListLayoutType;
 
-public class OtherOSOptionsFragment extends BaseFragment
-{
+public class OtherOSOptionsFragment extends BaseFragment {
 
     private Button olderFairphoneOSButton;
     private Button androidOSButton;
     private Button mAppStoreButton;
 
     @Override
-    public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState)
-    {
+    public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         // Inflate the layout for this fragment
         View view = inflater.inflate(R.layout.fragment_other_os_options, container, false);
 
@@ -35,8 +33,7 @@ public class OtherOSOptionsFragment extends BaseFragment
     }
 
     @Override
-    public void onResume()
-    {
+    public void onResume() {
         super.onResume();
 
         setupOlderFairphoneVersionsButton();
@@ -44,71 +41,53 @@ public class OtherOSOptionsFragment extends BaseFragment
         setupAppStoreButton();
     }
 
-    private void setupAppStoreButton()
-    {
-        if (!UpdaterData.getInstance().isAppStoreListEmpty())
-        {
+    private void setupAppStoreButton() {
+        if (!UpdaterData.getInstance().isAppStoreListEmpty()) {
             mAppStoreButton.setVisibility(View.VISIBLE);
-            mAppStoreButton.setOnClickListener(new OnClickListener()
-            {
+            mAppStoreButton.setOnClickListener(new OnClickListener() {
 
                 @Override
-                public void onClick(View v)
-                {
+                public void onClick(View v) {
                     VersionListFragment newFragment = new VersionListFragment();
                     newFragment.setupFragment(ListLayoutType.APP_STORE);
                     mainActivity.changeFragment(newFragment);
                 }
             });
-        }
-        else
-        {
+        } else {
             mAppStoreButton.setVisibility(View.GONE);
         }
     }
 
-    private void setupAndroidVersionsButton()
-    {
-        if (UpdaterData.getInstance().isAOSPVersionListNotEmpty())
-        {
+    private void setupAndroidVersionsButton() {
+        if (UpdaterData.getInstance().isAOSPVersionListNotEmpty()) {
             androidOSButton.setVisibility(View.VISIBLE);
-            androidOSButton.setOnClickListener(new OnClickListener()
-            {
+            androidOSButton.setOnClickListener(new OnClickListener() {
 
                 @Override
-                public void onClick(View v)
-                {
+                public void onClick(View v) {
                     VersionListFragment newFragment = new VersionListFragment();
                     newFragment.setupFragment(ListLayoutType.ANDROID);
                     mainActivity.changeFragment(newFragment);
                 }
             });
-        }
-        else
-        {
+        } else {
             androidOSButton.setVisibility(View.GONE);
         }
     }
 
-    private void setupOlderFairphoneVersionsButton()
-    {
-        if (UpdaterData.getInstance().isFairphoneVersionListNotEmpty())
-        {
+    private void setupOlderFairphoneVersionsButton() {
+        if (UpdaterData.getInstance().isFairphoneVersionListNotEmpty()) {
             olderFairphoneOSButton.setVisibility(View.VISIBLE);
-            olderFairphoneOSButton.setOnClickListener(new OnClickListener()
-            {
+            olderFairphoneOSButton.setOnClickListener(new OnClickListener() {
 
                 @Override
-                public void onClick(View v)
-                {
+                public void onClick(View v) {
                     VersionListFragment newFragment = new VersionListFragment();
                     newFragment.setupFragment(ListLayoutType.FAIRPHONE);
                     mainActivity.changeFragment(newFragment);
                 }
             });
-        }
-        else
-        {
+        } else {
             olderFairphoneOSButton.setVisibility(View.GONE);
         }
     }

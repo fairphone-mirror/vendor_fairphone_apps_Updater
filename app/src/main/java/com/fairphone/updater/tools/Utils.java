@@ -16,7 +16,6 @@
 
 package com.fairphone.updater.tools;
 
-import android.support.v7.app.AppCompatActivity;
 import android.app.AlarmManager;
 import android.app.DownloadManager;
 import android.app.PendingIntent;
@@ -33,6 +32,7 @@ import android.net.Uri;
 import android.os.BatteryManager;
 import android.os.Build;
 import android.os.Environment;
+import android.support.v7.app.AppCompatActivity;
 import android.text.TextUtils;
 import android.util.Log;
 
@@ -62,12 +62,10 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.NoSuchElementException;
 import java.util.Scanner;
-import java.util.concurrent.TimeoutException;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-public class Utils
-{
+public class Utils {
     private static final String TAG = Utils.class.getSimpleName();
     private static final int DELAY_100_MILLIS = 100;
     public static final int DELAY_HALF_SECOND = 500;
@@ -85,8 +83,7 @@ public class Utils
     private static final char CHAR_ZERO = '0';
     public static final String GAPPS_STORE_NUMBER = "0";
 
-    private static double getPartitionSizeInGBytes(File path)
-    {
+    private static double getPartitionSizeInGBytes(File path) {
         double availableBlocks = getPartitionSizeInBytes(path);
         double sizeInGB = ((availableBlocks / BUFFER_1024_BYTES) / BUFFER_1024_BYTES) / BUFFER_1024_BYTES;
         Log.d(TAG, path.getPath() + " size(GB): " + sizeInGB);
@@ -102,43 +99,40 @@ public class Utils
 //    }
 // --Commented out by Inspection STOP (06/02/2015 12:26)
 
-    private static long getPartitionSizeInBytes(File path)
-    {
+    private static long getPartitionSizeInBytes(File path) {
         android.os.StatFs stat = new android.os.StatFs(path.getPath());
-	    long blockSize, blockCount;
-	    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN_MR2) {
-		    blockSize = stat.getBlockSizeLong();
-		    blockCount = stat.getBlockCountLong();
-	    } else {
-		    // deprectation warnings disabled due to the need to support SDK 17 (FP1)
-		    //noinspection deprecation
-		    blockSize = stat.getBlockSize();
-		    //noinspection deprecation
-		    blockCount = stat.getBlockCount();
-	    }
-	    return blockCount * blockSize;
+        long blockSize, blockCount;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN_MR2) {
+            blockSize = stat.getBlockSizeLong();
+            blockCount = stat.getBlockCountLong();
+        } else {
+            // deprectation warnings disabled due to the need to support SDK 17 (FP1)
+            //noinspection deprecation
+            blockSize = stat.getBlockSize();
+            //noinspection deprecation
+            blockCount = stat.getBlockCount();
+        }
+        return blockCount * blockSize;
     }
 
-    public static long getAvailablePartitionSizeInBytes(File path)
-    {
+    public static long getAvailablePartitionSizeInBytes(File path) {
         android.os.StatFs stat = new android.os.StatFs(path.getPath());
 
-	    long blockSize, blockCount;
-	    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN_MR2) {
-		    blockSize = stat.getBlockSizeLong();
-		    blockCount = stat.getAvailableBlocksLong();
-	    } else {
-		    // deprectation warnings disabled due to the need to support SDK 17 (FP1)
-		    //noinspection deprecation
-		    blockSize = stat.getBlockSize();
-		    //noinspection deprecation
-		    blockCount = stat.getAvailableBlocks();
-	    }
-	    return blockCount * blockSize;
+        long blockSize, blockCount;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN_MR2) {
+            blockSize = stat.getBlockSizeLong();
+            blockCount = stat.getAvailableBlocksLong();
+        } else {
+            // deprectation warnings disabled due to the need to support SDK 17 (FP1)
+            //noinspection deprecation
+            blockSize = stat.getBlockSize();
+            //noinspection deprecation
+            blockCount = stat.getAvailableBlocks();
+        }
+        return blockCount * blockSize;
     }
 
-    public static void startUpdaterService(Context context, boolean forceDownload)
-    {
+    public static void startUpdaterService(Context context, boolean forceDownload) {
         Intent i = new Intent(context, UpdaterService.class);
         i.putExtra(UpdaterService.EXTRA_FORCE_CONFIG_FILE_DOWNLOAD, forceDownload);
         context.startService(i);
@@ -169,23 +163,19 @@ public class Utils
     // HELPERS
     // **************************************************************************************************************
 
-    public static boolean checkMD5(String md5, File updateFile)
-    {
+    public static boolean checkMD5(String md5, File updateFile) {
 
-        if (updateFile == null || !updateFile.exists())
-        {
+        if (updateFile == null || !updateFile.exists()) {
             return false;
         }
 
-        if (md5 == null || md5.isEmpty())
-        {
+        if (md5 == null || md5.isEmpty()) {
             Log.e(TAG, "MD5 String NULL or UpdateFile NULL");
             return false;
         }
 
         String calculatedDigest = calculateMD5(updateFile);
-        if (calculatedDigest == null)
-        {
+        if (calculatedDigest == null) {
             Log.e(TAG, "calculatedDigest NULL");
             return false;
         }
@@ -193,34 +183,27 @@ public class Utils
         return calculatedDigest.equalsIgnoreCase(md5);
     }
 
-    public static String calculateMD5(File updateFile)
-    {
+    public static String calculateMD5(File updateFile) {
         MessageDigest digest;
-        try
-        {
+        try {
             digest = MessageDigest.getInstance("MD5");
-        } catch (NoSuchAlgorithmException e)
-        {
+        } catch (NoSuchAlgorithmException e) {
             Log.e(TAG, "Exception while getting Digest", e);
             return null;
         }
 
         InputStream is;
-        try
-        {
+        try {
             is = new FileInputStream(updateFile);
-        } catch (FileNotFoundException e)
-        {
+        } catch (FileNotFoundException e) {
             Log.e(TAG, "Exception while getting FileInputStream", e);
             return null;
         }
 
         byte[] buffer = new byte[BUFFER_SIZE_8_KBYTES];
         int read;
-        try
-        {
-            while ((read = is.read(buffer)) > 0)
-            {
+        try {
+            while ((read = is.read(buffer)) > 0) {
                 digest.update(buffer, 0, read);
             }
             byte[] md5sum = digest.digest();
@@ -229,24 +212,20 @@ public class Utils
             // Fill to 32 chars
             output = String.format("%32s", output).replace(CHAR_SPACE, CHAR_ZERO);
             return output;
-        } catch (IOException e)
-        {
+        } catch (IOException e) {
             Log.e(TAG, "Error digesting MD5: " + e.getLocalizedMessage());
             return null;
 //            throw new RuntimeException("Unable to process file for MD5", e);
-        } finally
-        {
-            try
-            {
+        } finally {
+            try {
                 is.close();
-            } catch (IOException e)
-            {
+            } catch (IOException e) {
                 Log.e(TAG, "Exception on closing MD5 input stream", e);
             }
         }
     }
 
-	public static void copy(File src, File dst) throws IOException {
+    public static void copy(File src, File dst) throws IOException {
         FileInputStream inStream = new FileInputStream(src);
         FileOutputStream outStream = new FileOutputStream(dst);
         FileChannel inChannel = inStream.getChannel();
@@ -254,31 +233,29 @@ public class Utils
         inChannel.transferTo(0, inChannel.size(), outChannel);
         inStream.close();
         outStream.close();
-	}
-
-    public static void clearCache()
-    {
-         File f = Environment.getDownloadCacheDirectory();
-         File[] files = f.listFiles();
-         if (files != null) {
-             Log.d(TAG, "Size: " + files.length);
-             for (File file : files) {
-                 String filename = file.getName();
-
-                  if (filename.endsWith(".zip")) {
-                     final boolean delete = file.delete();
-                     if (delete) {
-                         Log.d(TAG, "Deleted file " + filename);
-                     } else {
-                        Log.d(TAG, "Failed to delete file " + filename);
-                     }
-                 }
-             }
-         }
     }
 
-    public static boolean hasUnifiedPartition(Resources resources)
-    {
+    public static void clearCache() {
+        File f = Environment.getDownloadCacheDirectory();
+        File[] files = f.listFiles();
+        if (files != null) {
+            Log.d(TAG, "Size: " + files.length);
+            for (File file : files) {
+                String filename = file.getName();
+
+                if (filename.endsWith(".zip")) {
+                    final boolean delete = file.delete();
+                    if (delete) {
+                        Log.d(TAG, "Deleted file " + filename);
+                    } else {
+                        Log.d(TAG, "Failed to delete file " + filename);
+                    }
+                }
+            }
+        }
+    }
+
+    public static boolean hasUnifiedPartition(Resources resources) {
         File path = Environment.getDataDirectory();
         double sizeInGB = Utils.getPartitionSizeInGBytes(path);
         double roundedSize = Math.ceil(sizeInGB * PERCENT_100) / PERCENT_100;
@@ -289,11 +266,9 @@ public class Utils
         return roundedSize > fp1DataPartitionSize;
     }
 
-    public static String getPartitionDownloadPath(Resources resources)
-    {
+    public static String getPartitionDownloadPath(Resources resources) {
         String downloadPath = "";
-        if (Build.MODEL.equals(resources.getString(R.string.FP1Model)))
-        {
+        if (Build.MODEL.equals(resources.getString(R.string.FP1Model))) {
             downloadPath =
                     Utils.hasUnifiedPartition(resources) ? resources.getString(R.string.unifiedDataPartition) : resources
                             .getString(R.string.oneGBDataPartition);
@@ -301,23 +276,18 @@ public class Utils
         return downloadPath;
     }
 
-    public static boolean canCopyToCache(File file)
-    {
+    public static boolean canCopyToCache(File file) {
         double fileSize = file.length();
         double cacheSize = Utils.getPartitionSizeInBytes(Environment.getDownloadCacheDirectory());
         return fileSize > 0 && cacheSize >= fileSize;
     }
 
-    public static String getFilenameFromDownloadableItem(DownloadableItem item, boolean isVersion)
-    {
+    public static String getFilenameFromDownloadableItem(DownloadableItem item, boolean isVersion) {
         StringBuilder filename;
 
-        if(isVersion)
-        {
+        if (isVersion) {
             filename = getFilenameForItem(item, "update_");
-        }
-        else
-        {
+        } else {
             filename = getFilenameForItem(item, "store_");
         }
 
@@ -327,26 +297,21 @@ public class Utils
     private static StringBuilder getFilenameForItem(DownloadableItem item, String type) {
         StringBuilder filename = new StringBuilder();
         filename.append("fp_");
-        if (item != null)
-        {
+        if (item != null) {
             filename.append(type);
             filename.append(item.getId());
         }
         filename.append(".zip");
         return filename;
     }
-    
-    public static String getDownloadTitleFromDownloadableItem(Resources resources, DownloadableItem item, boolean isVersion){
+
+    public static String getDownloadTitleFromDownloadableItem(Resources resources, DownloadableItem item, boolean isVersion) {
         String title = "";
-        if (item != null)
-        {
-            if (isVersion)
-            {
+        if (item != null) {
+            if (isVersion) {
                 Version version = (Version) item;
                 title = version.getHumanReadableName();
-            }
-            else
-            {
+            } else {
                 Store store = (Store) item;
                 title = store.getName();
             }
@@ -354,16 +319,16 @@ public class Utils
         return title;
     }
 
-    public static boolean isDeviceUnsupported(Context context)
-    {
+    public static boolean isDeviceUnsupported(Context context) {
         Version deviceVersion = VersionParserHelper.getDeviceVersion(context);
         return deviceVersion == null || TextUtils.isEmpty(deviceVersion.getName());
     }
 
-    private static Map<String,String> buildProps;
-    public static Map<String,String> getpropAll(){
+    private static Map<String, String> buildProps;
 
-        if(buildProps==null) {
+    public static Map<String, String> getpropAll() {
+
+        if (buildProps == null) {
             buildProps = new HashMap<>();
             ProcessBuilder pb = new ProcessBuilder("/system/bin/getprop");
             pb.redirectErrorStream(true);
@@ -379,10 +344,10 @@ public class Utils
                 do {
                     prop = scan.nextLine();
                     Matcher match = propRegex.matcher(prop);
-                    if(match.find()){
+                    if (match.find()) {
                         buildProps.put(match.group(1), match.group(2));
                     }
-                } while(!prop.isEmpty());
+                } while (!prop.isEmpty());
             } catch (NoSuchElementException e) {
             } catch (IOException e) {
             }
@@ -390,10 +355,9 @@ public class Utils
         return buildProps;
     }
 
-    public static String getprop(String name, String defaultValue)
-    {
+    public static String getprop(String name, String defaultValue) {
         String result;
-        if (getpropAll().containsKey(name)){
+        if (getpropAll().containsKey(name)) {
             result = getpropAll().get(name);
         } else {
             result = defaultValue;
@@ -408,30 +372,24 @@ public class Utils
         editor.commit();
     }
 
-    public static String getOtaPackagePath(Resources resources, DownloadableItem item, boolean isVersion, boolean isZipInstall){
+    public static String getOtaPackagePath(Resources resources, DownloadableItem item, boolean isVersion, boolean isZipInstall) {
         String path;
 
-        if (Utils.hasUnifiedPartition(resources))
-        {
+        if (Utils.hasUnifiedPartition(resources)) {
             path = resources.getString(R.string.recoveryCachePath) + Utils.getFilenameFromDownloadableItem(item, isVersion);
-        }
-        else
-        {
-            if(isZipInstall && Build.MODEL.equalsIgnoreCase(resources.getString(R.string.FP1Model)))
-            {
+        } else {
+            if (isZipInstall && Build.MODEL.equalsIgnoreCase(resources.getString(R.string.FP1Model))) {
                 //TODO: Find a way to not have this hardcoded
                 String zipPath = item.getDownloadLink();
                 path = zipPath.replace("/storage/sdcard0", resources.getString(R.string.recoverySdCardPath));
-            }
-            else
-            {
+            } else {
                 path = resources.getString(R.string.recoverySdCardPath) + resources.getString(R.string.updaterFolder) + Utils.getFilenameFromDownloadableItem(item, isVersion);
             }
         }
 
         return path;
     }
-    
+
 // --Commented out by Inspection START (06/02/2015 12:25):
 //    public static void printStack(String moreLogs)
 //    {
@@ -482,15 +440,14 @@ public class Utils
         Process p = Runtime.getRuntime().exec(SHELL_COMMAND_ERASE_DALVIK_CACHE);
         DataOutputStream os = new DataOutputStream(p.getOutputStream());
         for (String tmpCmd : SHELL_COMMANDS_ERASE_DATA) {
-            os.writeBytes(tmpCmd+"\n");
+            os.writeBytes(tmpCmd + "\n");
         }
-        os.writeBytes(SHELL_COMMAND_EXIT+"\n");
+        os.writeBytes(SHELL_COMMAND_EXIT + "\n");
         os.flush();
         p.waitFor();
     }
 
-    public static String getPath(final Context context, final Uri uri)
-    {
+    public static String getPath(final Context context, final Uri uri) {
         String filePath = uri.getPath();
         if ("content".equalsIgnoreCase(uri.getScheme())) {
 
@@ -538,19 +495,18 @@ public class Utils
     }
 
     public static boolean isInternetEnabled(Context context) {
-        ConnectivityManager manager = (ConnectivityManager)context.getSystemService(Context.CONNECTIVITY_SERVICE);
+        ConnectivityManager manager = (ConnectivityManager) context.getSystemService(Context.CONNECTIVITY_SERVICE);
         NetworkInfo activeNetwork = manager.getActiveNetworkInfo();
         boolean isConnected = activeNetwork != null && activeNetwork.isConnectedOrConnecting();
         return isConnected;
     }
 
-	public static boolean isWiFiEnabled(Context context)
-	{
+    public static boolean isWiFiEnabled(Context context) {
 
-		ConnectivityManager manager = (ConnectivityManager) context.getSystemService(Context.CONNECTIVITY_SERVICE);
+        ConnectivityManager manager = (ConnectivityManager) context.getSystemService(Context.CONNECTIVITY_SERVICE);
 
-		return manager.getNetworkInfo(ConnectivityManager.TYPE_WIFI).isConnectedOrConnecting();
-	}
+        return manager.getNetworkInfo(ConnectivityManager.TYPE_WIFI).isConnectedOrConnecting();
+    }
 
     public static boolean isBatteryLevelOk(Context context) {
         IntentFilter ifilter = new IntentFilter(Intent.ACTION_BATTERY_CHANGED);
@@ -558,16 +514,15 @@ public class Utils
         int level = batteryStatus.getIntExtra(BatteryManager.EXTRA_LEVEL, -1);
         int scale = batteryStatus.getIntExtra(BatteryManager.EXTRA_SCALE, -1);
 
-        float batteryPct = level / (float)scale;
+        float batteryPct = level / (float) scale;
 
-        if(batteryPct >= Float.parseFloat(context.getResources().getString(R.string.minimumBatteryLevel))) {
+        if (batteryPct >= Float.parseFloat(context.getResources().getString(R.string.minimumBatteryLevel))) {
             return true;
         }
         return false;
     }
 
-    public static Store getGappsStore()
-    {
+    public static Store getGappsStore() {
         return UpdaterData.getInstance().getStore(GAPPS_STORE_NUMBER);
     }
 
@@ -575,7 +530,7 @@ public class Utils
         Intent startActivity = new Intent(activity.getApplicationContext(), FairphoneUpdater.class);
         int pendingIntentId = 123456;
         PendingIntent pendingIntent = PendingIntent.getActivity(activity.getApplicationContext(), pendingIntentId, startActivity, PendingIntent.FLAG_CANCEL_CURRENT);
-        AlarmManager mgr = (AlarmManager)activity.getApplicationContext().getSystemService(Context.ALARM_SERVICE);
+        AlarmManager mgr = (AlarmManager) activity.getApplicationContext().getSystemService(Context.ALARM_SERVICE);
         mgr.set(AlarmManager.RTC, System.currentTimeMillis() + 100, pendingIntent);
         System.exit(0);
     }

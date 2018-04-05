@@ -9,11 +9,11 @@ import java.io.IOException;
 public final class PrivilegeChecker {
     private static final String TAG = PrivilegeChecker.class.getSimpleName();
 
-	private static final boolean isPrivilegedApp;
+    private static final boolean isPrivilegedApp;
 
-	static {
-		// If we have permissions to write instructions to the recovery, we are a privileged app.
-		File f = new File("/cache/test.txt");
+    static {
+        // If we have permissions to write instructions to the recovery, we are a privileged app.
+        File f = new File("/cache/test.txt");
         boolean success = false;
         try {
             success = f.createNewFile() && f.delete();
@@ -22,11 +22,11 @@ public final class PrivilegeChecker {
         } finally {
             isPrivilegedApp = success;
         }
-		Log.i(TAG, "App is " + (isPrivilegedApp ? "" : "not") + " privileged.");
-	}
+        Log.i(TAG, "App is " + (isPrivilegedApp ? "" : "not") + " privileged.");
+    }
 
-	public static boolean isPrivilegedApp(){
-		return isPrivilegedApp;
-	}
+    public static boolean isPrivilegedApp() {
+        return isPrivilegedApp;
+    }
 
 }
