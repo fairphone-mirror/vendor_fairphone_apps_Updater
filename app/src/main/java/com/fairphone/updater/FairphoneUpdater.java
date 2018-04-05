@@ -149,7 +149,7 @@ public class FairphoneUpdater extends AppCompatActivity {
 
         mIsFirstTimeFairphone = mSharedPreferences.getBoolean(PREFERENCE_FIRST_TIME_FAIRPHONE, true);
 
-        mIsFirstTimeAppStore = false;//mSharedPreferences.getBoolean(PREFERENCE_FIRST_TIME_APP_STORE, true);
+        mIsFirstTimeAppStore = false;
 
         String otaDownloadUrl = getResources().getString(R.string.downloadUrl);
 

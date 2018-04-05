@@ -16,11 +16,8 @@
 
 package com.fairphone.updater.data;
 
-import android.content.res.Resources;
 import android.text.TextUtils;
 import android.util.Log;
-
-import com.fairphone.updater.R;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -86,23 +83,6 @@ public class Version extends DownloadableItem implements Comparable<Version> {
         return mImageType;
     }
 
-    public String getImageTypeDescription(Resources resources) {
-        return Version.getImageTypeDescription(mImageType, resources);
-    }
-
-    private static String getImageTypeDescription(String imageType, Resources resources) {
-        String description = resources.getString(R.string.fairphone);
-        if (!TextUtils.isEmpty(imageType)) {
-            if (imageType.equalsIgnoreCase(IMAGE_TYPE_AOSP)) {
-                description = resources.getString(R.string.android);
-            }
-            if (imageType.equalsIgnoreCase(IMAGE_TYPE_FAIRPHONE)) {
-                description = resources.getString(R.string.fairphone);
-            }
-        }
-        return description;
-    }
-
     public String getBasebandVersion() {
         return mBasebandVersion;
     }
@@ -110,18 +90,6 @@ public class Version extends DownloadableItem implements Comparable<Version> {
     public void setBasebandVersion(String basebandVersion) {
         this.mBasebandVersion = basebandVersion;
     }
-
-// --Commented out by Inspection START (06/02/2015 12:25):
-//    public String getAndroidVersion(Resources resources)
-//    {
-//        String retVal = "";
-//        if (!TextUtils.isEmpty(mAndroidVersion))
-//        {
-//	        retVal = resources.getString(R.string.android) + " " + mAndroidVersion;
-//        }
-//        return retVal;
-//    }
-// --Commented out by Inspection STOP (06/02/2015 12:25)
 
     @Override
     public int compareTo(@SuppressWarnings("NullableProblems") Version another) {
@@ -154,13 +122,6 @@ public class Version extends DownloadableItem implements Comparable<Version> {
             }
         }
     }
-
-// --Commented out by Inspection START (09/02/2015 19:47):
-//    List<Integer> getVersionDependencies()
-//    {
-//        return mDependencies;
-//    }
-// --Commented out by Inspection STOP (09/02/2015 19:47)
 
     /**
      * This method retrieves the int.int.int part of the fingerprint

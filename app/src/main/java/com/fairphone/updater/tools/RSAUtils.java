@@ -45,28 +45,6 @@ public class RSAUtils {
 
     private static final String SIGNATURE_ALGORITHM = "SHA1withRSA";
 
-// --Commented out by Inspection START (06/02/2015 12:27):
-//    public static PublicKey readPublicKeyFormCertificate(Context context, int certificateResourceId) throws IOException, CertificateException
-//    {
-//        InputStream in = context.getResources().openRawResource(certificateResourceId);
-//        byte[] buff = new byte[Utils.BUFFER_SIZE_4_KBYTES];
-//        int bytesRead;
-//        ByteArrayOutputStream out = new ByteArrayOutputStream();
-//        while ((bytesRead = in.read(buff)) != -1)
-//        {
-//            out.write(buff, 0, bytesRead);
-//        }
-//
-//        byte[] publicKeyBytes = out.toByteArray();
-//
-//        CertificateFactory cf = CertificateFactory.getInstance("X509");
-//        Certificate cert = cf.generateCertificate(new ByteArrayInputStream(publicKeyBytes));
-//
-//        PublicKey pubKey = cert.getPublicKey();
-//        return pubKey;
-//    }
-// --Commented out by Inspection STOP (06/02/2015 12:27)
-
     private static PublicKey readPublicKeyFromPemFormat(Context context) throws IOException, NoSuchAlgorithmException, InvalidKeySpecException {
 
         InputStream in = context.getResources().openRawResource(R.raw.public_key);

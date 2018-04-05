@@ -454,7 +454,7 @@ public class DownloadAndRestartFragment extends BaseFragment {
                         DownloadableItem item = mIsVersion ? mSelectedVersion : mSelectedStore;
                         String error;
                         if (item != null) {
-                            String downloadTitle = Utils.getDownloadTitleFromDownloadableItem(getResources(), item, mIsVersion);
+                            String downloadTitle = Utils.getDownloadTitleFromDownloadableItem(item, mIsVersion);
                             error = resources.getString(R.string.error_downloading) + " " + downloadTitle;
                         } else {
                             error = resources.getString(R.string.error_downloading);
@@ -487,7 +487,6 @@ public class DownloadAndRestartFragment extends BaseFragment {
     // ************************************************************************************
 
     private void setupPreInstallState() {
-        Resources resources = mainActivity.getResources();
         DownloadableItem item = mIsVersion ? mSelectedVersion : mSelectedStore;
         if (item != null) {
             File file = new File(getDownloadPath(item));
@@ -507,8 +506,6 @@ public class DownloadAndRestartFragment extends BaseFragment {
 
         // setup the download state views
         if (item == null) {
-            Resources resources = getResources();
-
             // we don't have the lastest.xml so get back to initial state
             File updateDir = new File(getContext().getApplicationContext().getExternalFilesDir(null).getAbsolutePath() + File.separator);
 
@@ -566,15 +563,12 @@ public class DownloadAndRestartFragment extends BaseFragment {
                     }
 
                     // remove the gapps stuff
-//                    String model = Utils.getModelAndOS(getActivity());
-//                      if( model.contains("FP1") ) {
                     try {
 
                         Utils.clearGappsData();
                     } catch (InterruptedException | IOException e) {
                         e.printStackTrace();
                     }
-//                    }
 
                     // remove the update files from data
                     removeUpdateFilesFromData();
@@ -771,7 +765,6 @@ public class DownloadAndRestartFragment extends BaseFragment {
         if (mIsZipInstall) {
             path = mainActivity.getZipFilePath();
         } else {
-            Resources resources = mainActivity.getResources();
             path = getContext().getApplicationContext().getExternalFilesDir(null).getAbsolutePath() + File.separator + Utils.getFilenameFromDownloadableItem(item, mIsVersion);
         }
         return path;

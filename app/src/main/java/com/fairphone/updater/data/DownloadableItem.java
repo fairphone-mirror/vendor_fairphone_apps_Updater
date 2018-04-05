@@ -146,18 +146,4 @@ public abstract class DownloadableItem {
         }
         return TextUtils.isEmpty(releaseNotes) ? "" : releaseNotes;
     }
-
-// --Commented out by Inspection START (09/02/2015 19:48):
-//    Map<String, String> getReleaseNotes()
-//    {
-//        return mReleaseNotesMap;
-//    }
-// --Commented out by Inspection STOP (09/02/2015 19:48)
-
-// --Commented out by Inspection START (06/02/2015 12:36):
-//    void resetReleaseNotes()
-//    {
-//        mReleaseNotesMap.clear();
-//    }
-// --Commented out by Inspection STOP (06/02/2015 12:36)
 }

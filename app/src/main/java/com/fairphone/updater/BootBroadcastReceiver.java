@@ -35,9 +35,6 @@ public class BootBroadcastReceiver extends BroadcastReceiver {
 
     @Override
     public void onReceive(Context context, Intent intent) {
-        //
-        // if (Intent.ACTION_BOOT_COMPLETED.equals(intent.getAction()))
-        // {
         SharedPreferences sharedPreferences = context.getSharedPreferences(FairphoneUpdater.FAIRPHONE_UPDATER_PREFERENCES, Context.MODE_PRIVATE);
 
         SharedPreferences.Editor editor = sharedPreferences.edit();
@@ -62,7 +59,6 @@ public class BootBroadcastReceiver extends BroadcastReceiver {
         // InexactRepeating allows Android to optimize the energy
         // consumption
         service.setRepeating(AlarmManager.RTC_WAKEUP, cal.getTimeInMillis(), NOTIFICATION_INTERVAL_MILLIS, pending);
-        // }
     }
 
 }

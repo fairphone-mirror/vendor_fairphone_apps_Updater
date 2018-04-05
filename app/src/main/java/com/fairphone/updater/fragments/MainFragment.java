@@ -332,7 +332,6 @@ public class MainFragment extends BaseFragment {
 
                 mDevModeUrlContainer.setVisibility(FairphoneUpdater.DEV_MODE_ENABLED ? View.VISIBLE : View.GONE);
                 mainActivity.forceConfigDownload();
-                //Utils.downloadConfigFile(this, true);
             }
         }
     }

@@ -237,7 +237,6 @@ public class VersionDetailFragment extends BaseFragment {
 
     private Request createDownloadRequest(String url, String fileName, String downloadTitle) {
 
-        Resources resources = getResources();
         Request request;
         try {
             request = new Request(Uri.parse(url));
@@ -265,7 +264,7 @@ public class VersionDetailFragment extends BaseFragment {
                 // set the download for the latest version on the download
                 // manager
                 String fileName = Utils.getFilenameFromDownloadableItem(item, mIsVersion);
-                String downloadTitle = Utils.getDownloadTitleFromDownloadableItem(getResources(), item, mIsVersion);
+                String downloadTitle = Utils.getDownloadTitleFromDownloadableItem(item, mIsVersion);
                 String download_link = item.getDownloadLink();
                 if (!(download_link.startsWith("http://") || download_link.startsWith("https://"))) {
                     // If the download URL is a relative path, make it an absolute

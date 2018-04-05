@@ -139,8 +139,6 @@ public class UpdaterService extends Service {
     private static void showReinstallAlert(Context context) {
         NotificationManager mNotificationManager = (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
 
-        //Intent notificationIntent = new Intent(Intent.ACTION_VIEW, Uri.parse(context.getResources().getString(R.string.supportAppStoreUrl)));
-
         Intent notificationIntent = new Intent(context, FairphoneUpdater.class);
         notificationIntent.setAction(GappsInstallerHelper.EXTRA_START_GAPPS_INSTALL);
 
@@ -170,18 +168,6 @@ public class UpdaterService extends Service {
             mSharedPreferences.edit().putLong(LAST_CONFIG_DOWNLOAD_IN_MS, now).apply();
         }
     }
-
-// --Commented out by Inspection START (06/02/2015 12:27):
-//    public void updateGoogleAppsIntallerWidgets()
-//    {
-//        AppWidgetManager appWidgetManager = AppWidgetManager.getInstance(this);
-//        int[] appWidgetIds = appWidgetManager.getAppWidgetIds(new ComponentName(this, GoogleAppsInstallerWidget.class));
-//        if (appWidgetIds.length > 0)
-//        {
-//            new GoogleAppsInstallerWidget().onUpdate(this, appWidgetManager, appWidgetIds);
-//        }
-//    }
-// --Commented out by Inspection STOP (06/02/2015 12:27)
 
     private static void clearDataLogs() {
         try {
@@ -526,7 +512,6 @@ public class UpdaterService extends Service {
                         retVal = false;
                     }
                 } else {
-                    //Toast.makeText(context, resources.getString(R.string.invalid_signature_download_message), Toast.LENGTH_LONG).show();
                     final boolean notDeleted = !file.delete();
                     if (notDeleted) {
                         Log.d(TAG, "Unable to delete " + file.getAbsolutePath());

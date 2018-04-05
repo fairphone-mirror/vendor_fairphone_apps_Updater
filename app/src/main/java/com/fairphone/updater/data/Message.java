@@ -7,8 +7,6 @@ import java.util.Map;
 
 public class Message implements Comparable<Message> {
 
-    private static final String TAG = Message.class.getSimpleName();
-
     public static final String DEFAULT_MESSAGE_LANG = "en";
 
     private String mId;
