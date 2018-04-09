@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2013 Fairphone Project
+ * Copyright 2018 Fairphone B.V.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
