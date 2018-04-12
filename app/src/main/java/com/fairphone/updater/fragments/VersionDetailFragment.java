@@ -34,9 +34,9 @@ import android.widget.Button;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import com.fairphone.updater.FairphoneUpdater;
-import com.fairphone.updater.FairphoneUpdater.HeaderType;
-import com.fairphone.updater.FairphoneUpdater.UpdaterState;
+import com.fairphone.updater.UpdaterActivity;
+import com.fairphone.updater.UpdaterActivity.HeaderType;
+import com.fairphone.updater.UpdaterActivity.UpdaterState;
 import com.fairphone.updater.R;
 import com.fairphone.updater.data.DownloadableItem;
 import com.fairphone.updater.data.Store;
@@ -211,7 +211,7 @@ public class VersionDetailFragment extends BaseFragment {
         Version deviceVersion = mainActivity.getDeviceVersion();
 
         if (mIsVersion && mSelectedVersion != null) {
-            mHeaderType = FairphoneUpdater.getHeaderTypeFromImageType(mSelectedVersion.getImageType());
+            mHeaderType = UpdaterActivity.getHeaderTypeFromImageType(mSelectedVersion.getImageType());
         } else if (mSelectedStore != null) {
             mHeaderType = HeaderType.APP_STORE;
         } else {
@@ -232,7 +232,7 @@ public class VersionDetailFragment extends BaseFragment {
                 mIsOSChange = deviceVersion.getImageType().equalsIgnoreCase(Version.IMAGE_TYPE_FAIRPHONE);
                 break;
             case APP_STORE:
-                mHeaderText = FairphoneUpdater.getStoreName(mSelectedStore);
+                mHeaderText = UpdaterActivity.getStoreName(mSelectedStore);
                 mVersionDetailsTitle = resources.getString(R.string.install);
                 mIsOSChange = false;
                 break;

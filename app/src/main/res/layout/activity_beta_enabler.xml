@@ -3,7 +3,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
 	android:background="@color/blue"
-    tools:context="com.fairphone.updater.BetaEnabler" >
+    tools:context="com.fairphone.updater.BetaEnablerActivity" >
 
 	<include layout="@layout/header"/>
 

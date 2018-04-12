@@ -54,11 +54,11 @@ import com.fairphone.updater.gappsinstaller.GappsInstallerHelper;
 import com.fairphone.updater.tools.PrivilegeChecker;
 import com.fairphone.updater.tools.Utils;
 
-public class FairphoneUpdater extends AppCompatActivity {
+public class UpdaterActivity extends AppCompatActivity {
 
-    private static final String TAG = FairphoneUpdater.class.getSimpleName();
+    private static final String TAG = UpdaterActivity.class.getSimpleName();
 
-    public static final String FAIRPHONE_UPDATER_NEW_VERSION_RECEIVED = "FairphoneUpdater.NEW.VERSION.RECEIVED";
+    public static final String FAIRPHONE_UPDATER_NEW_VERSION_RECEIVED = "UpdaterActivity.NEW.VERSION.RECEIVED";
 
     private static final String PREFERENCE_FIRST_TIME_ANDROID = "FirstTimeAndroid";
 
@@ -76,9 +76,9 @@ public class FairphoneUpdater extends AppCompatActivity {
 
     public static final String PREFERENCE_SELECTED_VERSION_TYPE = "SelectedVersionImageType";
 
-    public static final String FAIRPHONE_UPDATER_CONFIG_DOWNLOAD_FAILED = "FairphoneUpdater.Config.File.Download.FAILED";
+    public static final String FAIRPHONE_UPDATER_CONFIG_DOWNLOAD_FAILED = "UpdaterActivity.Config.File.Download.FAILED";
 
-    public static final String FAIRPHONE_UPDATER_CONFIG_DOWNLOAD_LINK = "FairphoneUpdater.ConfigFile.Download.LINK";
+    public static final String FAIRPHONE_UPDATER_CONFIG_DOWNLOAD_LINK = "UpdaterActivity.ConfigFile.Download.LINK";
 
     public static final String PREFERENCE_SELECTED_STORE_NUMBER = "SelectedStoreNumber";
 
@@ -142,7 +142,7 @@ public class FairphoneUpdater extends AppCompatActivity {
         public void onClick(DialogInterface dialog, int which) {
             final Intent intent = new Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS);
             intent.setData(Uri.parse("package:" + getString(R.string.app_package)));
-            FairphoneUpdater.this.startActivity(intent);
+            UpdaterActivity.this.startActivity(intent);
         }
     };
 
@@ -896,7 +896,7 @@ public class FairphoneUpdater extends AppCompatActivity {
     }
 
     public String getPreferenceOtaDownloadUrl() {
-        return mSharedPreferences.getString(FairphoneUpdater.PREFERENCE_OTA_DOWNLOAD_URL, getResources().getString(R.string.downloadUrl));
+        return mSharedPreferences.getString(UpdaterActivity.PREFERENCE_OTA_DOWNLOAD_URL, getResources().getString(R.string.downloadUrl));
     }
 
     private void askForPermission() {

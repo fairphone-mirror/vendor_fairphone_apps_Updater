@@ -44,8 +44,8 @@ import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import com.fairphone.updater.FairphoneUpdater.HeaderType;
-import com.fairphone.updater.FairphoneUpdater.UpdaterState;
+import com.fairphone.updater.UpdaterActivity.HeaderType;
+import com.fairphone.updater.UpdaterActivity.UpdaterState;
 import com.fairphone.updater.R;
 import com.fairphone.updater.UpdaterService;
 import com.fairphone.updater.data.DownloadableItem;

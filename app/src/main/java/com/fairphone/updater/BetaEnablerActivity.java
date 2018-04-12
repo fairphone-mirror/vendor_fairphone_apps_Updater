@@ -26,7 +26,7 @@ import android.widget.Toast;
 
 import com.fairphone.updater.tools.Utils;
 
-public class BetaEnabler extends AppCompatActivity {
+public class BetaEnablerActivity extends AppCompatActivity {
 
     public static final String BETA_ENABLED = "1";
 
@@ -53,7 +53,7 @@ public class BetaEnabler extends AppCompatActivity {
                         handler.postDelayed(new Runnable() {
                             @Override
                             public void run() {
-                                Utils.restartUpdater(BetaEnabler.this);
+                                Utils.restartUpdater(BetaEnablerActivity.this);
                             }
                         }, 1000);
 
@@ -66,8 +66,8 @@ public class BetaEnabler extends AppCompatActivity {
     }
 
     private boolean isBetaEnabled() {
-        SharedPreferences settings = getSharedPreferences(FairphoneUpdater.FAIRPHONE_UPDATER_PREFERENCES, Context.MODE_PRIVATE);
-        return settings.getBoolean(FairphoneUpdater.PREFERENCE_BETA_MODE, getResources().getBoolean(R.bool.defaultBetaStatus));
+        SharedPreferences settings = getSharedPreferences(UpdaterActivity.FAIRPHONE_UPDATER_PREFERENCES, Context.MODE_PRIVATE);
+        return settings.getBoolean(UpdaterActivity.PREFERENCE_BETA_MODE, getResources().getBoolean(R.bool.defaultBetaStatus));
     }
 
 }

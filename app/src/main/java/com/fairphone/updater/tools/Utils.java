@@ -35,7 +35,7 @@ import android.support.v7.app.AppCompatActivity;
 import android.text.TextUtils;
 import android.util.Log;
 
-import com.fairphone.updater.FairphoneUpdater;
+import com.fairphone.updater.UpdaterActivity;
 import com.fairphone.updater.R;
 import com.fairphone.updater.UpdaterService;
 import com.fairphone.updater.data.DownloadableItem;
@@ -332,9 +332,9 @@ public class Utils {
     }
 
     public static void enableBeta(Context context) {
-        SharedPreferences settings = context.getSharedPreferences(FairphoneUpdater.FAIRPHONE_UPDATER_PREFERENCES, Context.MODE_PRIVATE);
+        SharedPreferences settings = context.getSharedPreferences(UpdaterActivity.FAIRPHONE_UPDATER_PREFERENCES, Context.MODE_PRIVATE);
         SharedPreferences.Editor editor = settings.edit();
-        editor.putBoolean(FairphoneUpdater.PREFERENCE_BETA_MODE, true);
+        editor.putBoolean(UpdaterActivity.PREFERENCE_BETA_MODE, true);
         editor.commit();
     }
 
@@ -478,7 +478,7 @@ public class Utils {
     }
 
     public static void restartUpdater(AppCompatActivity activity) {
-        Intent startActivity = new Intent(activity.getApplicationContext(), FairphoneUpdater.class);
+        Intent startActivity = new Intent(activity.getApplicationContext(), UpdaterActivity.class);
         int pendingIntentId = 123456;
         PendingIntent pendingIntent = PendingIntent.getActivity(activity.getApplicationContext(), pendingIntentId, startActivity, PendingIntent.FLAG_CANCEL_CURRENT);
         AlarmManager mgr = (AlarmManager) activity.getApplicationContext().getSystemService(Context.ALARM_SERVICE);

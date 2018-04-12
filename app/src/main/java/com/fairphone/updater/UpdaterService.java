@@ -104,7 +104,7 @@ public class UpdaterService extends Service {
             return START_NOT_STICKY;
         }
 
-        mSharedPreferences = getApplicationContext().getSharedPreferences(FairphoneUpdater.FAIRPHONE_UPDATER_PREFERENCES, MODE_PRIVATE);
+        mSharedPreferences = getApplicationContext().getSharedPreferences(UpdaterActivity.FAIRPHONE_UPDATER_PREFERENCES, MODE_PRIVATE);
 
         mLatestFileDownloadId = mSharedPreferences.getLong(PREFERENCE_LAST_CONFIG_DOWNLOAD_ID, 0);
 
@@ -122,7 +122,7 @@ public class UpdaterService extends Service {
     }
 
     private static void runInstallationDisclaimer(Context context) {
-        SharedPreferences sharedPreferences = context.getApplicationContext().getSharedPreferences(FairphoneUpdater.FAIRPHONE_UPDATER_PREFERENCES, MODE_PRIVATE);
+        SharedPreferences sharedPreferences = context.getApplicationContext().getSharedPreferences(UpdaterActivity.FAIRPHONE_UPDATER_PREFERENCES, MODE_PRIVATE);
         if (sharedPreferences.getBoolean(PREFERENCE_REINSTALL_GAPPS, true) && !UpdaterData.getInstance().isAppStoreListEmpty()) {
             if (!GappsInstallerHelper.areGappsInstalled()) {
                 showReinstallAlert(context);
@@ -138,7 +138,7 @@ public class UpdaterService extends Service {
     private static void showReinstallAlert(Context context) {
         NotificationManager mNotificationManager = (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
 
-        Intent notificationIntent = new Intent(context, FairphoneUpdater.class);
+        Intent notificationIntent = new Intent(context, UpdaterActivity.class);
         notificationIntent.setAction(GappsInstallerHelper.EXTRA_START_GAPPS_INSTALL);
 
         PendingIntent contentIntent = PendingIntent.getActivity(context, 0, notificationIntent, 0);
@@ -225,8 +225,8 @@ public class UpdaterService extends Service {
             }, SystemClock.uptimeMillis() + CONFIG_FILE_DOWNLOAD_TIMEOUT_MILLIS);
         } else {
             Log.e(TAG, "Invalid request for link " + downloadLink);
-            Intent i = new Intent(FairphoneUpdater.FAIRPHONE_UPDATER_CONFIG_DOWNLOAD_FAILED);
-            i.putExtra(FairphoneUpdater.FAIRPHONE_UPDATER_CONFIG_DOWNLOAD_LINK, downloadLink);
+            Intent i = new Intent(UpdaterActivity.FAIRPHONE_UPDATER_CONFIG_DOWNLOAD_FAILED);
+            i.putExtra(UpdaterActivity.FAIRPHONE_UPDATER_CONFIG_DOWNLOAD_LINK, downloadLink);
             sendBroadcast(i);
         }
     }
@@ -243,7 +243,7 @@ public class UpdaterService extends Service {
         Resources resources = context.getResources();
 
         StringBuilder sb = new StringBuilder();
-        String download_url = mSharedPreferences.getString(FairphoneUpdater.PREFERENCE_OTA_DOWNLOAD_URL, getResources().getString(R.string.downloadUrl));
+        String download_url = mSharedPreferences.getString(UpdaterActivity.PREFERENCE_OTA_DOWNLOAD_URL, getResources().getString(R.string.downloadUrl));
 
         sb.append(download_url);
         sb.append(Build.MODEL.replaceAll("\\s", ""));
@@ -280,10 +280,10 @@ public class UpdaterService extends Service {
                     sb.append("&bp=").append(URLEncoder.encode(String.valueOf(currentVersion.getBasebandVersion()), defaultCharset));
                 }
                 sb.append("&u=").append(URLEncoder.encode(String.valueOf(Utils.getVersionCode(context.getApplicationContext())), defaultCharset));
-                if (FairphoneUpdater.BETA_MODE_ENABLED) {
-                    sb.append("&beta=").append(BetaEnabler.BETA_ENABLED);
+                if (UpdaterActivity.BETA_MODE_ENABLED) {
+                    sb.append("&beta=").append(BetaEnablerActivity.BETA_ENABLED);
                 }
-                if (FairphoneUpdater.DEV_MODE_ENABLED) {
+                if (UpdaterActivity.DEV_MODE_ENABLED) {
                     sb.append("&dev=").append("1");
                 }
             } catch (UnsupportedEncodingException e) {
@@ -302,10 +302,10 @@ public class UpdaterService extends Service {
                         .setContentTitle(context.getResources().getString(R.string.app_full_name))
                         .setContentText(context.getResources().getString(R.string.fairphone_update_message));
 
-        Intent resultIntent = new Intent(context, FairphoneUpdater.class);
+        Intent resultIntent = new Intent(context, UpdaterActivity.class);
         TaskStackBuilder stackBuilder = TaskStackBuilder.create(context);
 
-        stackBuilder.addParentStack(FairphoneUpdater.class);
+        stackBuilder.addParentStack(UpdaterActivity.class);
 
         stackBuilder.addNextIntent(resultIntent);
         PendingIntent resultPendingIntent = stackBuilder.getPendingIntent(0, PendingIntent.FLAG_UPDATE_CURRENT);
@@ -441,12 +441,12 @@ public class UpdaterService extends Service {
         runInstallationDisclaimer(context);
 
         // to update the activity
-        Intent updateIntent = new Intent(FairphoneUpdater.FAIRPHONE_UPDATER_NEW_VERSION_RECEIVED);
+        Intent updateIntent = new Intent(UpdaterActivity.FAIRPHONE_UPDATER_NEW_VERSION_RECEIVED);
         context.sendBroadcast(updateIntent);
     }
 
     private static void checkMessages(Context context) {
-        SharedPreferences sharedPreferences = context.getApplicationContext().getSharedPreferences(FairphoneUpdater.FAIRPHONE_UPDATER_PREFERENCES, MODE_PRIVATE);
+        SharedPreferences sharedPreferences = context.getApplicationContext().getSharedPreferences(UpdaterActivity.FAIRPHONE_UPDATER_PREFERENCES, MODE_PRIVATE);
         if (!UpdaterData.getInstance().isMessageListEmpty()) {
             final Set<String> displayedMessages = sharedPreferences.getStringSet(PREFERENCE_DISPLAYED_NOTIFICATION_MESSAGES, Collections.EMPTY_SET);
 
@@ -495,7 +495,7 @@ public class UpdaterService extends Service {
 
         if (file.exists()) {
             String md5sum = Utils.calculateMD5(file);
-            SharedPreferences sp = context.getApplicationContext().getSharedPreferences(FairphoneUpdater.FAIRPHONE_UPDATER_PREFERENCES, MODE_PRIVATE);
+            SharedPreferences sp = context.getApplicationContext().getSharedPreferences(UpdaterActivity.FAIRPHONE_UPDATER_PREFERENCES, MODE_PRIVATE);
             if (sp.getString(PREFERENCE_CONFIG_MD_5, "").equals(md5sum)) {
                 retVal = true;
             } else {

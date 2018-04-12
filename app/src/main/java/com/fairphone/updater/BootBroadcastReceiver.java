@@ -34,13 +34,13 @@ public class BootBroadcastReceiver extends BroadcastReceiver {
 
     @Override
     public void onReceive(Context context, Intent intent) {
-        SharedPreferences sharedPreferences = context.getSharedPreferences(FairphoneUpdater.FAIRPHONE_UPDATER_PREFERENCES, Context.MODE_PRIVATE);
+        SharedPreferences sharedPreferences = context.getSharedPreferences(UpdaterActivity.FAIRPHONE_UPDATER_PREFERENCES, Context.MODE_PRIVATE);
 
         SharedPreferences.Editor editor = sharedPreferences.edit();
-        editor.putString(FairphoneUpdater.PREFERENCE_CURRENT_UPDATER_STATE, FairphoneUpdater.UpdaterState.NORMAL.name());
-        editor.putInt(FairphoneUpdater.PREFERENCE_SELECTED_VERSION_NUMBER, 0);
-        editor.putString(FairphoneUpdater.PREFERENCE_SELECTED_VERSION_TYPE, "");
-        editor.putInt(FairphoneUpdater.PREFERENCE_SELECTED_STORE_NUMBER, -1);
+        editor.putString(UpdaterActivity.PREFERENCE_CURRENT_UPDATER_STATE, UpdaterActivity.UpdaterState.NORMAL.name());
+        editor.putInt(UpdaterActivity.PREFERENCE_SELECTED_VERSION_NUMBER, 0);
+        editor.putString(UpdaterActivity.PREFERENCE_SELECTED_VERSION_TYPE, "");
+        editor.putInt(UpdaterActivity.PREFERENCE_SELECTED_STORE_NUMBER, -1);
         editor.remove(UpdaterService.LAST_CONFIG_DOWNLOAD_IN_MS);
         editor.remove(MainFragment.SHARED_PREFERENCES_ENABLE_GAPPS);
         editor.commit();

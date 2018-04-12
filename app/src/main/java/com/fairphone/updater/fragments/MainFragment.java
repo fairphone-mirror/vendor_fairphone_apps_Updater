@@ -34,9 +34,9 @@ import android.widget.RelativeLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import com.fairphone.updater.FairphoneUpdater;
-import com.fairphone.updater.FairphoneUpdater.HeaderType;
-import com.fairphone.updater.FairphoneUpdater.UpdaterState;
+import com.fairphone.updater.UpdaterActivity;
+import com.fairphone.updater.UpdaterActivity.HeaderType;
+import com.fairphone.updater.UpdaterActivity.UpdaterState;
 import com.fairphone.updater.R;
 import com.fairphone.updater.data.UpdaterData;
 import com.fairphone.updater.data.Version;
@@ -74,8 +74,8 @@ public class MainFragment extends BaseFragment {
         View view = inflater.inflate(R.layout.fragment_main, container, false);
 
         setupLayout(inflater, view);
-        mDevModeUrlContainer.setVisibility(FairphoneUpdater.DEV_MODE_ENABLED ? View.VISIBLE : View.GONE);
-        mIsDevModeCounter = FairphoneUpdater.DEV_MODE_ENABLED ? 0 : 10;
+        mDevModeUrlContainer.setVisibility(UpdaterActivity.DEV_MODE_ENABLED ? View.VISIBLE : View.GONE);
+        mIsDevModeCounter = UpdaterActivity.DEV_MODE_ENABLED ? 0 : 10;
 
         return view;
     }
@@ -115,7 +115,7 @@ public class MainFragment extends BaseFragment {
         mDevModeUrlButton = (Button) view.findViewById(R.id.dev_mode_url_ok_button);
         mDevModeUrlContainer = (LinearLayout) view.findViewById(R.id.dev_mode_url_container);
 
-        mDevModeUrlEditText.setText(FairphoneUpdater.otaDevDownloadUrl);
+        mDevModeUrlEditText.setText(UpdaterActivity.otaDevDownloadUrl);
 
         mDevModeUrlButton.setOnClickListener(new OnClickListener() {
             @Override
@@ -306,14 +306,14 @@ public class MainFragment extends BaseFragment {
             public void onReceive(Context context, Intent intent) {
                 String action = intent.getAction();
 
-                if (FairphoneUpdater.FAIRPHONE_UPDATER_NEW_VERSION_RECEIVED.equals(action)) {
+                if (UpdaterActivity.FAIRPHONE_UPDATER_NEW_VERSION_RECEIVED.equals(action)) {
                     mainActivity.updateLatestVersionFromConfig();
                     if (mainActivity.getCurrentUpdaterState() != UpdaterState.DOWNLOAD && mainActivity.getCurrentUpdaterState() != UpdaterState.PREINSTALL) {
                         toogleUpdateAvailableGroup();
                         enableGappsGroup(getGappsInstalationButtonState());
                     }
-                } else if (FairphoneUpdater.FAIRPHONE_UPDATER_CONFIG_DOWNLOAD_FAILED.equals(action)) {
-                    String link = intent.getStringExtra(FairphoneUpdater.FAIRPHONE_UPDATER_CONFIG_DOWNLOAD_LINK);
+                } else if (UpdaterActivity.FAIRPHONE_UPDATER_CONFIG_DOWNLOAD_FAILED.equals(action)) {
+                    String link = intent.getStringExtra(UpdaterActivity.FAIRPHONE_UPDATER_CONFIG_DOWNLOAD_LINK);
                     Toast.makeText(context.getApplicationContext(),
                             context.getResources().getString(R.string.config_file_download_link_error_message) + " " + link, Toast.LENGTH_LONG).show();
                 }
@@ -323,8 +323,8 @@ public class MainFragment extends BaseFragment {
 
     private void registerBroadCastReceiver() {
         IntentFilter iFilter = new IntentFilter();
-        iFilter.addAction(FairphoneUpdater.FAIRPHONE_UPDATER_NEW_VERSION_RECEIVED);
-        iFilter.addAction(FairphoneUpdater.FAIRPHONE_UPDATER_CONFIG_DOWNLOAD_FAILED);
+        iFilter.addAction(UpdaterActivity.FAIRPHONE_UPDATER_NEW_VERSION_RECEIVED);
+        iFilter.addAction(UpdaterActivity.FAIRPHONE_UPDATER_CONFIG_DOWNLOAD_FAILED);
         mainActivity.registerReceiver(newVersionbroadcastReceiver, iFilter);
     }
 
@@ -333,19 +333,19 @@ public class MainFragment extends BaseFragment {
     }
 
     public void onEnableDevMode() {
-        if (!FairphoneUpdater.DEV_MODE_ENABLED) {
+        if (!UpdaterActivity.DEV_MODE_ENABLED) {
             mIsDevModeCounter--;
 
             Log.d(TAG, "Developer mode in " + mIsDevModeCounter + " Clicks...");
 
             if (mIsDevModeCounter <= 0) {
-                FairphoneUpdater.DEV_MODE_ENABLED = true;
+                UpdaterActivity.DEV_MODE_ENABLED = true;
 
                 Toast.makeText(mainActivity.getApplicationContext(), getResources().getString(R.string.dev_mode_message), Toast.LENGTH_LONG).show();
 
                 Log.d(TAG, "Developer mode enabled for this session");
 
-                mDevModeUrlContainer.setVisibility(FairphoneUpdater.DEV_MODE_ENABLED ? View.VISIBLE : View.GONE);
+                mDevModeUrlContainer.setVisibility(UpdaterActivity.DEV_MODE_ENABLED ? View.VISIBLE : View.GONE);
                 mainActivity.forceConfigDownload();
             }
         }
