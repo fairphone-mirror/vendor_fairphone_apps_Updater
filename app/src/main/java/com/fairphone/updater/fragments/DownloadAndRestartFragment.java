@@ -212,7 +212,7 @@ public class DownloadAndRestartFragment extends BaseFragment {
             public void onClick(View v) {
                 abortUpdateProcess("");
                 if (Utils.hasUnifiedPartition(mainActivity.getResources())) {
-                    Utils.clearCache();
+                    Utils.clearCache(getString(R.string.recoveryCachePath));
                 }
                 mainActivity.runOnUiThread(new Runnable() {
                     @Override
@@ -629,22 +629,24 @@ public class DownloadAndRestartFragment extends BaseFragment {
     }
 
     private void copyUpdateToCache(File file) {
-        if (Utils.canCopyToCache(file)) {
+        final Resources resources = getResources();
+        if (Utils.canCopyToCache(getString(R.string.recoveryCachePath), file)) {
             DownloadableItem item = mIsVersion ? mSelectedVersion : mSelectedStore;
 
             if (item != null) {
                 if (copyTask != null) {
                     return;
                 }
+                final String otaPackagePath = Utils.getOtaPackagePath(resources, item, mIsVersion, mIsZipInstall);
                 copyTask = new CopyFileToCacheTask();
-                copyTask.execute(file.getPath(), Environment.getDownloadCacheDirectory() + "/" + Utils.getFilenameFromDownloadableItem(item, mIsVersion));
+                copyTask.execute(file.getPath(), otaPackagePath);
             } else {
-                abortUpdateProcess(getResources().getString(R.string.no_space_available_cache_message));
+                abortUpdateProcess(getString(R.string.no_space_available_cache_message));
             }
         } else {
-            if (Utils.hasUnifiedPartition(getResources())) {
+            if (Utils.hasUnifiedPartition(resources)) {
                 Log.w(TAG, "No space on cache. Defaulting to Sdcard");
-                abortUpdateProcess(getResources().getString(R.string.no_space_available_cache_message));
+                abortUpdateProcess(getString(R.string.no_space_available_cache_message));
             }
         }
     }
@@ -702,7 +704,7 @@ public class DownloadAndRestartFragment extends BaseFragment {
             String originalFilePath = params[0];
             String destinyFilePath = params[1];
 
-            Utils.clearCache();
+            Utils.clearCache(getString(R.string.recoveryCachePath));
 
             File otaOriginalFile = new File(originalFilePath);
             File otaDestinyFile = new File(destinyFilePath);

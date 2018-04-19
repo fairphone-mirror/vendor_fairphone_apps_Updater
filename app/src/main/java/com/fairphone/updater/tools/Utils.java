@@ -201,8 +201,8 @@ public class Utils {
         outStream.close();
     }
 
-    public static void clearCache() {
-        File f = Environment.getDownloadCacheDirectory();
+    public static void clearCache(String recoveryCachePath) {
+        File f = new File(recoveryCachePath);
         File[] files = f.listFiles();
         if (files != null) {
             Log.d(TAG, "Size: " + files.length);
@@ -242,9 +242,9 @@ public class Utils {
         return downloadPath;
     }
 
-    public static boolean canCopyToCache(File file) {
+    public static boolean canCopyToCache(String recoveryCachePath, File file) {
         double fileSize = file.length();
-        double cacheSize = Utils.getPartitionSizeInBytes(Environment.getDownloadCacheDirectory());
+        double cacheSize = Utils.getPartitionSizeInBytes(new File(recoveryCachePath));
         return fileSize > 0 && cacheSize >= fileSize;
     }
 
