@@ -93,14 +93,14 @@ public class XmlParser {
 
                     if (releaseType.equals("aosp")) {
                         parser.require(XmlPullParser.START_TAG, ns, "aosp");
-                        updaterData.setLatestAOSPVersionNumber(parser.getAttributeValue(ns, "latest"));
+                        updaterData.setLatestAospVersionNumber(parser.getAttributeValue(ns, "latest"));
                         while (parser.next() != XmlPullParser.END_TAG) {
                             if (parser.getEventType() != XmlPullParser.START_TAG) {
                                 continue;
                             }
                             String name = parser.getName();
                             if (name.equals("version")) {
-                                updaterData.addAOSPVersion(readVersion(parser, Version.IMAGE_TYPE_AOSP));
+                                updaterData.addAospVersion(readVersion(parser, Version.IMAGE_TYPE_AOSP));
                             } else {
                                 skip(parser);
                             }
@@ -159,22 +159,14 @@ public class XmlParser {
                 version.setName(readName(parser));
             } else if (tagName.equals("build_number")) {
                 version.setBuildNumber(readBuildNumber(parser));
-            } else if (tagName.equals("android_version")) {
-                version.setAndroidVersion(readAndroidVersion(parser));
             } else if (tagName.equals("release_notes")) {
                 version.setReleaseNotes(Version.DEFAULT_NOTES_LANG, readReleaseNotes(parser));
             } else if (tagName.equals("release_notes" + "_" + Locale.getDefault().getLanguage())) {
                 version.setReleaseNotes(Locale.getDefault().getLanguage(), readLocalizedReleaseNotes(parser));
-            } else if (tagName.equals("release_date")) {
-                version.setReleaseDate(readReleaseDate(parser));
             } else if (tagName.equals("md5sum")) {
                 version.setMd5Sum(readMd5sum(parser));
-            } else if (tagName.equals("thumbnail_link")) {
-                version.setThumbnailLink(readThumbnailLink(parser));
             } else if (tagName.equals("update_link")) {
                 version.setDownloadLink(readUpdateLink(parser));
-            } else if (tagName.equals("dependencies")) {
-                version.setVersionDependencies(readDependencies(parser));
             } else if (tagName.equals("erase_data_warning")) {
                 version.setEraseAllPartitionWarning();
                 skip(parser);
@@ -205,8 +197,6 @@ public class XmlParser {
                 store.setReleaseNotes(Version.DEFAULT_NOTES_LANG, readReleaseNotes(parser));
             } else if (tagName.equals("release_notes" + "_" + Locale.getDefault().getLanguage())) {
                 store.setReleaseNotes(Locale.getDefault().getLanguage(), readLocalizedReleaseNotes(parser));
-            } else if (tagName.equals("release_date")) {
-                store.setReleaseDate(readReleaseDate(parser));
             } else if (tagName.equals("md5sum")) {
                 store.setMd5Sum(readMd5sum(parser));
             } else if (tagName.equals("update_link")) {
@@ -273,13 +263,6 @@ public class XmlParser {
         return buildNumber;
     }
 
-    private String readAndroidVersion(XmlPullParser parser) throws IOException, XmlPullParserException {
-        parser.require(XmlPullParser.START_TAG, ns, "android_version");
-        String androidVersion = readText(parser);
-        parser.require(XmlPullParser.END_TAG, ns, "android_version");
-        return androidVersion;
-    }
-
     private String readReleaseNotes(XmlPullParser parser) throws IOException, XmlPullParserException {
         parser.require(XmlPullParser.START_TAG, ns, "release_notes");
         String releaseNotes = readText(parser);
@@ -294,13 +277,6 @@ public class XmlParser {
         return releaseNotes;
     }
 
-    private String readReleaseDate(XmlPullParser parser) throws IOException, XmlPullParserException {
-        parser.require(XmlPullParser.START_TAG, ns, "release_date");
-        String releaseDate = readText(parser);
-        parser.require(XmlPullParser.END_TAG, ns, "release_date");
-        return releaseDate;
-    }
-
     private String readMd5sum(XmlPullParser parser) throws IOException, XmlPullParserException {
         parser.require(XmlPullParser.START_TAG, ns, "md5sum");
         String md5sum = readText(parser);
@@ -308,25 +284,11 @@ public class XmlParser {
         return md5sum;
     }
 
-    private String readThumbnailLink(XmlPullParser parser) throws IOException, XmlPullParserException {
-        parser.require(XmlPullParser.START_TAG, ns, "thumbnail_link");
-        String thumbnailLink = readText(parser);
-        parser.require(XmlPullParser.END_TAG, ns, "thumbnail_link");
-        return thumbnailLink;
-    }
-
     private String readUpdateLink(XmlPullParser parser) throws IOException, XmlPullParserException {
         parser.require(XmlPullParser.START_TAG, ns, "update_link");
         String updateLink = readText(parser);
         parser.require(XmlPullParser.END_TAG, ns, "update_link");
         return updateLink;
-    }
-
-    private String readDependencies(XmlPullParser parser) throws IOException, XmlPullParserException {
-        parser.require(XmlPullParser.START_TAG, ns, "dependencies");
-        String dependencies = readText(parser);
-        parser.require(XmlPullParser.END_TAG, ns, "dependencies");
-        return dependencies;
     }
 
     private String readTitle(XmlPullParser parser) throws IOException, XmlPullParserException {

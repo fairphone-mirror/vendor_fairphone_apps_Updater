@@ -13,53 +13,32 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
 package com.fairphone.updater.data;
 
-import android.text.TextUtils;
+import android.support.annotation.Nullable;
 import android.util.Log;
 
-import java.util.ArrayList;
-import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 public class Version extends DownloadableItem implements Comparable<Version> {
-    private static final String TAG = Version.class.getSimpleName();
 
-    private static final String DEPENDENCY_SEPARATOR = ",";
+    private static final String TAG = "Version";
 
     public static final String IMAGE_TYPE_AOSP = "AOSP";
-
     public static final String IMAGE_TYPE_FAIRPHONE = "FAIRPHONE";
-
-    private String mImageType;
-
-    private String mAndroidVersion;
-
-    private boolean mErasePartitionsWarning;
-
-    private final List<Integer> mDependencies;
-
     public static final String ZIP_INSTALL_VERSION = "999";
 
+    private String mImageType;
+    private boolean mErasePartitionsWarning;
     private String mBasebandVersion;
 
     public Version() {
         super();
-        mDependencies = new ArrayList<>();
-        mAndroidVersion = "";
         mImageType = IMAGE_TYPE_FAIRPHONE;
         mErasePartitionsWarning = false;
         mBasebandVersion = "";
-    }
-
-    public Version(Version other) {
-        super(other);
-        mDependencies = other.mDependencies;
-        mAndroidVersion = other.mAndroidVersion;
-        mImageType = other.mImageType;
-        mErasePartitionsWarning = other.hasEraseAllPartitionWarning();
-        mBasebandVersion = other.mBasebandVersion;
     }
 
     public void setEraseAllPartitionWarning() {
@@ -68,10 +47,6 @@ public class Version extends DownloadableItem implements Comparable<Version> {
 
     public boolean hasEraseAllPartitionWarning() {
         return mErasePartitionsWarning;
-    }
-
-    public void setAndroidVersion(String mAndroid) {
-        this.mAndroidVersion = mAndroid;
     }
 
     public void setImageType(String imageType) {
@@ -87,16 +62,16 @@ public class Version extends DownloadableItem implements Comparable<Version> {
     }
 
     public void setBasebandVersion(String basebandVersion) {
-        this.mBasebandVersion = basebandVersion;
+        mBasebandVersion = basebandVersion;
     }
 
     @Override
-    public int compareTo(@SuppressWarnings("NullableProblems") Version another) {
+    public int compareTo(@Nullable Version another) {
         int retVal;
         if (another != null) {
-            if (!this.getId().equals(another.getId()) && this.mImageType.equalsIgnoreCase(another.mImageType)) {
+            if (!getId().equals(another.getId()) && mImageType.equalsIgnoreCase(another.mImageType)) {
                 retVal = 1;
-            } else if (this.getId() == another.getId() && this.mImageType.equalsIgnoreCase(another.mImageType)) {
+            } else if (getId().equals(another.getId()) && mImageType.equalsIgnoreCase(another.mImageType)) {
                 retVal = 0;
             } else {
                 retVal = -1;
@@ -105,21 +80,6 @@ public class Version extends DownloadableItem implements Comparable<Version> {
             retVal = 1;
         }
         return retVal;
-    }
-
-    public void setVersionDependencies(String dependencyList) {
-        if (TextUtils.isEmpty(dependencyList)) {
-            mDependencies.clear();
-        } else {
-            String[] dependencies = dependencyList.split(DEPENDENCY_SEPARATOR);
-            for (String dependency : dependencies) {
-                try {
-                    mDependencies.add(Integer.valueOf(dependency));
-                } catch (NumberFormatException e) {
-                    Log.e(TAG, "Invalid dependency: " + e.getLocalizedMessage());
-                }
-            }
-        }
     }
 
     /**

@@ -205,7 +205,7 @@ public class VersionListFragment extends BaseFragment {
         Button versionLayout;
         LayoutInflater inflater = getActivity().getLayoutInflater();
 
-        mVersionList = UpdaterData.getInstance().getAOSPVersionList();
+        mVersionList = UpdaterData.getInstance().getAospVersionList();
         Version latestAOSPVersion = UpdaterData.getInstance().getLatestVersion(Version.IMAGE_TYPE_AOSP);
 
         for (Version version : mVersionList) {

@@ -96,9 +96,9 @@ public class XmlParserTest {
         assertThat(latest.getDownloadLink(), is("http://storage.googleapis.com/fairphone-updates/FP2-gms56-1.4.2-ota.zip"));
         assertThat(latest.hasEraseAllPartitionWarning(), is(false));
 
-        assertNotNull(updaterData.getAOSPVersionList());
-        assertThat(updaterData.isAOSPVersionListNotEmpty(), is(false));
-        assertThat(updaterData.getAOSPVersionList().size(), is(0));
+        assertNotNull(updaterData.getAospVersionList());
+        assertThat(updaterData.isAospVersionListNotEmpty(), is(false));
+        assertThat(updaterData.getAospVersionList().size(), is(0));
         assertNull(updaterData.getLatestVersion(Version.IMAGE_TYPE_AOSP));
 
         assertNotNull(updaterData.getAppStoreList());
@@ -151,9 +151,9 @@ public class XmlParserTest {
         assertThat(updaterData.getFairphoneVersionList().size(), is(6));
         assertNotNull(updaterData.getLatestVersion(Version.IMAGE_TYPE_FAIRPHONE));
 
-        assertNotNull(updaterData.getAOSPVersionList());
-        assertThat(updaterData.isAOSPVersionListNotEmpty(), is(true));
-        assertThat(updaterData.getAOSPVersionList().size(), is(1));
+        assertNotNull(updaterData.getAospVersionList());
+        assertThat(updaterData.isAospVersionListNotEmpty(), is(true));
+        assertThat(updaterData.getAospVersionList().size(), is(1));
         assertNotNull(updaterData.getLatestVersion(Version.IMAGE_TYPE_AOSP));
         Version latest = updaterData.getLatestVersion(Version.IMAGE_TYPE_AOSP);
         assertThat(latest.getImageType(), is(Version.IMAGE_TYPE_AOSP));
@@ -203,9 +203,9 @@ public class XmlParserTest {
         assertThat(latest.getDownloadLink(), is("http://storage.googleapis.com/fairphone-updates/FP2-gms56-1.4.2-ota.zip"));
         assertThat(latest.hasEraseAllPartitionWarning(), is(false));
 
-        assertNotNull(updaterData.getAOSPVersionList());
-        assertThat(updaterData.isAOSPVersionListNotEmpty(), is(false));
-        assertThat(updaterData.getAOSPVersionList().size(), is(0));
+        assertNotNull(updaterData.getAospVersionList());
+        assertThat(updaterData.isAospVersionListNotEmpty(), is(false));
+        assertThat(updaterData.getAospVersionList().size(), is(0));
         assertNull(updaterData.getLatestVersion(Version.IMAGE_TYPE_AOSP));
 
         assertNotNull(updaterData.getAppStoreList());
@@ -239,9 +239,9 @@ public class XmlParserTest {
         assertThat(latest.getDownloadLink(), is("http://storage.googleapis.com/fairphone-updates/fp2-sibon-16.05.0-ota-userdebug.zip"));
         assertThat(latest.hasEraseAllPartitionWarning(), is(false));
 
-        assertNotNull(updaterData.getAOSPVersionList());
-        assertThat(updaterData.isAOSPVersionListNotEmpty(), is(false));
-        assertThat(updaterData.getAOSPVersionList().size(), is(0));
+        assertNotNull(updaterData.getAospVersionList());
+        assertThat(updaterData.isAospVersionListNotEmpty(), is(false));
+        assertThat(updaterData.getAospVersionList().size(), is(0));
         assertNull(updaterData.getLatestVersion(Version.IMAGE_TYPE_AOSP));
 
         assertNotNull(updaterData.getAppStoreList());

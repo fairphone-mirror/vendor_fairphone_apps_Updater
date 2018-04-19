@@ -816,7 +816,7 @@ public class UpdaterActivity extends AppCompatActivity {
                 mCurrentState == UpdaterState.NORMAL &&
                 !Utils.isInternetEnabled(this) &&
                 UpdaterData.getInstance().isAppStoreListEmpty() &&
-                !UpdaterData.getInstance().isAOSPVersionListNotEmpty() &&
+                !UpdaterData.getInstance().isAospVersionListNotEmpty() &&
                 !UpdaterData.getInstance().isFairphoneVersionListNotEmpty()) {
             Resources resources = getResources();
 

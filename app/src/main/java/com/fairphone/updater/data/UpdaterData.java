@@ -13,6 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
 package com.fairphone.updater.data;
 
 import android.util.Log;
@@ -26,20 +27,15 @@ import java.util.Map;
 
 public class UpdaterData {
 
-    private static final String TAG = UpdaterData.class.getSimpleName();
+    private static final String TAG = "UpdaterData";
 
     private static UpdaterData mInstance;
 
-    private String mLatestAOSPVersionNumber;
-
+    private String mLatestAospVersionNumber;
     private String mLatestFairphoneVersionNumber;
-
-    private final Map<String, Version> mAOSPVersionMap;
-
+    private final Map<String, Version> mAospVersionMap;
     private final Map<String, Version> mFairphoneVersionMap;
-
     private final Map<String, Store> mAppStoresMap;
-
     private final Map<String, Message> mMessagesMap;
 
     public static UpdaterData getInstance() {
@@ -50,25 +46,25 @@ public class UpdaterData {
     }
 
     private UpdaterData() {
-        mLatestAOSPVersionNumber = "0";
+        mLatestAospVersionNumber = "0";
         mLatestFairphoneVersionNumber = "0";
-        mAOSPVersionMap = new HashMap<>();
+        mAospVersionMap = new HashMap<>();
         mFairphoneVersionMap = new HashMap<>();
         mAppStoresMap = new HashMap<>();
         mMessagesMap = new HashMap<>();
     }
 
     public void resetUpdaterData() {
-        mLatestAOSPVersionNumber = "0";
+        mLatestAospVersionNumber = "0";
         mLatestFairphoneVersionNumber = "0";
-        mAOSPVersionMap.clear();
+        mAospVersionMap.clear();
         mFairphoneVersionMap.clear();
         mAppStoresMap.clear();
         mMessagesMap.clear();
     }
 
-    public void setLatestAOSPVersionNumber(String latestVersion) {
-        mLatestAOSPVersionNumber = getLatestVersionFromTag(latestVersion);
+    public void setLatestAospVersionNumber(String latestVersion) {
+        mLatestAospVersionNumber = getLatestVersionFromTag(latestVersion);
     }
 
     private static String getLatestVersionFromTag(String latestVersion) {
@@ -86,8 +82,8 @@ public class UpdaterData {
         mLatestFairphoneVersionNumber = getLatestVersionFromTag(latestVersion);
     }
 
-    public void addAOSPVersion(Version version) {
-        mAOSPVersionMap.put(version.getId(), version);
+    public void addAospVersion(Version version) {
+        mAospVersionMap.put(version.getId(), version);
     }
 
     public void addFairphoneVersion(Version version) {
@@ -105,7 +101,7 @@ public class UpdaterData {
     public Version getLatestVersion(String imageType) {
         Version version = null;
         if (Version.IMAGE_TYPE_AOSP.equalsIgnoreCase(imageType)) {
-            version = mAOSPVersionMap.get(mLatestAOSPVersionNumber);
+            version = mAospVersionMap.get(mLatestAospVersionNumber);
         } else if (Version.IMAGE_TYPE_FAIRPHONE.equalsIgnoreCase(imageType)) {
             version = mFairphoneVersionMap.get(mLatestFairphoneVersionNumber);
         }
@@ -114,34 +110,25 @@ public class UpdaterData {
     }
 
     private static List<Version> mapToOrderedVersionList(Collection<Version> a) {
-        List<Version> retval = new ArrayList<>();
-        for (Version version : a) {
-            retval.add(version);
-        }
+        List<Version> retval = new ArrayList<>(a);
         Collections.sort(retval);
         return retval;
     }
 
     private static List<Store> mapToOrderedStoreList(Collection<Store> a) {
-        List<Store> retval = new ArrayList<>();
-        for (Store store : a) {
-            retval.add(store);
-        }
+        List<Store> retval = new ArrayList<>(a);
         Collections.sort(retval);
         return retval;
     }
 
     private static List<Message> mapToOrderedMessageList(Collection<Message> a) {
-        List<Message> retval = new ArrayList<>();
-        for (Message message : a) {
-            retval.add(message);
-        }
+        List<Message> retval = new ArrayList<>(a);
         Collections.sort(retval);
         return retval;
     }
 
-    public List<Version> getAOSPVersionList() {
-        return mapToOrderedVersionList(mAOSPVersionMap.values());
+    public List<Version> getAospVersionList() {
+        return mapToOrderedVersionList(mAospVersionMap.values());
     }
 
     public List<Version> getFairphoneVersionList() {
@@ -159,7 +146,7 @@ public class UpdaterData {
     public Version getVersion(String imageType, String versionNumber) {
         Version version = null;
         if (Version.IMAGE_TYPE_AOSP.equalsIgnoreCase(imageType)) {
-            version = mAOSPVersionMap.get(versionNumber);
+            version = mAospVersionMap.get(versionNumber);
         } else if (Version.IMAGE_TYPE_FAIRPHONE.equalsIgnoreCase(imageType)) {
             version = mFairphoneVersionMap.get(versionNumber);
         }
@@ -171,8 +158,8 @@ public class UpdaterData {
         return mAppStoresMap.get(storeNumber);
     }
 
-    public boolean isAOSPVersionListNotEmpty() {
-        return !mAOSPVersionMap.isEmpty();
+    public boolean isAospVersionListNotEmpty() {
+        return !mAospVersionMap.isEmpty();
     }
 
     public boolean isFairphoneVersionListNotEmpty() {

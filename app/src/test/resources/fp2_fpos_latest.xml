@@ -5,7 +5,6 @@
             <version number="r4275.1_FP2_gms56_1.4.2">
                 <name>Fairphone OS</name>
                 <build_number>1.4.2</build_number>
-                <android_version>5.1</android_version>
                 <release_notes>Before starting the update installation, make sure you're connected to a Wi-Fi network and your battery is charged to at least 80%
 
                     For the full release notes, check
@@ -36,7 +35,6 @@
                     Para a lista completa de alterações, consulte
                     fairphone.com/support
                 </release_notes_pt>
-                <release_date>07/06/2016</release_date>
                 <md5sum>f0d157ef40fc0bfa4bdb3911e772a4c0</md5sum>
                 <update_link>http://storage.googleapis.com/fairphone-updates/FP2-gms56-1.4.2-ota.zip</update_link>
             </version>

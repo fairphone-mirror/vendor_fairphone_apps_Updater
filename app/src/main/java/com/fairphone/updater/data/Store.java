@@ -13,10 +13,13 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
 package com.fairphone.updater.data;
 
+import android.support.annotation.Nullable;
 
 public class Store extends DownloadableItem implements Comparable<Store> {
+
     private boolean mShowDisclaimer;
 
     public Store() {
@@ -29,16 +32,16 @@ public class Store extends DownloadableItem implements Comparable<Store> {
     }
 
     public void setShowDisclaimer() {
-        this.mShowDisclaimer = true;
+        mShowDisclaimer = true;
     }
 
     @Override
-    public int compareTo(@SuppressWarnings("NullableProblems") Store another) {
+    public int compareTo(@Nullable Store another) {
         int retVal;
         if (another != null) {
-            if (!this.getId().equals(another.getId())) {
+            if (!getId().equals(another.getId())) {
                 retVal = 1;
-            } else if (this.getId() == another.getId()) {
+            } else if (getId().equals(another.getId())) {
                 retVal = 0;
             } else {
                 retVal = -1;
@@ -48,5 +51,4 @@ public class Store extends DownloadableItem implements Comparable<Store> {
         }
         return retVal;
     }
-
 }

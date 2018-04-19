@@ -13,6 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
 package com.fairphone.updater.data;
 
 import android.content.Context;
@@ -34,7 +35,7 @@ import java.util.Locale;
 
 public class VersionParserHelper {
 
-    private static final String TAG = VersionParserHelper.class.getSimpleName();
+    private static final String TAG = "VersionParserHelper";
 
     private static final String CURRENT_VERSION_NUMBER = "fairphone.ota.version.number";
     private static final String CURRENT_VERSION_NAME = "fairphone.ota.version.name";
@@ -43,10 +44,10 @@ public class VersionParserHelper {
     private static final String CURRENT_VERSION_ID = "ro.build.version.incremental";                // for FP2
     private static final String CURRENT_VERSION_BASEBAND_VERSION = "gsm.version.baseband";
 
-    private static Version version;
+    private static Version sVersion;
 
     public static Version getDeviceVersion(Context context) {
-        if (version == null) {
+        if (sVersion == null) {
             Version versionBuilder = new Version();
             String[] supportedDevices = context.getResources().getString(R.string.knownFPDevices).split(";");
             String modelWithoutSpaces = Build.MODEL.replaceAll("\\s", "");
@@ -83,12 +84,11 @@ public class VersionParserHelper {
             versionBuilder.setImageType(getSystemData(context, CURRENT_VERSION_IMAGE_TYPE, knownFPDevice));
 
             Version versionData = UpdaterData.getInstance().getVersion(versionBuilder.getImageType(), versionBuilder.getId());
-            versionBuilder.setThumbnailLink(versionData != null ? versionData.getThumbnailLink() : "");
             versionBuilder.setReleaseNotes(Locale.getDefault().getLanguage(), versionData != null ? versionData.getReleaseNotes(Locale.getDefault().getLanguage()) : "");
-            version = versionBuilder;
+            sVersion = versionBuilder;
         }
 
-        return version;
+        return sVersion;
     }
 
     private static String getSystemData(Context context, String property, boolean useDefaults) {
@@ -128,6 +128,7 @@ public class VersionParserHelper {
         try {
             fis = context.openFileInput(resources.getString(R.string.configFilename) + resources.getString(R.string.config_xml));
         } catch (FileNotFoundException e) {
+            Log.e(TAG, "Exception while getting FileInputStream", e);
         }
 
         if (fis != null) {

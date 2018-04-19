@@ -74,7 +74,7 @@ public class OtherOSOptionsFragment extends BaseFragment {
     }
 
     private void setupAndroidVersionsButton() {
-        if (UpdaterData.getInstance().isAOSPVersionListNotEmpty()) {
+        if (UpdaterData.getInstance().isAospVersionListNotEmpty()) {
             androidOSButton.setVisibility(View.VISIBLE);
             androidOSButton.setOnClickListener(new OnClickListener() {
 

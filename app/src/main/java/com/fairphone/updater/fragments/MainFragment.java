@@ -191,7 +191,7 @@ public class MainFragment extends BaseFragment {
     }
 
     private void updateOtherOSOptionsGroup() {
-        if (UpdaterData.getInstance().isFairphoneVersionListNotEmpty() || UpdaterData.getInstance().isAOSPVersionListNotEmpty()) {
+        if (UpdaterData.getInstance().isFairphoneVersionListNotEmpty() || UpdaterData.getInstance().isAospVersionListNotEmpty()) {
             mOtherOSOptionsGroup.setVisibility(View.VISIBLE);
             mOtherOSOptionsButton.setOnClickListener(new OnClickListener() {
 

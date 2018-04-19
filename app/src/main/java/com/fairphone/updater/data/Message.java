@@ -13,8 +13,10 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
 package com.fairphone.updater.data;
 
+import android.support.annotation.Nullable;
 import android.text.TextUtils;
 
 import java.util.HashMap;
@@ -31,12 +33,13 @@ public class Message implements Comparable<Message> {
     private String mUrl;
     private int mExpiryDate;
     private boolean mPersistent;
-    private boolean mAutoCancel = true;
+    private boolean mAutoCancel;
 
     public Message() {
         mTitleMap = new HashMap<>();
         mContentMap = new HashMap<>();
         mBigTextMap = new HashMap<>();
+        mAutoCancel = true;
     }
 
     public String getId() {
@@ -125,12 +128,12 @@ public class Message implements Comparable<Message> {
     }
 
     @Override
-    public int compareTo(Message another) {
+    public int compareTo(@Nullable Message another) {
         int retVal;
         if (another != null) {
-            if (!this.getId().equals(another.getId())) {
+            if (!getId().equals(another.getId())) {
                 retVal = 1;
-            } else if (this.getId() == another.getId()) {
+            } else if (getId().equals(another.getId())) {
                 retVal = 0;
             } else {
                 retVal = -1;

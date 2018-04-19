@@ -13,8 +13,11 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
 package com.fairphone.updater.data;
 
+import android.support.annotation.NonNull;
+import android.support.annotation.Nullable;
 import android.text.TextUtils;
 import android.util.Log;
 
@@ -22,56 +25,33 @@ import java.util.HashMap;
 import java.util.Map;
 
 public abstract class DownloadableItem {
-    private static final String TAG = DownloadableItem.class.getSimpleName();
+
+    private static final String TAG = "DownloadableItem";
 
     public static final String DEFAULT_NOTES_LANG = "en";
 
     private String mId;
-
-    protected String mName;
-
-    private String mOTADownloadLink;
-
-    private String mOTAMd5Sum;
-
-    protected String mBuildNumber;
-
+    private String mName;
+    private String mOtaDownloadLink;
+    private String mOtaMd5Sum;
+    private String mBuildNumber;
     private final Map<String, String> mReleaseNotesMap;
-
-    private String mReleaseDate;
-
-    private String mThumbnailImageLink;
 
     DownloadableItem() {
         mId = "";
         mName = "";
-        mOTADownloadLink = "";
-        mOTAMd5Sum = "";
+        mOtaDownloadLink = "";
+        mOtaMd5Sum = "";
         mBuildNumber = "";
-        mReleaseDate = "";
-        mThumbnailImageLink = "";
-
         mReleaseNotesMap = new HashMap<>();
-    }
-
-    DownloadableItem(DownloadableItem other) {
-        mId = other.mId;
-        mName = other.mName;
-        mOTADownloadLink = other.mOTADownloadLink;
-        mOTAMd5Sum = other.mOTAMd5Sum;
-        mBuildNumber = other.mBuildNumber;
-        mReleaseDate = other.mReleaseDate;
-        mThumbnailImageLink = other.mThumbnailImageLink;
-
-        mReleaseNotesMap = other.mReleaseNotesMap;
     }
 
     public String getId() {
         return mId;
     }
 
-    public void setId(String id) {
-        this.mId = id;
+    public void setId(@NonNull String id) {
+        mId = id;
     }
 
     public String getName() {
@@ -79,36 +59,23 @@ public abstract class DownloadableItem {
     }
 
     public void setName(String name) {
-        this.mName = name;
+        mName = name;
     }
 
     public String getDownloadLink() {
-        return mOTADownloadLink;
+        return mOtaDownloadLink;
     }
 
     public void setDownloadLink(String mDownloadLink) {
-        this.mOTADownloadLink = mDownloadLink;
+        mOtaDownloadLink = mDownloadLink;
     }
 
     public String getMd5Sum() {
-        return mOTAMd5Sum;
+        return mOtaMd5Sum;
     }
 
     public void setMd5Sum(String mMd5Sum) {
-        this.mOTAMd5Sum = mMd5Sum;
-    }
-
-    public boolean isNewerVersionThan(DownloadableItem item) {
-
-        boolean result = false;
-
-        if (item != null) {
-            result = !this.mId.equals(item.mId);
-        } else {
-            Log.e(TAG, "Invalid Number for Version");
-        }
-
-        return result;
+        mOtaMd5Sum = mMd5Sum;
     }
 
     public void setBuildNumber(String buildNumber) {
@@ -117,22 +84,6 @@ public abstract class DownloadableItem {
 
     public String getBuildNumber() {
         return mBuildNumber;
-    }
-
-    public void setReleaseDate(String releaseDate) {
-        mReleaseDate = releaseDate;
-    }
-
-    public void setThumbnailLink(String thumbnailImageLink) {
-        mThumbnailImageLink = thumbnailImageLink;
-    }
-
-    public String getThumbnailLink() {
-        return mThumbnailImageLink;
-    }
-
-    public void setReleaseNotes(String language, String releaseNotes) {
-        mReleaseNotesMap.put(language.toLowerCase(), releaseNotes);
     }
 
     public String getReleaseNotes(String language) {
@@ -144,5 +95,21 @@ public abstract class DownloadableItem {
             releaseNotes = mReleaseNotesMap.get(DEFAULT_NOTES_LANG);
         }
         return TextUtils.isEmpty(releaseNotes) ? "" : releaseNotes;
+    }
+
+    public void setReleaseNotes(String language, String releaseNotes) {
+        mReleaseNotesMap.put(language.toLowerCase(), releaseNotes);
+    }
+
+    public boolean isNewerVersionThan(@Nullable DownloadableItem item) {
+        boolean result = false;
+
+        if (item != null) {
+            result = !mId.equals(item.mId);
+        } else {
+            Log.e(TAG, "Invalid Number for Version");
+        }
+
+        return result;
     }
 }
