@@ -24,24 +24,24 @@ import java.io.IOException;
 public final class PrivilegeChecker {
     private static final String TAG = PrivilegeChecker.class.getSimpleName();
 
-    private static final boolean isPrivilegedApp;
+    private static final boolean sIsPrivilegedApp;
 
     static {
         // If we have permissions to write instructions to the recovery, we are a privileged app.
-        File f = new File("/cache/test.txt");
         boolean success = false;
         try {
-            success = f.createNewFile() && f.delete();
-        } catch (IOException ignored) {
+            File.createTempFile("updater-test", null, new File("/cache")).delete();
+            success = true;
+        } catch (IOException | SecurityException ignored) {
             success = false;
         } finally {
-            isPrivilegedApp = success;
+            sIsPrivilegedApp = success;
         }
-        Log.i(TAG, "App is " + (isPrivilegedApp ? "" : "not") + " privileged.");
+        Log.i(TAG, "App is " + (sIsPrivilegedApp ? "" : "not") + " privileged.");
     }
 
     public static boolean isPrivilegedApp() {
-        return isPrivilegedApp;
+        return sIsPrivilegedApp;
     }
 
 }
