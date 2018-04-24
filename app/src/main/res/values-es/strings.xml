@@ -51,8 +51,6 @@
     <string name="fairphone_os_info">El sistema operativo Fairphone para Android tiene algunas modificaciones y adiciones como el widget Peace of Mind, el menu lateral y el widget con tus aplicaciones recientemente o más usadas.\n\nTe recomendamos instalar Fairphone Android en tu teléfono para tener la mejor experiencia de usuario.</string>
     <string name="android_os_info">Stock Android es la versión pura de Android sin modificaciones hechas por Fairphone.</string>
     <string name="about">acerca de</string>
-    <string name="gapps_store_install">Instalar Google Apps</string>
-    <string name="gapps_store_hide_reminder">o cierra este recordatorio</string>
     <string name="title_activity_beta_enabler">Fairphone Programa Beta</string>
     <string name="enable_beta">Activar Programa Beta</string>
     <string name="beta_is_enabled">Beta esta activado</string>

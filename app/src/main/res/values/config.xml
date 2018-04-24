@@ -28,16 +28,6 @@
 
 	<string name="minimumBatteryLevel" translatable="false">0.4</string>
 	
-	<!-- Packager -->
-	<string name="removePlayStoreCommand" translatable="false">rm /data/app/com.android.vending-*.apk</string>
-	<string name="removeGooglePlusCommand" translatable="false">rm /data/app/com.google.android.apps.plus-*.apk</string>
-	<string name="removeSoundSearchCommand" translatable="false">rm /data/app/com.google.android.ears-*.apk</string>
-	<string name="removeGmailCommand" translatable="false">rm /data/app/com.google.android.gm-*.apk</string>
-	<string name="removePlayServicesCommand" translatable="false">rm /data/app/com.google.android.gms-*.apk</string>
-	<string name="removeQuicksearchCommand" translatable="false">rm /data/app/com.google.android.googlequicksearchbox-*.apk</string>
-	<string name="removeTalkbackCommand" translatable="false">rm /data/app/com.google.android.marvin.talkback-*.apk</string>
-	<string name="removeText2SpeechCommand" translatable="false">rm /data/app/com.google.android.tts-*.apk</string>
-	
 	<string name="genericContentDescription" translatable="false">genericContentDescription</string>
 	
 </resources>

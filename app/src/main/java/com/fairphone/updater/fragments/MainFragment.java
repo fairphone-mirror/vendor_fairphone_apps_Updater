@@ -19,9 +19,7 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
-import android.content.SharedPreferences.Editor;
 import android.os.Bundle;
-import android.support.v4.app.Fragment;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -30,7 +28,6 @@ import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.LinearLayout;
-import android.widget.RelativeLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -41,13 +38,10 @@ import com.fairphone.updater.R;
 import com.fairphone.updater.data.UpdaterData;
 import com.fairphone.updater.data.Version;
 import com.fairphone.updater.fragments.VersionDetailFragment.DetailLayoutType;
-import com.fairphone.updater.gappsinstaller.GappsInstallerHelper;
-import com.fairphone.updater.tools.Utils;
 
 public class MainFragment extends BaseFragment {
 
     private static final String TAG = MainFragment.class.getSimpleName();
-    public static final String SHARED_PREFERENCES_ENABLE_GAPPS = "SHARED_PREFERENCES_ENABLE_GAPPS_POPUP";
 
     private LinearLayout mVersionUpToDateGroup;
     private TextView mVersionUpToDateCurrentVersionNameText;
@@ -60,9 +54,6 @@ public class MainFragment extends BaseFragment {
     private Version mDeviceVersion;
     private BroadcastReceiver newVersionbroadcastReceiver;
 
-    private RelativeLayout mGappsIcon;
-    private Button mGappsButton;
-    private Button mGappsDismissButton;
     private LinearLayout mDevModeUrlContainer;
     private EditText mDevModeUrlEditText;
     private Button mDevModeUrlButton;
@@ -105,11 +96,6 @@ public class MainFragment extends BaseFragment {
         mOtherOSOptionsGroup = (LinearLayout) view.findViewById(R.id.other_os_options_group);
         mOtherOSOptionsButton = (Button) view.findViewById(R.id.other_os_options_button);
 
-        // gapps
-        mGappsButton = (Button) view.findViewById(R.id.install_gapps_button);
-        mGappsDismissButton = (Button) view.findViewById(R.id.install_gapps_dismiss_button);
-        mGappsIcon = (RelativeLayout) view.findViewById(R.id.gapps_reminder_group);
-
         // Dev mode
         mDevModeUrlEditText = (EditText) view.findViewById(R.id.dev_mode_url_edit_text);
         mDevModeUrlButton = (Button) view.findViewById(R.id.dev_mode_url_ok_button);
@@ -132,20 +118,6 @@ public class MainFragment extends BaseFragment {
 
     }
 
-    private boolean getGappsInstalationButtonState() {
-        boolean showGappsGroup = mSharedPreferences.getBoolean(SHARED_PREFERENCES_ENABLE_GAPPS, true);
-        boolean gappsNotInstalled = !GappsInstallerHelper.areGappsInstalled();
-        boolean hasStoreInfo = Utils.getGappsStore() != null;
-        return showGappsGroup && gappsNotInstalled && hasStoreInfo;
-    }
-
-    private void disableGappsInstalationButton() {
-        Editor edit = mSharedPreferences.edit();
-        edit.putBoolean(SHARED_PREFERENCES_ENABLE_GAPPS, false);
-
-        edit.apply();
-    }
-
     private void setupCurrentVersionGroup(LayoutInflater inflater, View view) {
         LinearLayout mCurrentVersionGroup = (LinearLayout) view.findViewById(R.id.current_version_group);
 
@@ -158,36 +130,6 @@ public class MainFragment extends BaseFragment {
         if (updateGroupView != null) {
             updateGroupView.setLayoutParams(mCurrentVersionGroup.getLayoutParams());
         }
-    }
-
-    private void enableGappsGroup(boolean showAndEnable) {
-        if (showAndEnable) {
-            mGappsIcon.setVisibility(View.VISIBLE);
-
-            mGappsButton.setOnClickListener(new OnClickListener() {
-
-                @Override
-                public void onClick(View v) {
-                    startGappsInstall();
-                }
-            });
-
-            mGappsDismissButton.setOnClickListener(new OnClickListener() {
-
-                @Override
-                public void onClick(View v) {
-                    mGappsIcon.setVisibility(View.GONE);
-                    disableGappsInstalationButton();
-                }
-            });
-        } else {
-            mGappsIcon.setVisibility(View.GONE);
-        }
-    }
-
-    private void startGappsInstall() {
-        Fragment gappsFragment = mainActivity.startGappsInstall();
-        mainActivity.changeFragment(gappsFragment);
     }
 
     private void updateOtherOSOptionsGroup() {
@@ -289,7 +231,6 @@ public class MainFragment extends BaseFragment {
         updateCurrentVersionGroup();
         toogleUpdateAvailableGroup();
         updateOtherOSOptionsGroup();
-        enableGappsGroup(getGappsInstalationButtonState());
     }
 
     @Override
@@ -310,7 +251,6 @@ public class MainFragment extends BaseFragment {
                     mainActivity.updateLatestVersionFromConfig();
                     if (mainActivity.getCurrentUpdaterState() != UpdaterState.DOWNLOAD && mainActivity.getCurrentUpdaterState() != UpdaterState.PREINSTALL) {
                         toogleUpdateAvailableGroup();
-                        enableGappsGroup(getGappsInstalationButtonState());
                     }
                 } else if (UpdaterActivity.FAIRPHONE_UPDATER_CONFIG_DOWNLOAD_FAILED.equals(action)) {
                     String link = intent.getStringExtra(UpdaterActivity.FAIRPHONE_UPDATER_CONFIG_DOWNLOAD_LINK);

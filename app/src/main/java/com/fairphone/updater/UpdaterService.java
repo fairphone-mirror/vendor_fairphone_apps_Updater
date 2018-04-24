@@ -44,7 +44,6 @@ import com.fairphone.updater.data.Message;
 import com.fairphone.updater.data.UpdaterData;
 import com.fairphone.updater.data.Version;
 import com.fairphone.updater.data.VersionParserHelper;
-import com.fairphone.updater.gappsinstaller.GappsInstallerHelper;
 import com.fairphone.updater.tools.PrivilegeChecker;
 import com.fairphone.updater.tools.RSAUtils;
 import com.fairphone.updater.tools.Utils;
@@ -72,13 +71,11 @@ public class UpdaterService extends Service {
     private static final String TAG = UpdaterService.class.getSimpleName();
 
     public static final String PREFERENCE_LAST_CONFIG_DOWNLOAD_ID = "LastConfigDownloadId";
-    public static final String PREFERENCE_REINSTALL_GAPPS = "ReinstallGappsOmnStartUp";
     public static final String PREFERENCE_CONFIG_MD_5 = "CONFIG_MD5";
 
     public static final String PREFERENCE_DISPLAYED_NOTIFICATION_MESSAGES = "DisplayedNotificationMessages";
 
     private static final int UPDATE_AVAILABLE_MESSAGE_ID = 0x01;
-    private static final int REINSTALL_APPSTORE_ID = 0x10;
     private static final int NOTIFICATION_MESSAGE_ID = 0x42;
 
     private DownloadManager mDownloadManager = null;
@@ -116,41 +113,7 @@ public class UpdaterService extends Service {
             downloadConfigFile(intent != null && intent.getBooleanExtra(EXTRA_FORCE_CONFIG_FILE_DOWNLOAD, false));
         }
 
-        runInstallationDisclaimer(getApplicationContext());
-
         return Service.START_STICKY;
-    }
-
-    private static void runInstallationDisclaimer(Context context) {
-        SharedPreferences sharedPreferences = context.getApplicationContext().getSharedPreferences(UpdaterActivity.FAIRPHONE_UPDATER_PREFERENCES, MODE_PRIVATE);
-        if (sharedPreferences.getBoolean(PREFERENCE_REINSTALL_GAPPS, true) && !UpdaterData.getInstance().isAppStoreListEmpty()) {
-            if (!GappsInstallerHelper.areGappsInstalled()) {
-                showReinstallAlert(context);
-            }
-
-            Editor editor = sharedPreferences.edit();
-            editor.putBoolean(PREFERENCE_REINSTALL_GAPPS, false);
-
-            editor.apply();
-        }
-    }
-
-    private static void showReinstallAlert(Context context) {
-        NotificationManager mNotificationManager = (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
-
-        Intent notificationIntent = new Intent(context, UpdaterActivity.class);
-        notificationIntent.setAction(GappsInstallerHelper.EXTRA_START_GAPPS_INSTALL);
-
-        PendingIntent contentIntent = PendingIntent.getActivity(context, 0, notificationIntent, 0);
-
-        NotificationCompat.Builder mBuilder = new NotificationCompat.Builder(context).setSmallIcon(R.drawable.ic_stat_updater)
-                .setContentTitle(context.getResources().getString(R.string.app_full_name))
-                .setContentText(context.getResources().getString(R.string.appStoreReinstall))
-                .setAutoCancel(true)
-                .setDefaults(Notification.DEFAULT_SOUND)
-                .setContentIntent(contentIntent);
-
-        mNotificationManager.notify(REINSTALL_APPSTORE_ID, mBuilder.build());
     }
 
     private void downloadConfigFile(boolean forceDownload) {
@@ -438,7 +401,6 @@ public class UpdaterService extends Service {
                 setNotification(context);
             }
         }
-        runInstallationDisclaimer(context);
 
         // to update the activity
         Intent updateIntent = new Intent(UpdaterActivity.FAIRPHONE_UPDATER_NEW_VERSION_RECEIVED);

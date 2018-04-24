@@ -48,9 +48,7 @@ import com.fairphone.updater.data.VersionParserHelper;
 import com.fairphone.updater.fragments.DownloadAndRestartFragment;
 import com.fairphone.updater.fragments.InfoPopupDialog;
 import com.fairphone.updater.fragments.MainFragment;
-import com.fairphone.updater.fragments.VersionDetailFragment;
 import com.fairphone.updater.fragments.VersionDetailFragment.DetailLayoutType;
-import com.fairphone.updater.gappsinstaller.GappsInstallerHelper;
 import com.fairphone.updater.tools.PrivilegeChecker;
 import com.fairphone.updater.tools.Utils;
 
@@ -541,9 +539,7 @@ public class UpdaterActivity extends AppCompatActivity {
                 }
                 break;
             case NORMAL:
-                if (mLaunchGapps) {
-                    firstFragment = startGappsInstall();
-                } else if (getTopFragment() != null) {
+                if (getTopFragment() != null) {
                     firstFragment = getTopFragment();
                 } else {
                     firstFragment = new MainFragment();
@@ -722,27 +718,14 @@ public class UpdaterActivity extends AppCompatActivity {
         mLatestVersion = getLatestVersionFromConfig();
     }
 
-    private boolean mLaunchGapps = false;
-
     @Override
     protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
         setIntent(intent);
-        mLaunchGapps = false;
 
         if (intent != null) {
             String action = TextUtils.isEmpty(intent.getAction()) ? "" : intent.getAction();
             switch (action) {
-                case GappsInstallerHelper.EXTRA_START_GAPPS_INSTALL:
-                    if (checkStartGappsInstall(intent)) {
-                        mLaunchGapps = true;
-                    } else {
-                        Intent parentIntent = getParentActivityIntent();
-                        if (checkStartGappsInstall(parentIntent)) {
-                            mLaunchGapps = true;
-                        }
-                    }
-                    break;
                 case Intent.ACTION_VIEW:
                     Uri uri = intent.getData();
                     if (uri != null) {
@@ -772,10 +755,6 @@ public class UpdaterActivity extends AppCompatActivity {
                     break;
             }
         }
-    }
-
-    private static boolean checkStartGappsInstall(Intent intent) {
-        return intent != null && GappsInstallerHelper.EXTRA_START_GAPPS_INSTALL.equals(intent.getAction());
     }
 
     @Override
@@ -833,20 +812,6 @@ public class UpdaterActivity extends AppCompatActivity {
             internetOffDialog = internetOffDialogBuilder.create();
             internetOffDialog.show();
         }
-    }
-
-    public Fragment startGappsInstall() {
-        mSelectedStore = Utils.getGappsStore();
-
-        VersionDetailFragment fragment = new VersionDetailFragment(false);
-
-        if (mSelectedStore != null) {
-            fragment.setupAppStoreFragment(mSelectedStore);
-        } else {
-            fragment = null;
-        }
-
-        return fragment;
     }
 
     private void startService() {

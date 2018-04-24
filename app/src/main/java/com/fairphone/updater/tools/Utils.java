@@ -40,11 +40,9 @@ import com.fairphone.updater.R;
 import com.fairphone.updater.UpdaterService;
 import com.fairphone.updater.data.DownloadableItem;
 import com.fairphone.updater.data.Store;
-import com.fairphone.updater.data.UpdaterData;
 import com.fairphone.updater.data.Version;
 import com.fairphone.updater.data.VersionParserHelper;
 
-import java.io.DataOutputStream;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
@@ -78,7 +76,6 @@ public class Utils {
     private static final double PERCENT_100 = 100d;
     private static final char CHAR_SPACE = ' ';
     private static final char CHAR_ZERO = '0';
-    public static final String GAPPS_STORE_NUMBER = "0";
 
     private static double getPartitionSizeInGBytes(File path) {
         double availableBlocks = getPartitionSizeInBytes(path);
@@ -361,43 +358,6 @@ public class Utils {
         return f.exists();
     }
 
-    private final static String[] SHELL_COMMANDS_ERASE_DATA = {
-            // remove data
-            "rm -rf /data/data/com.android.providers.media*",
-            "rm -rf /data/data/com.android.keychain*",
-            "rm -rf /data/data/com.android.location.fused*",
-            "rm -rf /data/data/com.android.providers.applications*",
-            "rm -rf /data/data/com.android.providers.media*",
-            "rm -rf /data/data/com.android.vending*",
-            "rm -rf /data/data/com.google.android.apps.genie.geniewidget*",
-            "rm -rf /data/data/com.google.android.apps.plus*",
-            "rm -rf /data/data/com.google.android.ears*",
-            "rm -rf /data/data/com.google.android.gms*",
-            "rm -rf /data/data/com.google.android.googlequicksearchbox*",
-            "rm -rf /data/data/com.google.android.location*",
-            "rm -rf /data/data/com.google.android.marvin.talkback*",
-            // remove data/app
-            "rm -rf /data/app/com.android.apps.plus*",
-            "rm -rf /data/app/com.android.vending*",
-            "rm -rf /data/app/com.android.easr*",
-            "rm -rf /data/app/com.android.gms*",
-            "rm -rf /data/app/com.android.tts*"
-    };
-
-    public final static String SHELL_COMMAND_ERASE_DALVIK_CACHE = "rm -rf /data/dalvik-cache";
-    public final static String SHELL_COMMAND_EXIT = "exit";
-
-    public static void clearGappsData() throws IOException, InterruptedException {
-        Process p = Runtime.getRuntime().exec(SHELL_COMMAND_ERASE_DALVIK_CACHE);
-        DataOutputStream os = new DataOutputStream(p.getOutputStream());
-        for (String tmpCmd : SHELL_COMMANDS_ERASE_DATA) {
-            os.writeBytes(tmpCmd + "\n");
-        }
-        os.writeBytes(SHELL_COMMAND_EXIT + "\n");
-        os.flush();
-        p.waitFor();
-    }
-
     public static String getPath(final Context context, final Uri uri) {
         String filePath = uri.getPath();
         if ("content".equalsIgnoreCase(uri.getScheme())) {
@@ -471,10 +431,6 @@ public class Utils {
             return true;
         }
         return false;
-    }
-
-    public static Store getGappsStore() {
-        return UpdaterData.getInstance().getStore(GAPPS_STORE_NUMBER);
     }
 
     public static void restartUpdater(AppCompatActivity activity) {

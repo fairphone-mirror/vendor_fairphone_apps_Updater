@@ -22,7 +22,6 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 
-import com.fairphone.updater.fragments.MainFragment;
 import com.fairphone.updater.tools.Utils;
 
 import java.util.Calendar;
@@ -42,7 +41,6 @@ public class BootBroadcastReceiver extends BroadcastReceiver {
         editor.putString(UpdaterActivity.PREFERENCE_SELECTED_VERSION_TYPE, "");
         editor.putInt(UpdaterActivity.PREFERENCE_SELECTED_STORE_NUMBER, -1);
         editor.remove(UpdaterService.LAST_CONFIG_DOWNLOAD_IN_MS);
-        editor.remove(MainFragment.SHARED_PREFERENCES_ENABLE_GAPPS);
         editor.commit();
 
         AlarmManager service = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);

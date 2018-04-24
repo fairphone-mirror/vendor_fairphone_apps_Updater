@@ -569,31 +569,15 @@ public class DownloadAndRestartFragment extends BaseFragment {
                 @SuppressLint("CommitPrefEdits")
                 @Override
                 public void run() {
-                    Editor editor = mSharedPreferences.edit();
-                    editor.remove(UpdaterService.PREFERENCE_REINSTALL_GAPPS);
-                    editor.commit();
-
                     if (Utils.hasUnifiedPartition(resources)) {
                         removeLastUpdateDownload();
                     }
 
-                    // remove the gapps stuff
-                    try {
-
-                        Utils.clearGappsData();
-                    } catch (InterruptedException | IOException e) {
-                        e.printStackTrace();
-                    }
-
-                    // remove the update files from data
-                    removeUpdateFilesFromData();
-
                     mainActivity.updateStatePreference(UpdaterState.NORMAL);
                     mainActivity.clearSelectedItems();
                     clearConfigFile();
-                    editor = mSharedPreferences.edit();
+                    Editor editor = mSharedPreferences.edit();
                     editor.remove(UpdaterService.LAST_CONFIG_DOWNLOAD_IN_MS);
-                    editor.remove(MainFragment.SHARED_PREFERENCES_ENABLE_GAPPS);
                     editor.commit();
 
                     try {
@@ -654,31 +638,6 @@ public class DownloadAndRestartFragment extends BaseFragment {
     // ************************************************************************************
     // Update Removal
     // ************************************************************************************
-    private void removeUpdateFilesFromData() {
-        Resources resource = getResources();
-
-        try {
-            Process p = Runtime.getRuntime().exec(resource.getString(R.string.removePlayStoreCommand));
-            p.waitFor();
-            p = Runtime.getRuntime().exec(resource.getString(R.string.removeGooglePlusCommand));
-            p.waitFor();
-            p = Runtime.getRuntime().exec(resource.getString(R.string.removeSoundSearchCommand));
-            p.waitFor();
-            p = Runtime.getRuntime().exec(resource.getString(R.string.removeGmailCommand));
-            p.waitFor();
-            p = Runtime.getRuntime().exec(resource.getString(R.string.removePlayServicesCommand));
-            p.waitFor();
-            p = Runtime.getRuntime().exec(resource.getString(R.string.removeQuicksearchCommand));
-            p.waitFor();
-            p = Runtime.getRuntime().exec(resource.getString(R.string.removeTalkbackCommand));
-            p.waitFor();
-            p = Runtime.getRuntime().exec(resource.getString(R.string.removeText2SpeechCommand));
-            p.waitFor();
-        } catch (IOException | InterruptedException e) {
-            Log.d(TAG, "Failed to remove files from data:" + e);
-        }
-    }
-
     void removeLastUpdateDownload() {
         long latestUpdateDownloadId = mainActivity.getLatestUpdateDownloadIdFromSharedPreference();
         if (latestUpdateDownloadId != 0 && mDownloadManager != null) {
