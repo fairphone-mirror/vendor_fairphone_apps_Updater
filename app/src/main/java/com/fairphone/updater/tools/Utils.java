@@ -229,16 +229,6 @@ public class Utils {
         return roundedSize > fp1DataPartitionSize;
     }
 
-    public static String getPartitionDownloadPath(Resources resources) {
-        String downloadPath = "";
-        if (Build.MODEL.equals(resources.getString(R.string.FP1Model))) {
-            downloadPath =
-                    Utils.hasUnifiedPartition(resources) ? resources.getString(R.string.unifiedDataPartition) : resources
-                            .getString(R.string.oneGBDataPartition);
-        }
-        return downloadPath;
-    }
-
     public static boolean canCopyToCache(String recoveryCachePath, File file) {
         double fileSize = file.length();
         double cacheSize = Utils.getPartitionSizeInBytes(new File(recoveryCachePath));
@@ -336,21 +326,7 @@ public class Utils {
     }
 
     public static String getOtaPackagePath(Resources resources, DownloadableItem item, boolean isVersion, boolean isZipInstall) {
-        String path;
-
-        if (Utils.hasUnifiedPartition(resources)) {
-            path = resources.getString(R.string.recoveryCachePath) + Utils.getFilenameFromDownloadableItem(item, isVersion);
-        } else {
-            if (isZipInstall && Build.MODEL.equalsIgnoreCase(resources.getString(R.string.FP1Model))) {
-                //TODO: Find a way to not have this hardcoded
-                String zipPath = item.getDownloadLink();
-                path = zipPath.replace("/storage/sdcard0", resources.getString(R.string.recoverySdCardPath));
-            } else {
-                path = resources.getString(R.string.recoverySdCardPath) + resources.getString(R.string.updaterFolder) + Utils.getFilenameFromDownloadableItem(item, isVersion);
-            }
-        }
-
-        return path;
+        return resources.getString(R.string.recoveryCachePath) + Utils.getFilenameFromDownloadableItem(item, isVersion);
     }
 
     public static boolean fileExists(String otaPackagePath) {

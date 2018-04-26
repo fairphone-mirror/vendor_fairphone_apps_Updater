@@ -209,8 +209,7 @@ public class UpdaterService extends Service {
         String download_url = mSharedPreferences.getString(UpdaterActivity.PREFERENCE_OTA_DOWNLOAD_URL, getResources().getString(R.string.downloadUrl));
 
         sb.append(download_url);
-        sb.append(Build.MODEL.replaceAll("\\s", ""));
-        sb.append(Utils.getPartitionDownloadPath(resources));
+        sb.append(Build.BOARD);
         sb.append("/");
 
         sb.append(resources.getString(R.string.configFilename));
@@ -234,12 +233,11 @@ public class UpdaterService extends Service {
             try {
                 final String defaultCharset = Charset.defaultCharset().displayName();
 
-                String modelWithoutSpaces = Build.MODEL.replaceAll("\\s", "");
-                if (modelWithoutSpaces.startsWith(context.getResources().getString(R.string.FP1Model))) {
+                if (Build.BOARD.startsWith(context.getResources().getString(R.string.FP1Model))) {
                     sb.append("&b_n=").append(URLEncoder.encode(currentVersion.getBuildNumber(), defaultCharset));
                 }
                 sb.append("&ap=").append(URLEncoder.encode(String.valueOf(currentVersion.getId()), defaultCharset));
-                if (modelWithoutSpaces.equals(context.getResources().getString(R.string.FP2Model))) {
+                if (Build.BOARD.equalsIgnoreCase(context.getResources().getString(R.string.fp2_board))) {
                     sb.append("&bp=").append(URLEncoder.encode(String.valueOf(currentVersion.getBasebandVersion()), defaultCharset));
                 }
                 sb.append("&u=").append(URLEncoder.encode(String.valueOf(Utils.getVersionCode(context.getApplicationContext())), defaultCharset));

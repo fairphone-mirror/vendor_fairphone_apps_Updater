@@ -14,7 +14,7 @@
     <bool name="defaultBetaStatus" translatable="false">false</bool>
     
     <!-- Device Model without spaces separated by semicolon. Ex: FP1;FP1U;FP2 -->
-    <string name="knownFPDevices" translatable="false">FP1;FP1U;FP2</string>
+    <string name="known_boards" translatable="false">FP1;FP1U;FP2;fp2</string>
 
     <string name="oneGBDataPartition" translatable="false">/originalPartition</string>
 	<string name="unifiedDataPartition" translatable="false">/unifiedPartition</string>
@@ -24,7 +24,7 @@
 	<string name="updaterFolder" translatable="false">/updater/</string>
 	<integer name="FP1DataPartitionSizeMb">1100</integer>
 
-	<string name="FP2Model" translatable="false">FP2</string>
+	<string name="fp2_board" translatable="false">FP2</string>
 
 	<string name="minimumBatteryLevel" translatable="false">0.4</string>
 	

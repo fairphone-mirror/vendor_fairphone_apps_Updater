@@ -49,14 +49,13 @@ public class VersionParserHelper {
     public static Version getDeviceVersion(Context context) {
         if (sVersion == null) {
             Version versionBuilder = new Version();
-            String[] supportedDevices = context.getResources().getString(R.string.knownFPDevices).split(";");
-            String modelWithoutSpaces = Build.MODEL.replaceAll("\\s", "");
+            String[] supportedDevices = context.getResources().getString(R.string.known_boards).split(";");
             boolean knownFPDevice = false;
             for (String device : supportedDevices) {
-                knownFPDevice = knownFPDevice || device.equals(modelWithoutSpaces);
+                knownFPDevice = knownFPDevice || device.equals(Build.BOARD);
             }
 
-            if (modelWithoutSpaces.equals(context.getResources().getString(R.string.FP2Model))) {
+            if (Build.BOARD.equalsIgnoreCase(context.getResources().getString(R.string.fp2_board))) {
                 // FP2
                 try {
                     versionBuilder.setId(getSystemData(context, CURRENT_VERSION_ID, knownFPDevice));
