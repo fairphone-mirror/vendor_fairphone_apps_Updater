@@ -26,4 +26,12 @@ LOCAL_CERTIFICATE := PRESIGNED
 LOCAL_SRC_FILES := Updater.apk
 LOCAL_MODULE_PATH := $(PRODUCT_OUT)/system/priv-app
 
+# TODO These overrides should not live here and the vendor/aosp project should be removed.
+# Overrides for removing vendor/aosp projects
+LOCAL_OVERRIDES_PACKAGES := \
+	SnapdragonGallery \
+	SnapdragonMusic \
+	Jelly \
+	ThemeInterfacer \
+
 include $(BUILD_PREBUILT)
