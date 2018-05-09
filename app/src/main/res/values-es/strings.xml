@@ -15,9 +15,6 @@
     <string name="fairphone_update_message">Nueva actualización de sistema Fairphone disponible</string>
     <string name="fairphone_update_message_title">Comprobando actualizaciones</string>
     <string name="go_ahead_and_install_it">Instalar</string>
-    <string name="google_apps_disclaimer_agree">Acepto</string>
-    <string name="google_apps_disclaimer_description">Para tener acceso a la experiencia completa de Google y Android como la tienda de aplicaciones, tu teléfono necesita contenido y software adicional. Desafortunadamente, como Fairphone no tiene la licencia necesaria, no podemos pre-instalar este contenido, ni lo podemos proveer directamente. Estamos trabajando con el propietario de los contenidos para conseguir esta licencia.\nElija « Acepto » a continuación para descargar el contenido desde una fuente externa segura. La instalación de este contenido es su responsabilidad.\nSi no acepta este contenido, su teléfono continuará funcionando con aplicaciones Android básicas, pero perderá algunos servicios de Google.</string>
-    <string name="google_apps_disclaimer_title">Instalar Google Apps</string>
     <string name="important_notice">Aviso importante</string>
     <string name="important_notice_message">Es importante que tengas en cuenta que instalar otros sistemas operativos cambiará tu experiencia de usuario.</string>
     <string name="install">Instalar</string>
@@ -60,7 +57,6 @@
     <string name="file_not_found_message">Archivo no encontrado</string>
     <string name="reboot_failed">Error al intentar reiniciar en modo de recuperación</string>
     <string name="wifi_discaimer_message_startup">Debes conectarte a un punto Wi-Fi para comprobar si existen nuevas actualizaciones o para instalar software.</string>
-    <string name="appStoreReinstall">Reinstalar la tienda de aplicaciones (app store)</string>
     <string name="got_it">Lo entiendo</string>
     <string name="connect_to_wifi">Conéctate a la red Wi-Fi</string>
     <string name="charge_battery">Asegúrate de que tu batería está cargada al menos un 40%</string>

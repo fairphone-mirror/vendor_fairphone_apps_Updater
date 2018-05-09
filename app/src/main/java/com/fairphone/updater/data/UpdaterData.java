@@ -35,7 +35,6 @@ public class UpdaterData {
     private String mLatestFairphoneVersionNumber;
     private final Map<String, Version> mAospVersionMap;
     private final Map<String, Version> mFairphoneVersionMap;
-    private final Map<String, Store> mAppStoresMap;
     private final Map<String, Message> mMessagesMap;
 
     public static UpdaterData getInstance() {
@@ -50,7 +49,6 @@ public class UpdaterData {
         mLatestFairphoneVersionNumber = "0";
         mAospVersionMap = new HashMap<>();
         mFairphoneVersionMap = new HashMap<>();
-        mAppStoresMap = new HashMap<>();
         mMessagesMap = new HashMap<>();
     }
 
@@ -59,7 +57,6 @@ public class UpdaterData {
         mLatestFairphoneVersionNumber = "0";
         mAospVersionMap.clear();
         mFairphoneVersionMap.clear();
-        mAppStoresMap.clear();
         mMessagesMap.clear();
     }
 
@@ -90,10 +87,6 @@ public class UpdaterData {
         mFairphoneVersionMap.put(version.getId(), version);
     }
 
-    public void addAppStore(Store store) {
-        mAppStoresMap.put(store.getId(), store);
-    }
-
     public void addMessage(Message message) {
         mMessagesMap.put(message.getId(), message);
     }
@@ -115,12 +108,6 @@ public class UpdaterData {
         return retval;
     }
 
-    private static List<Store> mapToOrderedStoreList(Collection<Store> a) {
-        List<Store> retval = new ArrayList<>(a);
-        Collections.sort(retval);
-        return retval;
-    }
-
     private static List<Message> mapToOrderedMessageList(Collection<Message> a) {
         List<Message> retval = new ArrayList<>(a);
         Collections.sort(retval);
@@ -133,10 +120,6 @@ public class UpdaterData {
 
     public List<Version> getFairphoneVersionList() {
         return mapToOrderedVersionList(mFairphoneVersionMap.values());
-    }
-
-    public List<Store> getAppStoreList() {
-        return mapToOrderedStoreList(mAppStoresMap.values());
     }
 
     public List<Message> getMessageList() {
@@ -154,20 +137,12 @@ public class UpdaterData {
         return version;
     }
 
-    public Store getStore(String storeNumber) {
-        return mAppStoresMap.get(storeNumber);
-    }
-
     public boolean isAospVersionListNotEmpty() {
         return !mAospVersionMap.isEmpty();
     }
 
     public boolean isFairphoneVersionListNotEmpty() {
         return !mFairphoneVersionMap.isEmpty();
-    }
-
-    public boolean isAppStoreListEmpty() {
-        return mAppStoresMap.isEmpty();
     }
 
     public boolean isMessageListEmpty() {

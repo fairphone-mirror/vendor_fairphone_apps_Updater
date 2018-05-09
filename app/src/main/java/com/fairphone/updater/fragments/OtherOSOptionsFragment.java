@@ -31,7 +31,6 @@ public class OtherOSOptionsFragment extends BaseFragment {
 
     private Button olderFairphoneOSButton;
     private Button androidOSButton;
-    private Button mAppStoreButton;
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
@@ -40,7 +39,6 @@ public class OtherOSOptionsFragment extends BaseFragment {
 
         olderFairphoneOSButton = (Button) view.findViewById(R.id.older_fairphone_os_button);
         androidOSButton = (Button) view.findViewById(R.id.android_os_button);
-        mAppStoreButton = (Button) view.findViewById(R.id.app_store_install_button);
 
         mainActivity.updateHeader(HeaderType.OTHER_OS, mainActivity.getResources().getString(R.string.other_os_options), false);
 
@@ -53,24 +51,6 @@ public class OtherOSOptionsFragment extends BaseFragment {
 
         setupOlderFairphoneVersionsButton();
         setupAndroidVersionsButton();
-        setupAppStoreButton();
-    }
-
-    private void setupAppStoreButton() {
-        if (!UpdaterData.getInstance().isAppStoreListEmpty()) {
-            mAppStoreButton.setVisibility(View.VISIBLE);
-            mAppStoreButton.setOnClickListener(new OnClickListener() {
-
-                @Override
-                public void onClick(View v) {
-                    VersionListFragment newFragment = new VersionListFragment();
-                    newFragment.setupFragment(ListLayoutType.APP_STORE);
-                    mainActivity.changeFragment(newFragment);
-                }
-            });
-        } else {
-            mAppStoreButton.setVisibility(View.GONE);
-        }
     }
 
     private void setupAndroidVersionsButton() {

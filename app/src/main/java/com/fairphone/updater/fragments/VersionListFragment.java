@@ -25,7 +25,6 @@ import android.widget.Button;
 
 import com.fairphone.updater.UpdaterActivity.HeaderType;
 import com.fairphone.updater.R;
-import com.fairphone.updater.data.Store;
 import com.fairphone.updater.data.UpdaterData;
 import com.fairphone.updater.data.Version;
 import com.fairphone.updater.fragments.VersionDetailFragment.DetailLayoutType;
@@ -35,7 +34,7 @@ import java.util.List;
 public class VersionListFragment extends BaseFragment {
 
     public static enum ListLayoutType {
-        FAIRPHONE, ANDROID, APP_STORE
+        FAIRPHONE, ANDROID
     }
 
     private ListLayoutType mListLayoutType;
@@ -57,15 +56,6 @@ public class VersionListFragment extends BaseFragment {
         View view;
         Resources resources = mainActivity.getResources();
         switch (mListLayoutType) {
-            case APP_STORE:
-                view = inflater.inflate(R.layout.fragment_app_store_options_list, container, false);
-                mainActivity.updateHeader(HeaderType.APP_STORE, resources.getString(R.string.app_store), true);
-
-                mOlderVersionsGroup = view.findViewById(R.id.older_versions_group);
-                mVersionListContainer = (ViewGroup) view.findViewById(R.id.version_list_container);
-
-                setupAppStoreVersions(container);
-                break;
             case ANDROID:
                 view = inflater.inflate(R.layout.fragment_other_os_options_android_list, container, false);
                 mainActivity.updateHeader(HeaderType.ANDROID, resources.getString(R.string.android_os), true);
@@ -97,44 +87,6 @@ public class VersionListFragment extends BaseFragment {
         return view;
     }
 
-    private void setupAppStoreVersions(ViewGroup root) {
-        Button storeLayout;
-        LayoutInflater inflater = getActivity().getLayoutInflater();
-
-        List<Store> mStoreList = UpdaterData.getInstance().getAppStoreList();
-
-        for (Store store : mStoreList) {
-            storeLayout = (Button) inflater.inflate(R.layout.fragment_app_store_options_list_button, root, false);
-            storeLayout.setTag(store);
-            storeLayout.setClickable(true);
-
-            mVersionListContainer.addView(storeLayout);
-
-            storeLayout.setText(store.getName());
-
-            storeLayout.setOnClickListener(new OnClickListener() {
-                @Override
-                public void onClick(View v) {
-                    Store selectedStore = (Store) v.getTag();
-
-                    if (selectedStore != null) {
-                        VersionDetailFragment versionDetail = new VersionDetailFragment(false);
-
-                        versionDetail.setupAppStoreFragment(selectedStore);
-
-                        mainActivity.changeFragment(versionDetail);
-                    }
-                }
-            });
-        }
-
-        if (mStoreList.size() >= 1) {
-            mOlderVersionsGroup.setVisibility(View.VISIBLE);
-        } else {
-            mOlderVersionsGroup.setVisibility(View.GONE);
-        }
-    }
-
     private void setupFairphoneVersions(ViewGroup root) {
         Button versionLayout;
         LayoutInflater inflater = getActivity().getLayoutInflater();
@@ -158,7 +110,7 @@ public class VersionListFragment extends BaseFragment {
                         Version selectedVersion = (Version) v.getTag();
 
                         if (selectedVersion != null) {
-                            VersionDetailFragment versionDetail = new VersionDetailFragment(true);
+                            VersionDetailFragment versionDetail = new VersionDetailFragment();
 
                             versionDetail.setupFragment(selectedVersion, DetailLayoutType.FAIRPHONE);
 
@@ -191,7 +143,7 @@ public class VersionListFragment extends BaseFragment {
             @Override
             public void onClick(View v) {
                 if (latestFairphoneVersion != null) {
-                    VersionDetailFragment versionDetail = new VersionDetailFragment(true);
+                    VersionDetailFragment versionDetail = new VersionDetailFragment();
 
                     versionDetail.setupFragment(latestFairphoneVersion, DetailLayoutType.LATEST_FAIRPHONE);
 
@@ -225,7 +177,7 @@ public class VersionListFragment extends BaseFragment {
                         Version selectedVersion = (Version) v.getTag();
 
                         if (selectedVersion != null) {
-                            VersionDetailFragment versionDetail = new VersionDetailFragment(true);
+                            VersionDetailFragment versionDetail = new VersionDetailFragment();
 
                             versionDetail.setupFragment(selectedVersion, DetailLayoutType.ANDROID);
 
@@ -258,7 +210,7 @@ public class VersionListFragment extends BaseFragment {
             @Override
             public void onClick(View v) {
                 if (latestAOSPVersion != null) {
-                    VersionDetailFragment versionDetail = new VersionDetailFragment(true);
+                    VersionDetailFragment versionDetail = new VersionDetailFragment();
 
                     versionDetail.setupFragment(latestAOSPVersion, DetailLayoutType.ANDROID);
 

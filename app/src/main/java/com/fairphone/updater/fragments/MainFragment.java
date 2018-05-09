@@ -175,7 +175,7 @@ public class MainFragment extends BaseFragment {
 
             @Override
             public void onClick(View v) {
-                VersionDetailFragment fragment = new VersionDetailFragment(true);
+                VersionDetailFragment fragment = new VersionDetailFragment();
 
                 Version latestVersion = mainActivity.getLatestVersion();
                 if (latestVersion != null) {

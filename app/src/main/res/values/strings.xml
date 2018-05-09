@@ -16,9 +16,6 @@
     <string name="fairphone_update_message">New Fairphone update available</string>
     <string name="fairphone_update_message_title">Checking for updates</string>
     <string name="go_ahead_and_install_it">Install it</string>
-    <string name="google_apps_disclaimer_agree">I Agree</string>
-    <string name="google_apps_disclaimer_description">For the full Android and Google mobile experience like the app store, your phone needs extra content and software. Unfortunately, as Fairphone doesn\'t have a license yet, we cannot pre-install this content, nor can we provide it directly ourselves. We are working with the content owner to achieve this.\nPress « I Agree » below to download this content from an external secured source. Installing this content is your own responsibility.\nIf you do not agree, your phone will still work with basic Android apps, of course, but you will miss some services from Google.</string>
-    <string name="google_apps_disclaimer_title">Install Google Apps</string>
     <string name="important_notice">Important notice</string>
     <string name="important_notice_message">It\'s important that you keep in mind that installing other operating systems will change the user experience.</string>
     <string name="install">Install</string>
@@ -61,7 +58,6 @@
     <string name="file_not_found_message">File not found</string>
     <string name="reboot_failed">Error rebooting to recovery</string>
     <string name="wifi_discaimer_message_startup">You need to connect to a Wi-Fi network to check for updates or install software.</string>
-    <string name="appStoreReinstall">Reinstall the app store</string>
     <string name="connect_to_wifi">Please connect to a Wi-Fi network</string>
     <string name="charge_battery">Please charge your battery to at least 40%</string>
     <string name="got_it">Got it</string>

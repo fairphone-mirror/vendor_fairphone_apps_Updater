@@ -39,7 +39,6 @@ import com.fairphone.updater.UpdaterActivity.HeaderType;
 import com.fairphone.updater.UpdaterActivity.UpdaterState;
 import com.fairphone.updater.R;
 import com.fairphone.updater.data.DownloadableItem;
-import com.fairphone.updater.data.Store;
 import com.fairphone.updater.data.Version;
 import com.fairphone.updater.fragments.ConfirmationPopupDialog.ConfirmationPopupDialogListener;
 import com.fairphone.updater.tools.Utils;
@@ -54,7 +53,7 @@ public class VersionDetailFragment extends BaseFragment {
     private static final String TAG = VersionDetailFragment.class.getSimpleName();
 
     public static enum DetailLayoutType {
-        UPDATE_FAIRPHONE, UPDATE_ANDROID, LATEST_FAIRPHONE, FAIRPHONE, ANDROID, APP_STORE
+        UPDATE_FAIRPHONE, UPDATE_ANDROID, LATEST_FAIRPHONE, FAIRPHONE, ANDROID
     }
 
     private HeaderType mHeaderType;
@@ -68,13 +67,9 @@ public class VersionDetailFragment extends BaseFragment {
     private DownloadManager mDownloadManager;
     private DetailLayoutType mDetailLayoutType;
     private boolean mIsOSChange;
-    private Store mSelectedStore;
-    private final boolean mIsVersion;
 
-    public VersionDetailFragment(boolean isVersion) {
+    public VersionDetailFragment() {
         super();
-
-        mIsVersion = isVersion;
     }
 
     @Override
@@ -93,9 +88,6 @@ public class VersionDetailFragment extends BaseFragment {
             case UPDATE_ANDROID:
             case ANDROID:
                 view = inflater.inflate(R.layout.fragment_version_detail_android, container, false);
-                break;
-            case APP_STORE:
-                view = inflater.inflate(R.layout.fragment_app_store_detail, container, false);
                 break;
             case UPDATE_FAIRPHONE:
             case LATEST_FAIRPHONE:
@@ -165,7 +157,6 @@ public class VersionDetailFragment extends BaseFragment {
             case UPDATE_FAIRPHONE:
                 mDownload_and_update_button.setText(R.string.install_update);
                 break;
-            case APP_STORE:
             case LATEST_FAIRPHONE:
             case FAIRPHONE:
             case ANDROID:
@@ -176,18 +167,15 @@ public class VersionDetailFragment extends BaseFragment {
     }
 
     private void updateReleaseNotesText() {
-        DownloadableItem item = mIsVersion ? mSelectedVersion : mSelectedStore;
-        if (item != null) {
-            mVersion_release_notes_text.setText(item.getReleaseNotes(Locale.getDefault().getLanguage()));
+        if (mSelectedVersion != null) {
+            mVersion_release_notes_text.setText(mSelectedVersion.getReleaseNotes(Locale.getDefault().getLanguage()));
         }
     }
 
     private void updateVersionName() {
-        DownloadableItem item = mIsVersion ? mSelectedVersion : mSelectedStore;
-
         mVersion_details_title_text.setText(mVersionDetailsTitle);
-        if (item != null) {
-            mVersion_details_name_text.setText(mainActivity.getItemName(item, mIsVersion));
+        if (mSelectedVersion != null) {
+            mVersion_details_name_text.setText(mainActivity.getItemName(mSelectedVersion));
         }
     }
 
@@ -195,14 +183,6 @@ public class VersionDetailFragment extends BaseFragment {
         mSelectedVersion = selectedVersion;
 
         mDetailLayoutType = detailType;
-        mSelectedStore = null;
-    }
-
-    public void setupAppStoreFragment(Store selectedStore) {
-        mSelectedStore = selectedStore;
-
-        mDetailLayoutType = DetailLayoutType.APP_STORE;
-        mSelectedVersion = null;
     }
 
     private void setHeaderAndVersionDetailsTitles() {
@@ -210,10 +190,8 @@ public class VersionDetailFragment extends BaseFragment {
         Resources resources = mainActivity.getResources();
         Version deviceVersion = mainActivity.getDeviceVersion();
 
-        if (mIsVersion && mSelectedVersion != null) {
+        if (mSelectedVersion != null) {
             mHeaderType = UpdaterActivity.getHeaderTypeFromImageType(mSelectedVersion.getImageType());
-        } else if (mSelectedStore != null) {
-            mHeaderType = HeaderType.APP_STORE;
         } else {
             mHeaderType = HeaderType.FAIRPHONE;
         }
@@ -230,11 +208,6 @@ public class VersionDetailFragment extends BaseFragment {
                 mHeaderText = mSelectedVersion.getHumanReadableName();
                 mVersionDetailsTitle = resources.getString(R.string.new_os);
                 mIsOSChange = deviceVersion.getImageType().equalsIgnoreCase(Version.IMAGE_TYPE_FAIRPHONE);
-                break;
-            case APP_STORE:
-                mHeaderText = UpdaterActivity.getStoreName(mSelectedStore);
-                mVersionDetailsTitle = resources.getString(R.string.install);
-                mIsOSChange = false;
                 break;
             case LATEST_FAIRPHONE:
                 mHeaderText = mSelectedVersion.getHumanReadableName();
@@ -269,18 +242,16 @@ public class VersionDetailFragment extends BaseFragment {
     }
 
     void startUpdateDownload() {
-        DownloadableItem item = mIsVersion ? mSelectedVersion : mSelectedStore;
-
         boolean isWifiEnabled = Utils.isWiFiEnabled(mainActivity);
         boolean isBatteryLevelOk = Utils.isBatteryLevelOk(mainActivity);
 
         if (isWifiEnabled && isBatteryLevelOk) {
-            if (item != null) {
+            if (mSelectedVersion != null) {
                 // set the download for the latest version on the download
                 // manager
-                String fileName = Utils.getFilenameFromDownloadableItem(item, mIsVersion);
-                String downloadTitle = Utils.getDownloadTitleFromDownloadableItem(item, mIsVersion);
-                String download_link = item.getDownloadLink();
+                String fileName = Utils.getFilenameFromDownloadableItem(mSelectedVersion);
+                String downloadTitle = Utils.getDownloadTitleFromDownloadableItem(mSelectedVersion);
+                String download_link = mSelectedVersion.getDownloadLink();
                 if (!(download_link.startsWith("http://") || download_link.startsWith("https://"))) {
                     // If the download URL is a relative path, make it an absolute
                     download_link = mainActivity.getPreferenceOtaDownloadUrl() + "/" + download_link;
@@ -367,7 +338,7 @@ public class VersionDetailFragment extends BaseFragment {
     }
 
     void startDownload() {
-        if (mIsVersion && mSelectedVersion != null) {
+        if (mSelectedVersion != null) {
             if (mIsOSChange) {
                 showPopupDialog(mSelectedVersion.getHumanReadableName(), mSelectedVersion.hasEraseAllPartitionWarning(),
                         new ConfirmationPopupDialogListener() {
@@ -384,9 +355,6 @@ public class VersionDetailFragment extends BaseFragment {
                 mainActivity.setSelectedVersion(mSelectedVersion);
                 showEraseAllDataWarning(false);
             }
-        } else if (mSelectedStore != null) {
-            mainActivity.setSelectedStore(mSelectedStore);
-            showStoreDisclaimer();
         }
     }
 
@@ -414,33 +382,6 @@ public class VersionDetailFragment extends BaseFragment {
                 startUpdateDownload();
             } else {
                 mainActivity.setSelectedVersion(null);
-            }
-        }
-    }
-
-    void showStoreDisclaimer() {
-        final UpdaterState currentState = mainActivity.getCurrentUpdaterState();
-
-        if (mSelectedStore != null && mSelectedStore.showDisclaimer()) {
-            new AlertDialog.Builder(mainActivity).setTitle(R.string.google_apps_disclaimer_title).setMessage(R.string.google_apps_disclaimer_description)
-                    .setPositiveButton(R.string.google_apps_disclaimer_agree, new DialogInterface.OnClickListener() {
-
-                        @Override
-                        public void onClick(DialogInterface dialog, int which) {
-                            if (currentState == UpdaterState.NORMAL) {
-                                startUpdateDownload();
-                            }
-                        }
-                    }).setNegativeButton(android.R.string.cancel, new DialogInterface.OnClickListener() {
-                public void onClick(DialogInterface dialog, int which) {
-                    mainActivity.setSelectedStore(null);
-                }
-            }).show();
-        } else {
-            if (currentState == UpdaterState.NORMAL) {
-                startUpdateDownload();
-            } else {
-                mainActivity.setSelectedStore(null);
             }
         }
     }

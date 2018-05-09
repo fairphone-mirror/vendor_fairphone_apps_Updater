@@ -49,7 +49,6 @@ import com.fairphone.updater.UpdaterActivity.UpdaterState;
 import com.fairphone.updater.R;
 import com.fairphone.updater.UpdaterService;
 import com.fairphone.updater.data.DownloadableItem;
-import com.fairphone.updater.data.Store;
 import com.fairphone.updater.data.Version;
 import com.fairphone.updater.data.VersionParserHelper;
 import com.fairphone.updater.tools.Utils;
@@ -73,9 +72,6 @@ public class DownloadAndRestartFragment extends BaseFragment {
     private Button mRestartButton;
     private Button mCancelButton;
     private Version mSelectedVersion;
-    private Store mSelectedStore;
-
-    private final boolean mIsVersion;
 
     private DownloadManager mDownloadManager;
 
@@ -88,26 +84,17 @@ public class DownloadAndRestartFragment extends BaseFragment {
     private long mLatestUpdateDownloadId;
     private TextView mDownloadCompleteLabel;
 
-    public DownloadAndRestartFragment(boolean isVersion) {
+    public DownloadAndRestartFragment() {
         super();
-
-        mIsVersion = isVersion;
     }
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         // Inflate the layout for this fragment
         mIsZipInstall = UpdaterState.ZIP_INSTALL == mainActivity.getCurrentUpdaterState();
-        View view;
-        if (mIsVersion) {
-            mSelectedVersion = getSelectedVersion();
-            view = inflateViewByImageType(inflater, container);
-            mSelectedStore = null;
-        } else {
-            mSelectedStore = mainActivity.getSelectedStore();
-            view = inflateStoreView(inflater, container);
-            mSelectedVersion = null;
-        }
+        View view = null;
+        mSelectedVersion = getSelectedVersion();
+        view = inflateViewByImageType(inflater, container);
 
         setupLayout(view);
 
@@ -148,11 +135,6 @@ public class DownloadAndRestartFragment extends BaseFragment {
         return view;
     }
 
-    private static View inflateStoreView(LayoutInflater inflater, ViewGroup container) {
-
-        return inflater.inflate(R.layout.fragment_download_app_store, container, false);
-    }
-
     private void toggleDownloadProgressAndRestart() {
         UpdaterState state = mainActivity.getCurrentUpdaterState();
         switch (state) {
@@ -172,11 +154,7 @@ public class DownloadAndRestartFragment extends BaseFragment {
                     @Override
                     public void onClick(View v) {
                         if (Utils.isBatteryLevelOk(mainActivity)) {
-                            if (mIsVersion) {
-                                showEraseAllDataWarning();
-                            } else if (mSelectedStore != null) {
-                                setupPreInstallState();
-                            }
+                            showEraseAllDataWarning();
                         } else {
                             AlertDialog.Builder batteryDialog = new AlertDialog.Builder(mainActivity);
                             batteryDialog.setIcon(R.drawable.ic_battery_std_fpblue_24dp);
@@ -244,14 +222,12 @@ public class DownloadAndRestartFragment extends BaseFragment {
     }
 
     private void updateHeader() {
-        if (mIsVersion && mSelectedVersion != null) {
+        if (mSelectedVersion != null) {
             if (Version.IMAGE_TYPE_FAIRPHONE.equalsIgnoreCase(mSelectedVersion.getImageType())) {
                 mainActivity.updateHeader(HeaderType.MAIN_FAIRPHONE, "", false);
             } else if (Version.IMAGE_TYPE_AOSP.equalsIgnoreCase(mSelectedVersion.getImageType())) {
                 mainActivity.updateHeader(HeaderType.MAIN_ANDROID, "", false);
             }
-        } else if (mSelectedStore != null) {
-            mainActivity.updateHeader(HeaderType.MAIN_APP_STORE, "", false);
         } else {
             mainActivity.updateHeader(HeaderType.MAIN_FAIRPHONE, "", false);
         }
@@ -362,9 +338,8 @@ public class DownloadAndRestartFragment extends BaseFragment {
 
         updateHeader();
 
-        DownloadableItem item = mIsVersion ? mSelectedVersion : mSelectedStore;
-        if (item != null) {
-            mDownloadVersionName.setText(mainActivity.getItemName(item, mIsVersion));
+        if (mSelectedVersion != null) {
+            mDownloadVersionName.setText(mainActivity.getItemName(mSelectedVersion));
             if (mIsZipInstall) {
                 mDownloadCompleteLabel.setVisibility(View.GONE);
             } else {
@@ -466,10 +441,9 @@ public class DownloadAndRestartFragment extends BaseFragment {
                         break;
                     case DownloadManager.STATUS_FAILED:
                         Resources resources = getResources();
-                        DownloadableItem item = mIsVersion ? mSelectedVersion : mSelectedStore;
                         String error;
-                        if (item != null) {
-                            String downloadTitle = Utils.getDownloadTitleFromDownloadableItem(item, mIsVersion);
+                        if (mSelectedVersion != null) {
+                            String downloadTitle = Utils.getDownloadTitleFromDownloadableItem(mSelectedVersion);
                             error = resources.getString(R.string.error_downloading) + " " + downloadTitle;
                         } else {
                             error = resources.getString(R.string.error_downloading);
@@ -502,9 +476,8 @@ public class DownloadAndRestartFragment extends BaseFragment {
     // ************************************************************************************
 
     private void setupPreInstallState() {
-        DownloadableItem item = mIsVersion ? mSelectedVersion : mSelectedStore;
-        if (item != null) {
-            File file = new File(getDownloadPath(item));
+        if (mSelectedVersion != null) {
+            File file = new File(getDownloadPath(mSelectedVersion));
 
             if (file.exists()) {
                 copyUpdateToCache(file);
@@ -517,10 +490,8 @@ public class DownloadAndRestartFragment extends BaseFragment {
     // ************************************************************************************
 
     void setupDownloadState() {
-        DownloadableItem item = mIsVersion ? mSelectedVersion : mSelectedStore;
-
         // setup the download state views
-        if (item == null) {
+        if (mSelectedVersion == null) {
             // we don't have the lastest.xml so get back to initial state
             File updateDir = new File(getContext().getApplicationContext().getExternalFilesDir(null).getAbsolutePath() + File.separator);
 
@@ -550,9 +521,8 @@ public class DownloadAndRestartFragment extends BaseFragment {
 
     private void startPreInstall() {
         final Resources resources = getResources();
-        DownloadableItem item = mIsVersion ? mSelectedVersion : mSelectedStore;
 
-        final String otaPackagePath = Utils.getOtaPackagePath(resources, item, mIsVersion, mIsZipInstall);
+        final String otaPackagePath = Utils.getOtaPackagePath(resources, mSelectedVersion, mIsZipInstall);
 
         boolean fileNotExists = !Utils.fileExists(otaPackagePath);
 
@@ -564,7 +534,7 @@ public class DownloadAndRestartFragment extends BaseFragment {
                     mainActivity.onBackPressed();
                 }
             });
-        } else if (item != null) {
+        } else if (mSelectedVersion != null) {
             new Thread(new Runnable() {
                 @SuppressLint("CommitPrefEdits")
                 @Override
@@ -615,13 +585,11 @@ public class DownloadAndRestartFragment extends BaseFragment {
     private void copyUpdateToCache(File file) {
         final Resources resources = getResources();
         if (Utils.canCopyToCache(getString(R.string.recoveryCachePath), file)) {
-            DownloadableItem item = mIsVersion ? mSelectedVersion : mSelectedStore;
-
-            if (item != null) {
+            if (mSelectedVersion != null) {
                 if (copyTask != null) {
                     return;
                 }
-                final String otaPackagePath = Utils.getOtaPackagePath(resources, item, mIsVersion, mIsZipInstall);
+                final String otaPackagePath = Utils.getOtaPackagePath(resources, mSelectedVersion, mIsZipInstall);
                 copyTask = new CopyFileToCacheTask();
                 copyTask.execute(file.getPath(), otaPackagePath);
             } else {
@@ -668,9 +636,7 @@ public class DownloadAndRestartFragment extends BaseFragment {
             File otaOriginalFile = new File(originalFilePath);
             File otaDestinyFile = new File(destinyFilePath);
 
-            DownloadableItem item = mIsVersion ? mSelectedVersion : mSelectedStore;
-
-            if (!(Utils.checkMD5(item.getMd5Sum(), otaOriginalFile) || mIsZipInstall)) {
+            if (!(Utils.checkMD5(mSelectedVersion.getMd5Sum(), otaOriginalFile) || mIsZipInstall)) {
                 mainActivity.runOnUiThread(new Runnable() {
                     @Override
                     public void run() {
@@ -741,7 +707,7 @@ public class DownloadAndRestartFragment extends BaseFragment {
         if (mIsZipInstall) {
             path = mainActivity.getZipFilePath();
         } else {
-            path = getContext().getApplicationContext().getExternalFilesDir(null).getAbsolutePath() + File.separator + Utils.getFilenameFromDownloadableItem(item, mIsVersion);
+            path = getContext().getApplicationContext().getExternalFilesDir(null).getAbsolutePath() + File.separator + Utils.getFilenameFromDownloadableItem(item);
         }
         return path;
     }

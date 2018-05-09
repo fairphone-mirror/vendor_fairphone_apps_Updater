@@ -18,7 +18,6 @@ package com.fairphone.updater.tools;
 import android.util.Xml;
 
 import com.fairphone.updater.data.Message;
-import com.fairphone.updater.data.Store;
 import com.fairphone.updater.data.UpdaterData;
 import com.fairphone.updater.data.Version;
 
@@ -109,21 +108,6 @@ public class XmlParser {
                 }
             }
 
-            if (tagName.equals("stores")) {
-                parser.require(XmlPullParser.START_TAG, ns, "stores");
-                while (parser.next() != XmlPullParser.END_TAG) {
-                    if (parser.getEventType() != XmlPullParser.START_TAG) {
-                        continue;
-                    }
-                    String name = parser.getName();
-                    if (name.equals("store")) {
-                        updaterData.addAppStore(readStore(parser));
-                    } else {
-                        skip(parser);
-                    }
-                }
-            }
-
             if (tagName.equals("messages")) {
                 parser.require(XmlPullParser.START_TAG, ns, "messages");
                 while (parser.next() != XmlPullParser.END_TAG) {
@@ -175,39 +159,6 @@ public class XmlParser {
             }
         }
         return version;
-    }
-
-    private Store readStore(XmlPullParser parser) throws XmlPullParserException, IOException {
-        parser.require(XmlPullParser.START_TAG, ns, "store");
-
-        Store store = new Store();
-
-        store.setId(parser.getAttributeValue(ns, "number"));
-
-        while (parser.next() != XmlPullParser.END_TAG) {
-            if (parser.getEventType() != XmlPullParser.START_TAG) {
-                continue;
-            }
-            String tagName = parser.getName();
-            if (tagName.equals("name")) {
-                store.setName(readName(parser));
-            } else if (tagName.equals("build_number")) {
-                store.setBuildNumber(readBuildNumber(parser));
-            } else if (tagName.equals("release_notes")) {
-                store.setReleaseNotes(Version.DEFAULT_NOTES_LANG, readReleaseNotes(parser));
-            } else if (tagName.equals("release_notes" + "_" + Locale.getDefault().getLanguage())) {
-                store.setReleaseNotes(Locale.getDefault().getLanguage(), readLocalizedReleaseNotes(parser));
-            } else if (tagName.equals("md5sum")) {
-                store.setMd5Sum(readMd5sum(parser));
-            } else if (tagName.equals("update_link")) {
-                store.setDownloadLink(readUpdateLink(parser));
-            } else if (tagName.equals("show_disclaimer")) {
-                store.setShowDisclaimer();
-            } else {
-                skip(parser);
-            }
-        }
-        return store;
     }
 
     private Message readMessage(XmlPullParser parser) throws XmlPullParserException, IOException {

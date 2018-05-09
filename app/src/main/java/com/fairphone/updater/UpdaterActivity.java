@@ -41,7 +41,6 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import com.fairphone.updater.data.DownloadableItem;
-import com.fairphone.updater.data.Store;
 import com.fairphone.updater.data.UpdaterData;
 import com.fairphone.updater.data.Version;
 import com.fairphone.updater.data.VersionParserHelper;
@@ -62,8 +61,6 @@ public class UpdaterActivity extends AppCompatActivity {
 
     private static final String PREFERENCE_FIRST_TIME_FAIRPHONE = "FirstTimeFairphone";
 
-    private static final String PREFERENCE_FIRST_TIME_APP_STORE = "FirstTimeAppStore";
-
     public static final String PREFERENCE_CURRENT_UPDATER_STATE = "CurrentUpdaterState";
 
     private static final String PREFERENCE_DOWNLOAD_ID = "LatestUpdateDownloadId";
@@ -77,8 +74,6 @@ public class UpdaterActivity extends AppCompatActivity {
     public static final String FAIRPHONE_UPDATER_CONFIG_DOWNLOAD_FAILED = "UpdaterActivity.Config.File.Download.FAILED";
 
     public static final String FAIRPHONE_UPDATER_CONFIG_DOWNLOAD_LINK = "UpdaterActivity.ConfigFile.Download.LINK";
-
-    public static final String PREFERENCE_SELECTED_STORE_NUMBER = "SelectedStoreNumber";
 
     public static final String PREFERENCE_OTA_DOWNLOAD_URL = "OtaDownloadUrl";
 
@@ -110,21 +105,15 @@ public class UpdaterActivity extends AppCompatActivity {
     private TextView headerMainAndroidText;
     private TextView headerFairphoneText;
     private TextView headerAndroidText;
-    private TextView headerAppStoreText;
     private TextView headerOtherOSText;
     private ImageButton headerFairphoneInfoButton;
     private ImageButton headerAndroidInfoButton;
 
     private boolean mIsFirstTimeAndroid;
     private boolean mIsFirstTimeFairphone;
-    private boolean mIsFirstTimeAppStore;
-
-    private Store mSelectedStore;
-
-    private TextView headerMainAppStoreText;
 
     public enum HeaderType {
-        MAIN_FAIRPHONE, MAIN_ANDROID, MAIN_APP_STORE, FAIRPHONE, ANDROID, OTHER_OS, APP_STORE
+        MAIN_FAIRPHONE, MAIN_ANDROID, FAIRPHONE, ANDROID, OTHER_OS
     }
 
     private static final int MISSING_PERMISSIONS_REQUEST_CODE = 0xCAFE;
@@ -161,8 +150,6 @@ public class UpdaterActivity extends AppCompatActivity {
         mIsFirstTimeAndroid = mSharedPreferences.getBoolean(PREFERENCE_FIRST_TIME_ANDROID, true);
 
         mIsFirstTimeFairphone = mSharedPreferences.getBoolean(PREFERENCE_FIRST_TIME_FAIRPHONE, true);
-
-        mIsFirstTimeAppStore = false;
 
         String otaDownloadUrl = getResources().getString(R.string.downloadUrl);
 
@@ -233,16 +220,6 @@ public class UpdaterActivity extends AppCompatActivity {
         mSelectedVersion = UpdaterData.getInstance().getVersion(versionImageType, versionNumber);
     }
 
-    void getSelectedStoreFromSharedPreferences() {
-        String storeNumber = "-1";
-        try {
-            storeNumber = mSharedPreferences.getString(PREFERENCE_SELECTED_STORE_NUMBER, "-1");
-        } catch (ClassCastException e) {
-            storeNumber = Integer.toString(mSharedPreferences.getInt(PREFERENCE_SELECTED_STORE_NUMBER, -1));
-        }
-        mSelectedStore = UpdaterData.getInstance().getStore(storeNumber);
-    }
-
     public UpdaterState getCurrentUpdaterState() {
 
         String currentState = mSharedPreferences.getString(PREFERENCE_CURRENT_UPDATER_STATE, null);
@@ -283,11 +260,9 @@ public class UpdaterActivity extends AppCompatActivity {
     private void initHeaderViews() {
         headerMainFairphoneText = (TextView) findViewById(R.id.header_main_fairphone_text);
         headerMainAndroidText = (TextView) findViewById(R.id.header_main_android_text);
-        headerMainAppStoreText = (TextView) findViewById(R.id.header_main_app_store_text);
         headerFairphoneText = (TextView) findViewById(R.id.header_fairphone_text);
         headerAndroidText = (TextView) findViewById(R.id.header_android_text);
         headerOtherOSText = (TextView) findViewById(R.id.header_other_os_text);
-        headerAppStoreText = (TextView) findViewById(R.id.header_app_store_text);
 
         OnClickListener headerBackPressListener = new OnClickListener() {
             @Override
@@ -298,7 +273,6 @@ public class UpdaterActivity extends AppCompatActivity {
 
         headerFairphoneText.setOnClickListener(headerBackPressListener);
         headerAndroidText.setOnClickListener(headerBackPressListener);
-        headerAppStoreText.setOnClickListener(headerBackPressListener);
         headerOtherOSText.setOnClickListener(headerBackPressListener);
 
         headerFairphoneInfoButton = (ImageButton) findViewById(R.id.header_fairphone_info_button);
@@ -326,7 +300,6 @@ public class UpdaterActivity extends AppCompatActivity {
             String input = "<br /><small><font color=" + getResources().getColor(R.color.design_pink) + ">" + getResources().getString(R.string.beta_mode) + "</font></small>";
             headerMainFairphoneText.append(Html.fromHtml(input));
             headerMainAndroidText.append(Html.fromHtml(input));
-            headerMainAppStoreText.append(Html.fromHtml(input));
         }
     }
 
@@ -357,10 +330,8 @@ public class UpdaterActivity extends AppCompatActivity {
             case FAIRPHONE:
                 headerMainFairphoneText.setVisibility(View.GONE);
                 headerMainAndroidText.setVisibility(View.GONE);
-                headerMainAppStoreText.setVisibility(View.GONE);
                 headerFairphoneText.setVisibility(View.VISIBLE);
                 headerAndroidText.setVisibility(View.GONE);
-                headerAppStoreText.setVisibility(View.GONE);
                 headerOtherOSText.setVisibility(View.GONE);
 
                 headerFairphoneText.setText(headerText);
@@ -382,10 +353,8 @@ public class UpdaterActivity extends AppCompatActivity {
             case ANDROID:
                 headerMainFairphoneText.setVisibility(View.GONE);
                 headerMainAndroidText.setVisibility(View.GONE);
-                headerMainAppStoreText.setVisibility(View.GONE);
                 headerFairphoneText.setVisibility(View.GONE);
                 headerAndroidText.setVisibility(View.VISIBLE);
-                headerAppStoreText.setVisibility(View.GONE);
                 headerOtherOSText.setVisibility(View.GONE);
 
                 headerAndroidText.setText(headerText);
@@ -404,37 +373,11 @@ public class UpdaterActivity extends AppCompatActivity {
                 headerAndroidInfoButton.setVisibility(showInfo ? View.VISIBLE : View.GONE);
                 break;
 
-            case APP_STORE:
-                headerMainFairphoneText.setVisibility(View.GONE);
-                headerMainAndroidText.setVisibility(View.GONE);
-                headerMainAppStoreText.setVisibility(View.GONE);
-                headerFairphoneText.setVisibility(View.GONE);
-                headerAndroidText.setVisibility(View.GONE);
-                headerAppStoreText.setVisibility(View.VISIBLE);
-                headerOtherOSText.setVisibility(View.GONE);
-                headerAppStoreText.setText(headerText);
-
-                if (showInfo && mIsFirstTimeAppStore) {
-                    showInfoPopupDialog(DetailLayoutType.APP_STORE);
-                    Editor editor = mSharedPreferences.edit();
-
-                    mIsFirstTimeAppStore = false;
-
-                    editor.putBoolean(PREFERENCE_FIRST_TIME_APP_STORE, false);
-                    editor.apply();
-                }
-
-                headerFairphoneInfoButton.setVisibility(View.GONE);
-                headerAndroidInfoButton.setVisibility(View.GONE);
-                break;
-
             case OTHER_OS:
                 headerMainFairphoneText.setVisibility(View.GONE);
                 headerMainAndroidText.setVisibility(View.GONE);
-                headerMainAppStoreText.setVisibility(View.GONE);
                 headerFairphoneText.setVisibility(View.GONE);
                 headerAndroidText.setVisibility(View.GONE);
-                headerAppStoreText.setVisibility(View.GONE);
                 headerOtherOSText.setVisibility(View.VISIBLE);
 
                 headerOtherOSText.setText(headerText);
@@ -446,23 +389,8 @@ public class UpdaterActivity extends AppCompatActivity {
             case MAIN_ANDROID:
                 headerMainFairphoneText.setVisibility(View.GONE);
                 headerMainAndroidText.setVisibility(View.VISIBLE);
-                headerMainAppStoreText.setVisibility(View.GONE);
                 headerFairphoneText.setVisibility(View.GONE);
                 headerAndroidText.setVisibility(View.GONE);
-                headerAppStoreText.setVisibility(View.GONE);
-                headerOtherOSText.setVisibility(View.GONE);
-
-                headerFairphoneInfoButton.setVisibility(View.GONE);
-                headerAndroidInfoButton.setVisibility(View.GONE);
-                break;
-
-            case MAIN_APP_STORE:
-                headerMainFairphoneText.setVisibility(View.GONE);
-                headerMainAndroidText.setVisibility(View.GONE);
-                headerMainAppStoreText.setVisibility(View.VISIBLE);
-                headerFairphoneText.setVisibility(View.GONE);
-                headerAndroidText.setVisibility(View.GONE);
-                headerAppStoreText.setVisibility(View.GONE);
                 headerOtherOSText.setVisibility(View.GONE);
 
                 headerFairphoneInfoButton.setVisibility(View.GONE);
@@ -473,10 +401,8 @@ public class UpdaterActivity extends AppCompatActivity {
             default:
                 headerMainFairphoneText.setVisibility(View.VISIBLE);
                 headerMainAndroidText.setVisibility(View.GONE);
-                headerMainAppStoreText.setVisibility(View.GONE);
                 headerFairphoneText.setVisibility(View.GONE);
                 headerAndroidText.setVisibility(View.GONE);
-                headerAppStoreText.setVisibility(View.GONE);
                 headerOtherOSText.setVisibility(View.GONE);
 
                 headerFairphoneInfoButton.setVisibility(View.GONE);
@@ -530,9 +456,7 @@ public class UpdaterActivity extends AppCompatActivity {
             case PREINSTALL:
             case DOWNLOAD:
                 if (mSelectedVersion != null) {
-                    firstFragment = new DownloadAndRestartFragment(true);
-                } else if (mSelectedStore != null) {
-                    firstFragment = new DownloadAndRestartFragment(false);
+                    firstFragment = new DownloadAndRestartFragment();
                 } else {
                     firstFragment = new MainFragment();
                     updateStatePreference(UpdaterState.NORMAL);
@@ -546,7 +470,7 @@ public class UpdaterActivity extends AppCompatActivity {
                 }
                 break;
             case ZIP_INSTALL:
-                firstFragment = new DownloadAndRestartFragment(true);
+                firstFragment = new DownloadAndRestartFragment();
                 break;
             default:
                 firstFragment = new MainFragment();
@@ -604,23 +528,10 @@ public class UpdaterActivity extends AppCompatActivity {
         return update;
     }
 
-    public String getItemName(DownloadableItem item, boolean isVersion) {
+    public String getItemName(DownloadableItem item) {
         String itemName = "";
         if (item != null) {
-            if (isVersion) {
-                itemName = ((Version) item).getHumanReadableName();
-            } else {
-                itemName = getStoreName((Store) item);
-            }
-        }
-        return itemName;
-    }
-
-
-    public static String getStoreName(Store store) {
-        String itemName = "";
-        if (store != null) {
-            itemName = store.getName();
+            itemName = ((Version) item).getHumanReadableName();
         }
         return itemName;
     }
@@ -645,10 +556,6 @@ public class UpdaterActivity extends AppCompatActivity {
         return mSelectedVersion;
     }
 
-    public Store getSelectedStore() {
-        return mSelectedStore;
-    }
-
     public static HeaderType getHeaderTypeFromImageType(String imageType) {
         HeaderType type = HeaderType.MAIN_FAIRPHONE;
         if (Version.IMAGE_TYPE_AOSP.equalsIgnoreCase(imageType)) {
@@ -666,12 +573,10 @@ public class UpdaterActivity extends AppCompatActivity {
         clearSelectedVersion(versionNumber, versionImageType);
 
         mSelectedVersion = UpdaterData.getInstance().getVersion(versionImageType, versionNumber);
-        clearSelectedStore("-1");
     }
 
     public void clearSelectedItems() {
         clearSelectedVersion("0", "");
-        clearSelectedStore("-1");
     }
 
     private void clearSelectedVersion(String versionNumber, String versionImageType) {
@@ -681,23 +586,6 @@ public class UpdaterActivity extends AppCompatActivity {
         editor.commit();
 
         mSelectedVersion = null;
-    }
-
-    public void setSelectedStore(Store selectedStore) {
-        String storeNumber = selectedStore != null ? selectedStore.getId() : "-1";
-
-        clearSelectedStore(storeNumber);
-
-        mSelectedStore = UpdaterData.getInstance().getStore(storeNumber);
-        clearSelectedVersion("0", "");
-    }
-
-    private void clearSelectedStore(String storeNumber) {
-        Editor editor = mSharedPreferences.edit();
-        editor.putString(PREFERENCE_SELECTED_STORE_NUMBER, storeNumber);
-        editor.commit();
-
-        mSelectedStore = null;
     }
 
     public void resetLastUpdateDownloadId() {
@@ -786,7 +674,6 @@ public class UpdaterActivity extends AppCompatActivity {
         }
 
         getSelectedVersionFromSharedPreferences();
-        getSelectedStoreFromSharedPreferences();
 
         changeFragment(getFragmentFromState());
 
@@ -794,7 +681,6 @@ public class UpdaterActivity extends AppCompatActivity {
         if (internetOffDialog == null &&
                 mCurrentState == UpdaterState.NORMAL &&
                 !Utils.isInternetEnabled(this) &&
-                UpdaterData.getInstance().isAppStoreListEmpty() &&
                 !UpdaterData.getInstance().isAospVersionListNotEmpty() &&
                 !UpdaterData.getInstance().isFairphoneVersionListNotEmpty()) {
             Resources resources = getResources();

@@ -15,9 +15,6 @@
     <string name="fairphone_update_message">Neues Fairphone Update verfügbar</string>
     <string name="fairphone_update_message_title">Aktualisierungen werden gesucht</string>
     <string name="go_ahead_and_install_it">Installiere es</string>
-    <string name="google_apps_disclaimer_agree">Ich akzeptiere</string>
-    <string name="google_apps_disclaimer_description">Für das vollkommene mobile Android- und Google-Erlebnis, wie z. B. Google app store, benötigt dein Handy zusätzlichen Inhalt und eine Extra-Software. Leider können wir weder diesen Inhalt vorinstallieren noch können wir ihn direkt zur Verfügung stellen, da Fairphone noch keine Lizenz für diesen besitzt. Wir verhandeln aber im Moment mit dem Inhaltseigentümer, um diese Lizenz zu erhalten.\nTippe erneut unten auf « Ich akzeptiere », um diesen Inhalt von einer externen sicheren Quelle herunterzuladen. Du installierst diesen Inhalt auf deine eigene Verantwortung.\nWenn du nicht zustimmst, wird dein Handy natürlich immer noch mit den grundlegenden Android-Apps arbeiten, aber du wirst einige Dienste von Google nicht benutzen können.</string>
-    <string name="google_apps_disclaimer_title">Installiere Google Apps</string>
     <string name="important_notice">Wichtige Information</string>
     <string name="important_notice_message">Es ist wichtig, dass du dir bewusst bist: die Installation von einem anderen Betriebssystem kann deine Nutzer Erfahrung beeinflussen.</string>
     <string name="install">Installiere</string>
@@ -60,7 +57,6 @@
     <string name="file_not_found_message">Datei nicht gefunden</string>
     <string name="reboot_failed">Fehler bei Neustart von Wiederherstellung</string>
     <string name="wifi_discaimer_message_startup">Du musst dich mit einem WLAN-Netzwerk verbinden um nach Updates zu suchen oder um Software zu installieren.</string>
-    <string name="appStoreReinstall">Reinstalliere den app store</string>
     <string name="got_it">Ich verstehe</string>
     <string name="connect_to_wifi">Stell eine Verbindung zum WLAN her</string>
     <string name="charge_battery">Bitte lade die Batterie mindestens 40%% auf</string>

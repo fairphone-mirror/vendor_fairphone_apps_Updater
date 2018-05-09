@@ -17,7 +17,6 @@ package com.fairphone.updater.tools;
 
 import com.fairphone.updater.BuildConfig;
 import com.fairphone.updater.data.Message;
-import com.fairphone.updater.data.Store;
 import com.fairphone.updater.data.UpdaterData;
 import com.fairphone.updater.data.Version;
 
@@ -101,10 +100,6 @@ public class XmlParserTest {
         assertThat(updaterData.getAospVersionList().size(), is(0));
         assertNull(updaterData.getLatestVersion(Version.IMAGE_TYPE_AOSP));
 
-        assertNotNull(updaterData.getAppStoreList());
-        assertThat(updaterData.isAppStoreListEmpty(), is(true));
-        assertThat(updaterData.getAppStoreList().size(), is(0));
-
         List<Message> messageList = updaterData.getMessageList();
         assertNotNull(messageList);
         assertThat(messageList.isEmpty(), is(false));
@@ -162,19 +157,6 @@ public class XmlParserTest {
         assertThat(latest.getMd5Sum(), is("20286cb405e1487066c31b55438311ac"));
         assertThat(latest.getDownloadLink(), is("http://storage.googleapis.com/update-v1_8/AOSP-4.2.2_OTA_2014-11-26.zip"));
         assertThat(latest.hasEraseAllPartitionWarning(), is(false));
-
-        assertNotNull(updaterData.getAppStoreList());
-        assertThat(updaterData.isAppStoreListEmpty(), is(false));
-        assertThat(updaterData.getAppStoreList().size(), is(1));
-
-        Store store = updaterData.getStore("0");
-        assertThat(store.getId(), is("0"));
-        assertThat(store.getName(), is("Google Apps"));
-        assertThat(store.getBuildNumber(), is("1.0"));
-        assertThat(store.getReleaseNotes(Version.DEFAULT_NOTES_LANG), is("Google Apps package"));
-        assertThat(store.getMd5Sum(), is("9444e40ed5afc9d61530681542f97b97"));
-        assertThat(store.getDownloadLink(), is("http://s3-eu-west-1.amazonaws.com/gatest15/gapps_1.5.zip"));
-        assertThat(store.showDisclaimer(), is(true));
     }
 
     @Test
@@ -207,10 +189,6 @@ public class XmlParserTest {
         assertThat(updaterData.isAospVersionListNotEmpty(), is(false));
         assertThat(updaterData.getAospVersionList().size(), is(0));
         assertNull(updaterData.getLatestVersion(Version.IMAGE_TYPE_AOSP));
-
-        assertNotNull(updaterData.getAppStoreList());
-        assertThat(updaterData.isAppStoreListEmpty(), is(true));
-        assertThat(updaterData.getAppStoreList().size(), is(0));
     }
 
     @Test
@@ -243,9 +221,5 @@ public class XmlParserTest {
         assertThat(updaterData.isAospVersionListNotEmpty(), is(false));
         assertThat(updaterData.getAospVersionList().size(), is(0));
         assertNull(updaterData.getLatestVersion(Version.IMAGE_TYPE_AOSP));
-
-        assertNotNull(updaterData.getAppStoreList());
-        assertThat(updaterData.isAppStoreListEmpty(), is(true));
-        assertThat(updaterData.getAppStoreList().size(), is(0));
     }
 }

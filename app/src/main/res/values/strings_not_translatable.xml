@@ -6,6 +6,5 @@
     <string name="fairphone" translatable="false">Fairphone</string>
     <string name="updater_service" translatable="false">Updater Service</string>
     <string name="android_os" translatable="false">Stock Android</string>
-    <string name="app_store" translatable="false">App Stores</string>
     <string name="beta_mode" translatable="false">beta mode</string>
 </resources>

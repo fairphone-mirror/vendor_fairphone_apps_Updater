@@ -56,7 +56,6 @@ public class InfoPopupDialog extends DialogFragment implements OnEditorActionLis
             case UPDATE_FAIRPHONE:
             case LATEST_FAIRPHONE:
             case FAIRPHONE:
-            case APP_STORE:
             default:
                 view = inflater.inflate(R.layout.fragment_info_fairphone_popup, container);
                 break;

@@ -39,7 +39,6 @@ public class BootBroadcastReceiver extends BroadcastReceiver {
         editor.putString(UpdaterActivity.PREFERENCE_CURRENT_UPDATER_STATE, UpdaterActivity.UpdaterState.NORMAL.name());
         editor.putInt(UpdaterActivity.PREFERENCE_SELECTED_VERSION_NUMBER, 0);
         editor.putString(UpdaterActivity.PREFERENCE_SELECTED_VERSION_TYPE, "");
-        editor.putInt(UpdaterActivity.PREFERENCE_SELECTED_STORE_NUMBER, -1);
         editor.remove(UpdaterService.LAST_CONFIG_DOWNLOAD_IN_MS);
         editor.commit();
 

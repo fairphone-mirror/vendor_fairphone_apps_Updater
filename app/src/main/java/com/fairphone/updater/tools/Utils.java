@@ -39,7 +39,6 @@ import com.fairphone.updater.UpdaterActivity;
 import com.fairphone.updater.R;
 import com.fairphone.updater.UpdaterService;
 import com.fairphone.updater.data.DownloadableItem;
-import com.fairphone.updater.data.Store;
 import com.fairphone.updater.data.Version;
 import com.fairphone.updater.data.VersionParserHelper;
 
@@ -235,14 +234,10 @@ public class Utils {
         return fileSize > 0 && cacheSize >= fileSize;
     }
 
-    public static String getFilenameFromDownloadableItem(DownloadableItem item, boolean isVersion) {
-        StringBuilder filename;
+    public static String getFilenameFromDownloadableItem(DownloadableItem item) {
+        StringBuilder filename = new StringBuilder();
 
-        if (isVersion) {
-            filename = getFilenameForItem(item, "update_");
-        } else {
-            filename = getFilenameForItem(item, "store_");
-        }
+        filename = getFilenameForItem(item, "update_");
 
         return filename.toString();
     }
@@ -258,16 +253,11 @@ public class Utils {
         return filename;
     }
 
-    public static String getDownloadTitleFromDownloadableItem(DownloadableItem item, boolean isVersion) {
+    public static String getDownloadTitleFromDownloadableItem(DownloadableItem item) {
         String title = "";
         if (item != null) {
-            if (isVersion) {
-                Version version = (Version) item;
-                title = version.getHumanReadableName();
-            } else {
-                Store store = (Store) item;
-                title = store.getName();
-            }
+            Version version = (Version) item;
+            title = version.getHumanReadableName();
         }
         return title;
     }
@@ -325,8 +315,8 @@ public class Utils {
         editor.commit();
     }
 
-    public static String getOtaPackagePath(Resources resources, DownloadableItem item, boolean isVersion, boolean isZipInstall) {
-        return resources.getString(R.string.recoveryCachePath) + Utils.getFilenameFromDownloadableItem(item, isVersion);
+    public static String getOtaPackagePath(Resources resources, DownloadableItem item, boolean isZipInstall) {
+        return resources.getString(R.string.recoveryCachePath) + Utils.getFilenameFromDownloadableItem(item);
     }
 
     public static boolean fileExists(String otaPackagePath) {
