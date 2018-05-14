@@ -31,9 +31,7 @@ public class UpdaterData {
 
     private static UpdaterData mInstance;
 
-    private String mLatestAospVersionNumber;
     private String mLatestFairphoneVersionNumber;
-    private final Map<String, Version> mAospVersionMap;
     private final Map<String, Version> mFairphoneVersionMap;
     private final Map<String, Message> mMessagesMap;
 
@@ -45,23 +43,15 @@ public class UpdaterData {
     }
 
     private UpdaterData() {
-        mLatestAospVersionNumber = "0";
         mLatestFairphoneVersionNumber = "0";
-        mAospVersionMap = new HashMap<>();
         mFairphoneVersionMap = new HashMap<>();
         mMessagesMap = new HashMap<>();
     }
 
     public void resetUpdaterData() {
-        mLatestAospVersionNumber = "0";
         mLatestFairphoneVersionNumber = "0";
-        mAospVersionMap.clear();
         mFairphoneVersionMap.clear();
         mMessagesMap.clear();
-    }
-
-    public void setLatestAospVersionNumber(String latestVersion) {
-        mLatestAospVersionNumber = getLatestVersionFromTag(latestVersion);
     }
 
     private static String getLatestVersionFromTag(String latestVersion) {
@@ -79,10 +69,6 @@ public class UpdaterData {
         mLatestFairphoneVersionNumber = getLatestVersionFromTag(latestVersion);
     }
 
-    public void addAospVersion(Version version) {
-        mAospVersionMap.put(version.getId(), version);
-    }
-
     public void addFairphoneVersion(Version version) {
         mFairphoneVersionMap.put(version.getId(), version);
     }
@@ -93,9 +79,7 @@ public class UpdaterData {
 
     public Version getLatestVersion(String imageType) {
         Version version = null;
-        if (Version.IMAGE_TYPE_AOSP.equalsIgnoreCase(imageType)) {
-            version = mAospVersionMap.get(mLatestAospVersionNumber);
-        } else if (Version.IMAGE_TYPE_FAIRPHONE.equalsIgnoreCase(imageType)) {
+        if (Version.IMAGE_TYPE_FAIRPHONE.equalsIgnoreCase(imageType)) {
             version = mFairphoneVersionMap.get(mLatestFairphoneVersionNumber);
         }
 
@@ -114,10 +98,6 @@ public class UpdaterData {
         return retval;
     }
 
-    public List<Version> getAospVersionList() {
-        return mapToOrderedVersionList(mAospVersionMap.values());
-    }
-
     public List<Version> getFairphoneVersionList() {
         return mapToOrderedVersionList(mFairphoneVersionMap.values());
     }
@@ -128,17 +108,11 @@ public class UpdaterData {
 
     public Version getVersion(String imageType, String versionNumber) {
         Version version = null;
-        if (Version.IMAGE_TYPE_AOSP.equalsIgnoreCase(imageType)) {
-            version = mAospVersionMap.get(versionNumber);
-        } else if (Version.IMAGE_TYPE_FAIRPHONE.equalsIgnoreCase(imageType)) {
+        if (Version.IMAGE_TYPE_FAIRPHONE.equalsIgnoreCase(imageType)) {
             version = mFairphoneVersionMap.get(versionNumber);
         }
 
         return version;
-    }
-
-    public boolean isAospVersionListNotEmpty() {
-        return !mAospVersionMap.isEmpty();
     }
 
     public boolean isFairphoneVersionListNotEmpty() {

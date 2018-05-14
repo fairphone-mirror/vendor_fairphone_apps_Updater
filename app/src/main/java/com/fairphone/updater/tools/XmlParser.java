@@ -89,22 +89,6 @@ public class XmlParser {
                             }
                         }
                     }
-
-                    if (releaseType.equals("aosp")) {
-                        parser.require(XmlPullParser.START_TAG, ns, "aosp");
-                        updaterData.setLatestAospVersionNumber(parser.getAttributeValue(ns, "latest"));
-                        while (parser.next() != XmlPullParser.END_TAG) {
-                            if (parser.getEventType() != XmlPullParser.START_TAG) {
-                                continue;
-                            }
-                            String name = parser.getName();
-                            if (name.equals("version")) {
-                                updaterData.addAospVersion(readVersion(parser, Version.IMAGE_TYPE_AOSP));
-                            } else {
-                                skip(parser);
-                            }
-                        }
-                    }
                 }
             }
 

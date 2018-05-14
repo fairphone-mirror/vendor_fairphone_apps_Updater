@@ -126,9 +126,7 @@ public class DownloadAndRestartFragment extends BaseFragment {
     private View inflateViewByImageType(LayoutInflater inflater, ViewGroup container) {
         View view = inflater.inflate(R.layout.fragment_download_fairphone, container, false);
         if (mSelectedVersion != null) {
-            if (Version.IMAGE_TYPE_AOSP.equalsIgnoreCase(mSelectedVersion.getImageType())) {
-                view = inflater.inflate(R.layout.fragment_download_android, container, false);
-            } else if (Version.IMAGE_TYPE_FAIRPHONE.equalsIgnoreCase(mSelectedVersion.getImageType())) {
+            if (Version.IMAGE_TYPE_FAIRPHONE.equalsIgnoreCase(mSelectedVersion.getImageType())) {
                 view = inflater.inflate(R.layout.fragment_download_fairphone, container, false);
             }
         }
@@ -225,8 +223,6 @@ public class DownloadAndRestartFragment extends BaseFragment {
         if (mSelectedVersion != null) {
             if (Version.IMAGE_TYPE_FAIRPHONE.equalsIgnoreCase(mSelectedVersion.getImageType())) {
                 mainActivity.updateHeader(HeaderType.MAIN_FAIRPHONE, "", false);
-            } else if (Version.IMAGE_TYPE_AOSP.equalsIgnoreCase(mSelectedVersion.getImageType())) {
-                mainActivity.updateHeader(HeaderType.MAIN_ANDROID, "", false);
             }
         } else {
             mainActivity.updateHeader(HeaderType.MAIN_FAIRPHONE, "", false);

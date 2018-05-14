@@ -49,10 +49,6 @@ public class InfoPopupDialog extends DialogFragment implements OnEditorActionLis
         View view;
 
         switch (mLayoutType) {
-            case UPDATE_ANDROID:
-            case ANDROID:
-                view = inflater.inflate(R.layout.fragment_info_android_popup, container);
-                break;
             case UPDATE_FAIRPHONE:
             case LATEST_FAIRPHONE:
             case FAIRPHONE:

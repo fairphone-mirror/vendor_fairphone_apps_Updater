@@ -13,9 +13,9 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
 package com.fairphone.updater.fragments;
 
-import android.annotation.SuppressLint;
 import android.app.DownloadManager;
 import android.app.DownloadManager.Request;
 import android.content.Context;
@@ -23,7 +23,6 @@ import android.content.DialogInterface;
 import android.content.res.Resources;
 import android.net.Uri;
 import android.os.Bundle;
-import android.support.v4.app.FragmentManager;
 import android.support.v7.app.AlertDialog;
 import android.util.Log;
 import android.view.LayoutInflater;
@@ -38,22 +37,19 @@ import com.fairphone.updater.UpdaterActivity;
 import com.fairphone.updater.UpdaterActivity.HeaderType;
 import com.fairphone.updater.UpdaterActivity.UpdaterState;
 import com.fairphone.updater.R;
-import com.fairphone.updater.data.DownloadableItem;
 import com.fairphone.updater.data.Version;
-import com.fairphone.updater.fragments.ConfirmationPopupDialog.ConfirmationPopupDialogListener;
 import com.fairphone.updater.tools.Utils;
 
 import java.net.MalformedURLException;
 import java.net.URL;
 import java.util.Locale;
 
-@SuppressLint("ValidFragment")
 public class VersionDetailFragment extends BaseFragment {
 
     private static final String TAG = VersionDetailFragment.class.getSimpleName();
 
-    public static enum DetailLayoutType {
-        UPDATE_FAIRPHONE, UPDATE_ANDROID, LATEST_FAIRPHONE, FAIRPHONE, ANDROID
+    public enum DetailLayoutType {
+        UPDATE_FAIRPHONE, LATEST_FAIRPHONE, FAIRPHONE
     }
 
     private HeaderType mHeaderType;
@@ -66,7 +62,6 @@ public class VersionDetailFragment extends BaseFragment {
     private Version mSelectedVersion;
     private DownloadManager mDownloadManager;
     private DetailLayoutType mDetailLayoutType;
-    private boolean mIsOSChange;
 
     public VersionDetailFragment() {
         super();
@@ -75,27 +70,10 @@ public class VersionDetailFragment extends BaseFragment {
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         // Inflate the layout for this fragment
-        View view = setLayoutType(inflater, container);
+        View view = inflater.inflate(R.layout.fragment_version_detail_fairphone, container, false);
 
         setupLayout(view);
 
-        return view;
-    }
-
-    private View setLayoutType(LayoutInflater inflater, ViewGroup container) {
-        View view;
-        switch (mDetailLayoutType) {
-            case UPDATE_ANDROID:
-            case ANDROID:
-                view = inflater.inflate(R.layout.fragment_version_detail_android, container, false);
-                break;
-            case UPDATE_FAIRPHONE:
-            case LATEST_FAIRPHONE:
-            case FAIRPHONE:
-            default:
-                view = inflater.inflate(R.layout.fragment_version_detail_fairphone, container, false);
-                break;
-        }
         return view;
     }
 
@@ -153,13 +131,11 @@ public class VersionDetailFragment extends BaseFragment {
 
     private void setDownloadAndUpdateButtonText() {
         switch (mDetailLayoutType) {
-            case UPDATE_ANDROID:
             case UPDATE_FAIRPHONE:
                 mDownload_and_update_button.setText(R.string.install_update);
                 break;
             case LATEST_FAIRPHONE:
             case FAIRPHONE:
-            case ANDROID:
             default:
                 mDownload_and_update_button.setText(R.string.install);
                 break;
@@ -188,7 +164,6 @@ public class VersionDetailFragment extends BaseFragment {
     private void setHeaderAndVersionDetailsTitles() {
 
         Resources resources = mainActivity.getResources();
-        Version deviceVersion = mainActivity.getDeviceVersion();
 
         if (mSelectedVersion != null) {
             mHeaderType = UpdaterActivity.getHeaderTypeFromImageType(mSelectedVersion.getImageType());
@@ -198,27 +173,14 @@ public class VersionDetailFragment extends BaseFragment {
 
         switch (mDetailLayoutType) {
             case UPDATE_FAIRPHONE:
-            case UPDATE_ANDROID:
-                mHeaderText = resources.getString(R.string.install_update);
-                mVersionDetailsTitle = resources.getString(R.string.update_version);
-                mIsOSChange = false;
-                break;
-
-            case ANDROID:
-                mHeaderText = mSelectedVersion.getHumanReadableName();
-                mVersionDetailsTitle = resources.getString(R.string.new_os);
-                mIsOSChange = deviceVersion.getImageType().equalsIgnoreCase(Version.IMAGE_TYPE_FAIRPHONE);
-                break;
             case LATEST_FAIRPHONE:
                 mHeaderText = mSelectedVersion.getHumanReadableName();
                 mVersionDetailsTitle = resources.getString(R.string.latest_version);
-                mIsOSChange = deviceVersion.getImageType().equalsIgnoreCase(Version.IMAGE_TYPE_AOSP);
                 break;
             case FAIRPHONE:
             default:
                 mHeaderText = mSelectedVersion.getHumanReadableName();
                 mVersionDetailsTitle = resources.getString(R.string.additional_download);
-                mIsOSChange = deviceVersion.getImageType().equalsIgnoreCase(Version.IMAGE_TYPE_AOSP);
                 break;
         }
     }
@@ -241,7 +203,7 @@ public class VersionDetailFragment extends BaseFragment {
         return request;
     }
 
-    void startUpdateDownload() {
+    private void startUpdateDownload() {
         boolean isWifiEnabled = Utils.isWiFiEnabled(mainActivity);
         boolean isBatteryLevelOk = Utils.isBatteryLevelOk(mainActivity);
 
@@ -330,39 +292,18 @@ public class VersionDetailFragment extends BaseFragment {
         setupDownloadAndUpdateButton();
     }
 
-    private void showPopupDialog(String version, boolean hasEraseAllDataWarning, ConfirmationPopupDialogListener listener) {
-        FragmentManager fm = getActivity().getSupportFragmentManager();
-        ConfirmationPopupDialog popupDialog =
-                new ConfirmationPopupDialog(version, mIsOSChange, hasEraseAllDataWarning, mDetailLayoutType, listener);
-        popupDialog.show(fm, version);
-    }
-
-    void startDownload() {
+    private void startDownload() {
         if (mSelectedVersion != null) {
-            if (mIsOSChange) {
-                showPopupDialog(mSelectedVersion.getHumanReadableName(), mSelectedVersion.hasEraseAllPartitionWarning(),
-                        new ConfirmationPopupDialogListener() {
-
-                            @Override
-                            public void onFinishPopUpDialog(boolean isOk) {
-                                if (isOk) {
-                                    mainActivity.setSelectedVersion(mSelectedVersion);
-                                    showEraseAllDataWarning(true);
-                                }
-                            }
-                        });
-            } else {
-                mainActivity.setSelectedVersion(mSelectedVersion);
-                showEraseAllDataWarning(false);
-            }
+            mainActivity.setSelectedVersion(mSelectedVersion);
+            showEraseAllDataWarning();
         }
     }
 
-    private void showEraseAllDataWarning(boolean bypassEraseAllWarning) {
+    private void showEraseAllDataWarning() {
 
         final UpdaterState currentState = mainActivity.getCurrentUpdaterState();
 
-        if (mSelectedVersion != null && mSelectedVersion.hasEraseAllPartitionWarning() && !bypassEraseAllWarning) {
+        if (mSelectedVersion != null && mSelectedVersion.hasEraseAllPartitionWarning()) {
             new AlertDialog.Builder(mainActivity).setTitle(android.R.string.dialog_alert_title).setMessage(R.string.erase_all_partitions_warning_message)
                     .setPositiveButton(android.R.string.yes, new DialogInterface.OnClickListener() {
 

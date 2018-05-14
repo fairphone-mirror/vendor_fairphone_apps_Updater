@@ -57,8 +57,6 @@ public class UpdaterActivity extends AppCompatActivity {
 
     public static final String FAIRPHONE_UPDATER_NEW_VERSION_RECEIVED = "UpdaterActivity.NEW.VERSION.RECEIVED";
 
-    private static final String PREFERENCE_FIRST_TIME_ANDROID = "FirstTimeAndroid";
-
     private static final String PREFERENCE_FIRST_TIME_FAIRPHONE = "FirstTimeFairphone";
 
     public static final String PREFERENCE_CURRENT_UPDATER_STATE = "CurrentUpdaterState";
@@ -102,18 +100,14 @@ public class UpdaterActivity extends AppCompatActivity {
     public static String otaDevDownloadUrl = "";
 
     private TextView headerMainFairphoneText;
-    private TextView headerMainAndroidText;
     private TextView headerFairphoneText;
-    private TextView headerAndroidText;
     private TextView headerOtherOSText;
     private ImageButton headerFairphoneInfoButton;
-    private ImageButton headerAndroidInfoButton;
 
-    private boolean mIsFirstTimeAndroid;
     private boolean mIsFirstTimeFairphone;
 
     public enum HeaderType {
-        MAIN_FAIRPHONE, MAIN_ANDROID, FAIRPHONE, ANDROID, OTHER_OS
+        MAIN_FAIRPHONE, FAIRPHONE, OTHER_OS
     }
 
     private static final int MISSING_PERMISSIONS_REQUEST_CODE = 0xCAFE;
@@ -147,8 +141,6 @@ public class UpdaterActivity extends AppCompatActivity {
         otaDevDownloadUrl = "";
 
         // update first times
-        mIsFirstTimeAndroid = mSharedPreferences.getBoolean(PREFERENCE_FIRST_TIME_ANDROID, true);
-
         mIsFirstTimeFairphone = mSharedPreferences.getBoolean(PREFERENCE_FIRST_TIME_FAIRPHONE, true);
 
         String otaDownloadUrl = getResources().getString(R.string.downloadUrl);
@@ -259,9 +251,7 @@ public class UpdaterActivity extends AppCompatActivity {
 
     private void initHeaderViews() {
         headerMainFairphoneText = (TextView) findViewById(R.id.header_main_fairphone_text);
-        headerMainAndroidText = (TextView) findViewById(R.id.header_main_android_text);
         headerFairphoneText = (TextView) findViewById(R.id.header_fairphone_text);
-        headerAndroidText = (TextView) findViewById(R.id.header_android_text);
         headerOtherOSText = (TextView) findViewById(R.id.header_other_os_text);
 
         OnClickListener headerBackPressListener = new OnClickListener() {
@@ -272,11 +262,9 @@ public class UpdaterActivity extends AppCompatActivity {
         };
 
         headerFairphoneText.setOnClickListener(headerBackPressListener);
-        headerAndroidText.setOnClickListener(headerBackPressListener);
         headerOtherOSText.setOnClickListener(headerBackPressListener);
 
         headerFairphoneInfoButton = (ImageButton) findViewById(R.id.header_fairphone_info_button);
-        headerAndroidInfoButton = (ImageButton) findViewById(R.id.header_android_info_button);
 
         headerFairphoneInfoButton.setOnClickListener(new OnClickListener() {
 
@@ -285,21 +273,12 @@ public class UpdaterActivity extends AppCompatActivity {
                 showInfoPopupDialog(DetailLayoutType.FAIRPHONE);
             }
         });
-
-        headerAndroidInfoButton.setOnClickListener(new OnClickListener() {
-
-            @Override
-            public void onClick(View v) {
-                showInfoPopupDialog(DetailLayoutType.ANDROID);
-            }
-        });
     }
 
     private void setupHeader() {
         if (BETA_MODE_ENABLED) {
             String input = "<br /><small><font color=" + getResources().getColor(R.color.design_pink) + ">" + getResources().getString(R.string.beta_mode) + "</font></small>";
             headerMainFairphoneText.append(Html.fromHtml(input));
-            headerMainAndroidText.append(Html.fromHtml(input));
         }
     }
 
@@ -329,9 +308,7 @@ public class UpdaterActivity extends AppCompatActivity {
         switch (type) {
             case FAIRPHONE:
                 headerMainFairphoneText.setVisibility(View.GONE);
-                headerMainAndroidText.setVisibility(View.GONE);
                 headerFairphoneText.setVisibility(View.VISIBLE);
-                headerAndroidText.setVisibility(View.GONE);
                 headerOtherOSText.setVisibility(View.GONE);
 
                 headerFairphoneText.setText(headerText);
@@ -347,66 +324,25 @@ public class UpdaterActivity extends AppCompatActivity {
                 }
 
                 headerFairphoneInfoButton.setVisibility(showInfo ? View.VISIBLE : View.GONE);
-                headerAndroidInfoButton.setVisibility(View.GONE);
-                break;
-
-            case ANDROID:
-                headerMainFairphoneText.setVisibility(View.GONE);
-                headerMainAndroidText.setVisibility(View.GONE);
-                headerFairphoneText.setVisibility(View.GONE);
-                headerAndroidText.setVisibility(View.VISIBLE);
-                headerOtherOSText.setVisibility(View.GONE);
-
-                headerAndroidText.setText(headerText);
-
-                if (showInfo && mIsFirstTimeAndroid) {
-                    showInfoPopupDialog(DetailLayoutType.UPDATE_ANDROID);
-                    Editor editor = mSharedPreferences.edit();
-
-                    mIsFirstTimeAndroid = false;
-
-                    editor.putBoolean(PREFERENCE_FIRST_TIME_ANDROID, false);
-                    editor.apply();
-                }
-
-                headerFairphoneInfoButton.setVisibility(View.GONE);
-                headerAndroidInfoButton.setVisibility(showInfo ? View.VISIBLE : View.GONE);
                 break;
 
             case OTHER_OS:
                 headerMainFairphoneText.setVisibility(View.GONE);
-                headerMainAndroidText.setVisibility(View.GONE);
                 headerFairphoneText.setVisibility(View.GONE);
-                headerAndroidText.setVisibility(View.GONE);
                 headerOtherOSText.setVisibility(View.VISIBLE);
 
                 headerOtherOSText.setText(headerText);
 
                 headerFairphoneInfoButton.setVisibility(View.GONE);
-                headerAndroidInfoButton.setVisibility(View.GONE);
-                break;
-
-            case MAIN_ANDROID:
-                headerMainFairphoneText.setVisibility(View.GONE);
-                headerMainAndroidText.setVisibility(View.VISIBLE);
-                headerFairphoneText.setVisibility(View.GONE);
-                headerAndroidText.setVisibility(View.GONE);
-                headerOtherOSText.setVisibility(View.GONE);
-
-                headerFairphoneInfoButton.setVisibility(View.GONE);
-                headerAndroidInfoButton.setVisibility(View.GONE);
                 break;
 
             case MAIN_FAIRPHONE:
             default:
                 headerMainFairphoneText.setVisibility(View.VISIBLE);
-                headerMainAndroidText.setVisibility(View.GONE);
                 headerFairphoneText.setVisibility(View.GONE);
-                headerAndroidText.setVisibility(View.GONE);
                 headerOtherOSText.setVisibility(View.GONE);
 
                 headerFairphoneInfoButton.setVisibility(View.GONE);
-                headerAndroidInfoButton.setVisibility(View.GONE);
                 break;
         }
     }
@@ -558,9 +494,7 @@ public class UpdaterActivity extends AppCompatActivity {
 
     public static HeaderType getHeaderTypeFromImageType(String imageType) {
         HeaderType type = HeaderType.MAIN_FAIRPHONE;
-        if (Version.IMAGE_TYPE_AOSP.equalsIgnoreCase(imageType)) {
-            type = HeaderType.ANDROID;
-        } else if (Version.IMAGE_TYPE_FAIRPHONE.equalsIgnoreCase(imageType)) {
+        if (Version.IMAGE_TYPE_FAIRPHONE.equalsIgnoreCase(imageType)) {
             type = HeaderType.FAIRPHONE;
         }
         return type;
@@ -681,7 +615,6 @@ public class UpdaterActivity extends AppCompatActivity {
         if (internetOffDialog == null &&
                 mCurrentState == UpdaterState.NORMAL &&
                 !Utils.isInternetEnabled(this) &&
-                !UpdaterData.getInstance().isAospVersionListNotEmpty() &&
                 !UpdaterData.getInstance().isFairphoneVersionListNotEmpty()) {
             Resources resources = getResources();
 

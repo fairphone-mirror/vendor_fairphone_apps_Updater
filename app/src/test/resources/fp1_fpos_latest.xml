@@ -1,16 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <updater>
     <releases>
-        <aosp latest="4">
-            <version number="4">
-                <name>Jelly Bean 11-2014</name>
-                <build_number>4.2.2</build_number>
-                <release_notes>Stock Android image
-                    Jelly Bean</release_notes>
-                <md5sum>20286cb405e1487066c31b55438311ac</md5sum>
-                <update_link>http://storage.googleapis.com/update-v1_8/AOSP-4.2.2_OTA_2014-11-26.zip</update_link>
-            </version>
-        </aosp>
         <fairphone latest="2015081400">
             <version number="3">
                 <name>Cherry</name>

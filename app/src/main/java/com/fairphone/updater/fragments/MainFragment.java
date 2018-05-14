@@ -74,8 +74,6 @@ public class MainFragment extends BaseFragment {
     private void updateHeader() {
         if (Version.IMAGE_TYPE_FAIRPHONE.equalsIgnoreCase(mDeviceVersion.getImageType())) {
             mainActivity.updateHeader(HeaderType.MAIN_FAIRPHONE, "", false);
-        } else if (Version.IMAGE_TYPE_AOSP.equalsIgnoreCase(mDeviceVersion.getImageType())) {
-            mainActivity.updateHeader(HeaderType.MAIN_ANDROID, "", false);
         }
     }
 
@@ -124,8 +122,6 @@ public class MainFragment extends BaseFragment {
         View updateGroupView = null;
         if (Version.IMAGE_TYPE_FAIRPHONE.equalsIgnoreCase(mainActivity.getDeviceVersion().getImageType())) {
             updateGroupView = inflater.inflate(R.layout.fragment_main_update_available_fairphone, mCurrentVersionGroup);
-        } else if (Version.IMAGE_TYPE_AOSP.equalsIgnoreCase(mainActivity.getDeviceVersion().getImageType())) {
-            updateGroupView = inflater.inflate(R.layout.fragment_main_update_available_android, mCurrentVersionGroup);
         }
         if (updateGroupView != null) {
             updateGroupView.setLayoutParams(mCurrentVersionGroup.getLayoutParams());
@@ -133,7 +129,7 @@ public class MainFragment extends BaseFragment {
     }
 
     private void updateOtherOSOptionsGroup() {
-        if (UpdaterData.getInstance().isFairphoneVersionListNotEmpty() || UpdaterData.getInstance().isAospVersionListNotEmpty()) {
+        if (UpdaterData.getInstance().isFairphoneVersionListNotEmpty()) {
             mOtherOSOptionsGroup.setVisibility(View.VISIBLE);
             mOtherOSOptionsButton.setOnClickListener(new OnClickListener() {
 
@@ -190,8 +186,6 @@ public class MainFragment extends BaseFragment {
         VersionDetailFragment.DetailLayoutType type = DetailLayoutType.UPDATE_FAIRPHONE;
         if (Version.IMAGE_TYPE_FAIRPHONE.equalsIgnoreCase(latestVersion.getImageType())) {
             type = DetailLayoutType.UPDATE_FAIRPHONE;
-        } else if (Version.IMAGE_TYPE_AOSP.equalsIgnoreCase(latestVersion.getImageType())) {
-            type = DetailLayoutType.UPDATE_ANDROID;
         }
         return type;
     }

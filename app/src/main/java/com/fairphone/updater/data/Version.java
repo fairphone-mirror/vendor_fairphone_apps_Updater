@@ -26,7 +26,6 @@ public class Version extends DownloadableItem implements Comparable<Version> {
 
     private static final String TAG = "Version";
 
-    public static final String IMAGE_TYPE_AOSP = "AOSP";
     public static final String IMAGE_TYPE_FAIRPHONE = "FAIRPHONE";
     public static final String ZIP_INSTALL_VERSION = "999";
 

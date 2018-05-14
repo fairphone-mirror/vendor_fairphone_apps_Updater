@@ -18,11 +18,6 @@
     <color name="blue_dark">#123C59</color>
     <color name="blue_light">#AADCF2</color>
     <color name="blue_light_transparent">#dbeaf0</color>
-    <color name="green">#6BC1A3</color>
-    <color name="green_dark">#17717A</color>
-    <color name="green_light">#a0d7c4</color>
-    <color name="green_light_transparent">#d8e8e2</color>
-    <color name="red">#c3474c</color>
     <color name="design_pink">#d7617f</color>
 
 </resources>
