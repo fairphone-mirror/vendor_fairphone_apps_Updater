@@ -1,11 +1,10 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-              android:layout_width="match_parent"
-              android:layout_height="match_parent"
-              android:gravity="center_horizontal"
-              android:orientation="vertical">
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:gravity="center_horizontal"
+    android:orientation="vertical">
 
     <FrameLayout
-        android:id="@+id/other_os_options_fairphone_latest_version_group"
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
 
@@ -13,7 +12,7 @@
             android:id="@+id/other_os_options_fairphone_latest_version_button"
             style="@style/ButtonBigBackgroundBlue"
             android:layout_width="match_parent"
-            android:layout_height="@dimen/main_button_update_height"/>
+            android:layout_height="@dimen/main_button_update_height" />
 
         <TextView
             style="@style/TextRegular16White"
@@ -22,7 +21,7 @@
             android:layout_gravity="top|center_horizontal"
             android:gravity="center"
             android:layout_height="wrap_content"
-            android:text="@string/latest_version"/>
+            android:text="@string/latest_version" />
 
 
         <TextView
@@ -33,7 +32,7 @@
             android:layout_gravity="bottom|center_horizontal"
             android:gravity="center"
             android:padding="@dimen/main_padding_small"
-            android:text="@string/installed"/>
+            android:text="@string/installed" />
     </FrameLayout>
 
     <LinearLayout
@@ -49,10 +48,9 @@
             android:layout_height="wrap_content"
             android:layout_marginBottom="@dimen/main_padding_small"
             android:layout_marginTop="@dimen/main_padding"
-            android:text="@string/additional_downloads"/>
+            android:text="@string/additional_downloads" />
 
         <ScrollView
-            android:id="@+id/version_list_scroll"
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_weight="1"
@@ -63,7 +61,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:clickable="true"
-                android:orientation="vertical"/>
+                android:focusable="true"
+                android:orientation="vertical" />
         </ScrollView>
     </LinearLayout>
 

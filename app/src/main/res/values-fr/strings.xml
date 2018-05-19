@@ -1,6 +1,5 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <resources>
-    <string name="android">Android</string>
     <string name="a_different_os_from_the_current">un système d\'exploitation différent de l\'actuel.</string>
     <string name="an_older_version_of_os">une version antérieure de votre système d\'exploitation actuel.</string>
     <string name="config_file_download_link_error_message">Erreur lors du téléchargement du fichier de configuration. Lien utilisé :</string>
@@ -40,8 +39,6 @@
     <string name="update_version">Version de la mise à jour :</string>
     <string name="want_to_change_your_os">Êtes-vous un utilisateur avancé ?</string>
     <string name="warning">Avertissement</string>
-    <string name="wifi_disabled">Fonction Wi-Fi désactivée</string>
-    <string name="wifi_discaimer_message">Le fichier que vous tentez de télécharger est trop volumineux pour les connexions mobiles. Connectez-vous au réseau Wi-Fi et réessayez.</string>
     <string name="your_are_about_to_install">Vous êtes sur le point d\'installer</string>
     <string name="your_current_os_version">Version actuelle de votre système d\'exploitation actuel</string>
     <string name="your_os_is_up_to_date">Votre système d\'exploitation est à jour</string>
@@ -52,14 +49,12 @@
     <string name="enable_beta">Activer le programme bêta</string>
     <string name="beta_is_enabled">Bêta activé</string>
     <string name="beta_activation_failed">Échec d\'activation du programme bêta</string>
-    <string name="failed_mkdirs_cache_message">Échec de création de répertoires sur /cache</string>
     <string name="copy_to_cache_failed_message">Échec de copie du fichier sur /cache</string>
     <string name="file_not_found_message">Fichier introuvable</string>
     <string name="reboot_failed">Erreur du redémarrage en mode restauration</string>
-    <string name="wifi_discaimer_message_startup">Vous devez vous connecter à un réseau Wi-Fi pour vérifier l\'existence de mises à jour ou installer le logiciel.</string>
     <string name="got_it">OK</string>
     <string name="connect_to_wifi">Merci de vous connecter à un réseau Wi-Fi</string>
-    <string name="charge_battery">Chargez votre batterie à au moins 40%</string>
+    <string name="charge_battery">Chargez votre batterie à au moins 40\%</string>
     <string name="connect_to_internet">Assurez-vous d\'être connecté à internet</string>
     <string name="unprivileged_message">Doit faire partie du système</string>
     <string name="ok">OK</string>

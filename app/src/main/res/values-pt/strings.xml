@@ -1,7 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <resources>
-    <string name="android">Android</string>
-    <string name="a_different_os_from_the_current">um Sistema <Op></Op>erativo diferente do que o que está instalado.</string>
+    <string name="a_different_os_from_the_current">um Sistema Operativo diferente do que o que está instalado.</string>
     <string name="an_older_version_of_os">uma versão anterior do Sistema Operativo instalado.</string>
     <string name="config_file_download_link_error_message">Erro ao descarregar o ficheiro de configuração. Link usado:</string>
     <string name="dev_mode_message">Modo de desenvolvimento activo para esta sessão</string>
@@ -40,8 +39,6 @@
     <string name="update_version">Versão da actualização</string>
     <string name="want_to_change_your_os">É um utilizador avançado?</string>
     <string name="warning">Aviso</string>
-    <string name="wifi_disabled">Wi-Fi desligado</string>
-    <string name="wifi_discaimer_message">O ficheiro que está a tentar descarregar é muito grande para ligações móveis. Por favor ligue-se ao Wi-Fi e tente outra vez.</string>
     <string name="your_are_about_to_install">Está prestes a instalar</string>
     <string name="your_current_os_version">Versão actual do Sistema Operativo</string>
     <string name="your_os_is_up_to_date">O Sistema Operativo está actualizado</string>
@@ -52,14 +49,12 @@
     <string name="enable_beta">Activar programa Beta</string>
     <string name="beta_is_enabled">O programa Beta está activo</string>
     <string name="beta_activation_failed">Falha ao activar o programa Beta</string>
-    <string name="failed_mkdirs_cache_message">Falha ao criar directorias em /cache</string>
     <string name="copy_to_cache_failed_message">Falha ao copiar ficheiros para a cache</string>
     <string name="file_not_found_message">Ficheiro não encontrado</string>
     <string name="reboot_failed">Erro ao reiniciar para o modo de recuperação</string>
-    <string name="wifi_discaimer_message_startup">Precisa de ligar o Wi-Fi para verificar se existem actualizações ou para instalar software.</string>
     <string name="got_it">Entendi</string>
     <string name="connect_to_wifi">Por favor ligue-se a uma rede Wi-Fi</string>
-    <string name="charge_battery">Por favor carregue a bateria até pelo menos 40%</string>
+    <string name="charge_battery">Por favor carregue a bateria até pelo menos 40\%</string>
     <string name="connect_to_internet">Certifique-se que está ligado à internet</string>
     <string name="unprivileged_message">Esta aplicação funciona apenas como uma aplicação de sistema</string>
     <string name="settings">Configurações</string>

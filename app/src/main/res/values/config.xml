@@ -4,30 +4,26 @@
     <string name="downloadUrl" translatable="false">https://ota.fairphone.com/</string>
     <string name="configFilename" translatable="false">updater</string>
     <string name="config_zip" translatable="false">.zip</string>
-	<string name="config_xml" translatable="false">.xml</string>
-	<string name="config_sig" translatable="false">.sig</string>
-	
+    <string name="config_xml" translatable="false">.xml</string>
+    <string name="config_sig" translatable="false">.sig</string>
+
     <string name="defaultVersionId" translatable="false">1</string>
     <string name="defaultVersionName" translatable="false">Almond</string>
     <string name="defaultBuildNumber" translatable="false">1.0</string>
     <string name="defaultImageType" translatable="false">fairphone</string>
     <bool name="defaultBetaStatus" translatable="false">false</bool>
-    
+
     <!-- Device Model without spaces separated by semicolon. Ex: FP1;FP1U;FP2 -->
     <string name="known_boards" translatable="false">FP1;FP1U;FP2;fp2</string>
 
-    <string name="oneGBDataPartition" translatable="false">/originalPartition</string>
-	<string name="unifiedDataPartition" translatable="false">/unifiedPartition</string>
-	<string name="FP1Model" translatable="false">FP1</string>
-	<string name="recoveryCachePath" translatable="false">/cache/</string>
-	<string name="recoverySdCardPath" translatable="false">/sdcard</string>
-	<string name="updaterFolder" translatable="false">/updater/</string>
-	<integer name="FP1DataPartitionSizeMb">1100</integer>
+    <string name="FP1Model" translatable="false">FP1</string>
+    <string name="recoveryCachePath" translatable="false">/cache/</string>
+    <integer name="FP1DataPartitionSizeMb">1100</integer>
 
-	<string name="fp2_board" translatable="false">FP2</string>
+    <string name="fp2_board" translatable="false">FP2</string>
 
-	<string name="minimumBatteryLevel" translatable="false">0.4</string>
-	
-	<string name="genericContentDescription" translatable="false">genericContentDescription</string>
-	
+    <string name="minimumBatteryLevel" translatable="false">0.4</string>
+
+    <string name="genericContentDescription" translatable="false">genericContentDescription</string>
+
 </resources>

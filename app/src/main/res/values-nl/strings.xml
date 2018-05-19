@@ -1,6 +1,5 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <resources>
-    <string name="android">Android</string>
     <string name="a_different_os_from_the_current">een ander besturingssysteem dan je huidige.</string>
     <string name="an_older_version_of_os">een oudere versie van je huidige besturingssysteem.</string>
     <string name="config_file_download_link_error_message">Fout tijdens downloaden configuratiebestand. Gebruikte link:</string>
@@ -40,8 +39,6 @@
     <string name="update_version">Update versie</string>
     <string name="want_to_change_your_os">Ben je een geavanceerde gebruiker?</string>
     <string name="warning">Waarschuwing</string>
-    <string name="wifi_disabled">Wi-Fi niet beschikbaar</string>
-    <string name="wifi_discaimer_message">Het bestand dat je probeert te downloaden is te groot voor mobiele verbindingen. Maak verbinding met een Wi-Fi netwerk en probeer het opnieuw.</string>
     <string name="your_are_about_to_install">Je staat op het punt te installeren</string>
     <string name="your_current_os_version">Je huidige versie van het besturingssysteem</string>
     <string name="your_os_is_up_to_date">Je besturingssysteem is up-to-date</string>
@@ -52,14 +49,12 @@
     <string name="enable_beta">Activeer Beta</string>
     <string name="beta_is_enabled">Beta is geactiveerd</string>
     <string name="beta_activation_failed">Fout tijdens Beta activering</string>
-    <string name="failed_mkdirs_cache_message">Fout bij creëren folders in /cache</string>
     <string name="copy_to_cache_failed_message">Fout bij kopiëren bestand naar /cache</string>
     <string name="file_not_found_message">Bestand niet gevonden</string>
     <string name="reboot_failed">Fout bij herstarten van recovery</string>
-    <string name="wifi_discaimer_message_startup">Je dient verbonden te zijn met een Wi-Fi netwerk voor het controleren op updates en het installeren van software.</string>
     <string name="got_it">Ik snap het</string>
     <string name="connect_to_wifi">Maak verbinding met een Wi-Fi netwerk</string>
-    <string name="charge_battery">Zorg ervoor dat je batterij minstens 40% opgeladen is</string>
+    <string name="charge_battery">Zorg ervoor dat je batterij minstens 40\% opgeladen is</string>
     <string name="connect_to_internet">Zorg ervoor dat je bent verbonden met het internet</string>
     <string name="unprivileged_message">Deze app werkt enkel als een systeem app</string>
     <string name="ok">OK</string>

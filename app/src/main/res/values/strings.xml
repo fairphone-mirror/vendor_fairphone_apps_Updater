@@ -1,6 +1,5 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <resources>
-    <string name="android">Android</string>
     <string name="a_different_os_from_the_current">a different operating system from your current one.</string>
     <string name="an_older_version_of_os">an older version of your current operating system.</string>
     <string name="config_file_download_link_error_message">Error downloading config file. Link used:</string>
@@ -41,8 +40,6 @@
     <string name="update_version">Update version</string>
     <string name="want_to_change_your_os">Are you an advanced user?</string>
     <string name="warning">Warning</string>
-    <string name="wifi_disabled">Wi-Fi disabled</string>
-    <string name="wifi_discaimer_message">The file you\'re trying to download is too large for mobile connections. Please connect to a Wi-Fi network and try again.</string>
     <string name="your_are_about_to_install">You are about to install</string>
     <string name="your_current_os_version">Your current operating system version</string>
     <string name="your_os_is_up_to_date">Your operating system is up-to-date</string>
@@ -53,13 +50,11 @@
     <string name="enable_beta">Enable Beta</string>
     <string name="beta_is_enabled">Beta is enabled</string>
     <string name="beta_activation_failed">Failed to activate beta</string>
-    <string name="failed_mkdirs_cache_message">Failed to create directories on /cache</string>
     <string name="copy_to_cache_failed_message">Failed to copy file to /cache</string>
     <string name="file_not_found_message">File not found</string>
     <string name="reboot_failed">Error rebooting to recovery</string>
-    <string name="wifi_discaimer_message_startup">You need to connect to a Wi-Fi network to check for updates or install software.</string>
     <string name="connect_to_wifi">Please connect to a Wi-Fi network</string>
-    <string name="charge_battery">Please charge your battery to at least 40%</string>
+    <string name="charge_battery">Please charge your battery to at least 40\%</string>
     <string name="got_it">Got it</string>
     <string name="connect_to_internet">Make sure you\'re connected to the internet</string>
     <string name="ok">OK</string>

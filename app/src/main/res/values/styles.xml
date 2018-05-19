@@ -54,11 +54,6 @@
         <item name="android:textColor">@color/blue</item>
     </style>
 
-    <style name="CheckBoxPink" parent="@style/CheckBox">
-        <item name="android:button">@drawable/checkbox_button_pink</item>
-        <item name="android:textColor">@color/pink</item>
-    </style>
-
     <style name="CheckBoxGreen" parent="@style/CheckBox">
         <item name="android:button">@drawable/checkbox_button_green</item>
         <item name="android:textColor">@color/green</item>
@@ -102,29 +97,14 @@
         <item name="android:textColor">@color/white</item>
     </style>
 
-    <style name="ButtonBlueDarkGrey" parent="@style/Button">
-        <item name="android:background">@drawable/button_blue_dark_grey_background</item>
-        <item name="android:textColor">@color/white</item>
-    </style>
-
     <style name="ButtonGreenDark" parent="@style/Button">
         <item name="android:background">@drawable/button_green_dark_background</item>
-        <item name="android:textColor">@color/white</item>
-    </style>
-
-    <style name="ButtonGreenDarkGrey" parent="@style/Button">
-        <item name="android:background">@drawable/button_green_dark_grey_background</item>
         <item name="android:textColor">@color/white</item>
     </style>
 
     <style name="ButtonWhiteBlue" parent="@style/Button">
         <item name="android:background">@drawable/button_white_blue_background</item>
         <item name="android:textColor">@color/button_white_blue_text</item>
-    </style>
-
-    <style name="ButtonWhitePink" parent="@style/Button">
-        <item name="android:background">@drawable/button_white_pink_background</item>
-        <item name="android:textColor">@color/button_white_pink_text</item>
     </style>
 
     <style name="ButtonWhiteGreen" parent="@style/Button">
@@ -140,21 +120,6 @@
         <item name="android:gravity">center</item>
         <item name="android:fontFamily">sans-serif</item>
         <item name="textAllCaps">true</item>
-    </style>
-
-    <style name="ButtonSmallBlueDark" parent="@style/ButtonSmall">
-        <item name="android:background">@drawable/button_blue_dark_background</item>
-        <item name="android:textColor">@color/button_blue_dark_text</item>
-    </style>
-
-    <style name="ButtonSmallPinkDark" parent="@style/ButtonSmall">
-        <item name="android:background">@drawable/button_pink_dark_background</item>
-        <item name="android:textColor">@color/button_pink_dark_text</item>
-    </style>
-
-    <style name="ButtonSmallGreenDark" parent="@style/ButtonSmall">
-        <item name="android:background">@drawable/button_green_dark_background</item>
-        <item name="android:textColor">@color/button_green_dark_text</item>
     </style>
 
     <style name="ButtonSmallBlueDarkWhite" parent="@style/ButtonSmall">
@@ -175,30 +140,6 @@
     <style name="ButtonSmallGreenDarkGrey" parent="@style/ButtonSmall">
         <item name="android:background">@drawable/button_green_dark_grey_background</item>
         <item name="android:textColor">@color/white</item>
-    </style>
-
-    <style name="ButtonText" parent="Widget.AppCompat.Button">
-        <item name="android:background">@color/transparent</item>
-        <item name="android:textColor">@color/button_text_grey_text</item>
-        <item name="android:textSize">16sp</item>
-        <item name="android:gravity">center</item>
-        <item name="android:padding">10dp</item>
-    </style>
-
-    <style name="ButtonTextBlue" parent="@style/ButtonText">
-        <item name="android:textColor">@color/button_text_blue_text</item>
-    </style>
-
-    <style name="ButtonTextGreen" parent="@style/ButtonText">
-        <item name="android:textColor">@color/button_text_green_text</item>
-    </style>
-
-    <style name="ButtonTextPink" parent="@style/ButtonText">
-        <item name="android:textColor">@color/button_text_pink_text</item>
-    </style>
-
-    <style name="ButtonTextWhite" parent="@style/ButtonText">
-        <item name="android:textColor">@color/button_text_white_text</item>
     </style>
 
     <style name="ButtonTextBackground" parent="Widget.AppCompat.Button">
@@ -229,11 +170,6 @@
         <item name="android:background">@drawable/button_green_text_background</item>
     </style>
 
-    <style name="ButtonTextBackgroundPink" parent="@style/ButtonTextBackground">
-        <item name="android:textColor">@color/pink</item>
-        <item name="android:background">@drawable/button_pink_text_background</item>
-    </style>
-
 
     <!-- TEXT REGULAR -->
     <style name="TextRegular">
@@ -248,14 +184,6 @@
         <item name="android:textSize">16sp</item>
     </style>
 
-    <style name="TextRegular18" parent="@style/TextRegular">
-        <item name="android:textSize">18sp</item>
-    </style>
-
-    <style name="TextRegular20" parent="@style/TextRegular">
-        <item name="android:textSize">20sp</item>
-    </style>
-
     <style name="TextRegular14White" parent="@style/TextRegular14">
         <item name="android:textColor">@color/white</item>
     </style>
@@ -264,20 +192,12 @@
         <item name="android:textColor">@color/grey_light</item>
     </style>
 
-    <style name="TextRegular14Blue" parent="@style/TextRegular14">
-        <item name="android:textColor">@color/blue</item>
-    </style>
-
     <style name="TextRegular14BlueLight" parent="@style/TextRegular14">
         <item name="android:textColor">@color/blue_light</item>
     </style>
 
     <style name="TextRegular14GreenLight" parent="@style/TextRegular14">
         <item name="android:textColor">@color/green_light</item>
-    </style>
-
-    <style name="TextRegular14PinkLight" parent="@style/TextRegular14">
-        <item name="android:textColor">@color/pink_light</item>
     </style>
 
     <style name="TextRegular14BlueDark" parent="@style/TextRegular14">
@@ -292,10 +212,6 @@
         <item name="android:textColor">@color/green_dark</item>
     </style>
 
-    <style name="TextRegular16PinkDark" parent="@style/TextRegular16">
-        <item name="android:textColor">@color/pink_dark</item>
-    </style>
-
     <style name="TextRegular16BlueDark" parent="@style/TextRegular16">
         <item name="android:textColor">@color/blue_dark</item>
     </style>
@@ -304,21 +220,9 @@
         <item name="android:textColor">@color/white</item>
     </style>
 
-    <style name="TextRegular18White" parent="@style/TextRegular18">
-        <item name="android:textColor">@color/white</item>
-    </style>
-
-    <style name="TextRegular20White" parent="@style/TextRegular20">
-        <item name="android:textColor">@color/white</item>
-    </style>
-
     <!-- TEXT LIGHT -->
     <style name="TextLight">
         <item name="android:fontFamily">sans-serif-light</item>
-    </style>
-
-    <style name="TextLight20" parent="@style/TextLight">
-        <item name="android:textSize">20sp</item>
     </style>
 
     <style name="TextLight24" parent="@style/TextLight">
@@ -342,10 +246,6 @@
         <item name="android:textColor">@color/grey_dark</item>
     </style>
 
-    <style name="TextLight20White" parent="@style/TextLight20">
-        <item name="android:textColor">@color/white</item>
-    </style>
-
     <!-- TEXT BOLD -->
     <style name="TextBold">
         <item name="android:fontFamily">sans-serif</item>
@@ -354,10 +254,6 @@
 
     <style name="TextBold14" parent="@style/TextBold">
         <item name="android:textSize">14sp</item>
-    </style>
-
-    <style name="TextBold14White" parent="@style/TextBold14">
-        <item name="android:textColor">@color/white</item>
     </style>
 
     <style name="TextBold14BlueDark" parent="@style/TextBold14">
@@ -376,24 +272,8 @@
         <item name="android:textSize">16sp</item>
     </style>
 
-    <style name="TextBold20" parent="@style/TextBold">
-        <item name="android:textSize">20sp</item>
-    </style>
-
     <style name="TextBold16White" parent="@style/TextBold16">
         <item name="android:textColor">@color/white</item>
-    </style>
-
-    <style name="TextBold20White" parent="@style/TextBold20">
-        <item name="android:textColor">@color/white</item>
-    </style>
-
-    <style name="TextBold16BlueDark" parent="@style/TextBold16">
-        <item name="android:textColor">@color/blue_dark</item>
-    </style>
-
-    <style name="TextBold16GreenDark" parent="@style/TextBold16">
-        <item name="android:textColor">@color/green_dark</item>
     </style>
 
 </resources>

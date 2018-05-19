@@ -4,7 +4,7 @@
     <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/background_header" >
+        android:background="@color/background_header">
 
         <TextView
             android:id="@+id/header_main_fairphone_text"
@@ -75,7 +75,7 @@
             android:textColor="@color/grey"
             android:textSize="@dimen/header_small_text_size"
             android:visibility="gone" />
-        
+
         <ImageButton
             android:id="@+id/header_fairphone_info_button"
             android:layout_width="wrap_content"
@@ -84,8 +84,8 @@
             android:src="@drawable/button_info_states_blue"
             android:background="@color/transparent"
             android:visibility="gone"
-            android:contentDescription="@string/genericContentDescription"/>
-        
+            android:contentDescription="@string/genericContentDescription" />
+
         <ImageButton
             android:id="@+id/header_android_info_button"
             android:layout_width="wrap_content"
@@ -94,8 +94,8 @@
             android:src="@drawable/button_info_states_green"
             android:background="@color/transparent"
             android:visibility="gone"
-            android:contentDescription="@string/genericContentDescription"/>
-  
+            android:contentDescription="@string/genericContentDescription" />
+
     </FrameLayout>
 
 </merge>

@@ -1,6 +1,5 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <resources>
-    <string name="android">Android</string>
     <string name="a_different_os_from_the_current">ein anderes Betriebssystem als das aktuelle.</string>
     <string name="an_older_version_of_os">eine ältere Version von deinem aktuellen Betriebssytem.</string>
     <string name="config_file_download_link_error_message">Fehler beim runterladen von config file. Benutzter Link:</string>
@@ -34,14 +33,12 @@
     <string name="other_os_options">Betrete den fortgeschrittenen Modus</string>
     <string name="please_be_patient">Bitte gedulde dich noch ein wenig…</string>
     <string name="restart">Neustarten</string>
-    <string name="restart_your_phone_message">Neustarte dein Fairphone um das Update abzuschliessen.</string>
+    <string name="restart_your_phone_message">Neustarte dein Fairphone um das Update abzuschließen.</string>
     <string name="take_me_back">Bring mich zurück</string>
     <string name="update_is_available">Update ist verfügbar</string>
     <string name="update_version">Aktualisiere die Version</string>
     <string name="want_to_change_your_os">Bist du ein fortgeschrittener Nutzer?</string>
     <string name="warning">Warnung</string>
-    <string name="wifi_disabled">WLAN deaktiviert</string>
-    <string name="wifi_discaimer_message">Die Datei, die du herunterladen möchtest, ist zu groß für mobile Verbindungen. Bitte verbinde dich mit einem WLAN-Netzwerk und versuche es erneut.</string>
     <string name="your_are_about_to_install">Du bist dabei zu installieren</string>
     <string name="your_current_os_version">Dein aktuelles Betriebssystem</string>
     <string name="your_os_is_up_to_date">Dein Betriebssystem ist auf dem neusten Stand</string>
@@ -52,16 +49,14 @@
     <string name="enable_beta">Aktiviere Beta</string>
     <string name="beta_is_enabled">Beta ist aktiviert</string>
     <string name="beta_activation_failed">Akttivierung von Beta fehlgeschlagen</string>
-    <string name="failed_mkdirs_cache_message">Erstellung von Datenverzeichnissen auf Cache fehlgeschlagen</string>
     <string name="copy_to_cache_failed_message">Dateikopie auf Cache fehlgeschlagen</string>
     <string name="file_not_found_message">Datei nicht gefunden</string>
     <string name="reboot_failed">Fehler bei Neustart von Wiederherstellung</string>
-    <string name="wifi_discaimer_message_startup">Du musst dich mit einem WLAN-Netzwerk verbinden um nach Updates zu suchen oder um Software zu installieren.</string>
     <string name="got_it">Ich verstehe</string>
     <string name="connect_to_wifi">Stell eine Verbindung zum WLAN her</string>
-    <string name="charge_battery">Bitte lade die Batterie mindestens 40%% auf</string>
+    <string name="charge_battery">Bitte lade die Batterie mindestens 40\% auf</string>
     <string name="connect_to_internet">Stelle sicher, dass eine Internetverbindung besteht</string>
-    <string name="unprivileged_message">Diese App funktioniert ausschliesslich als System App</string>
+    <string name="unprivileged_message">Diese App funktioniert ausschließlich als System App</string>
     <string name="ok">OK</string>
     <string name="cancel">Abbrechen</string>
     <string name="settings">Einstellungen</string>

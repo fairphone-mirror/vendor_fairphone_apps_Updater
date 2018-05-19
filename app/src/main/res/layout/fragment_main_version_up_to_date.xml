@@ -1,4 +1,4 @@
-<merge xmlns:android="http://schemas.android.com/apk/res/android" >
+<merge xmlns:android="http://schemas.android.com/apk/res/android">
 
     <LinearLayout
         android:id="@+id/version_up_to_date_group"
@@ -9,7 +9,7 @@
         android:orientation="vertical"
         android:paddingLeft="@dimen/main_padding"
         android:paddingRight="@dimen/main_padding"
-        android:visibility="visible" >
+        android:visibility="visible">
 
         <TextView
             style="@style/TextRegular16BlueDark"

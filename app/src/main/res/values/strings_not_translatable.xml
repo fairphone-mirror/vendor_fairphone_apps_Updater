@@ -3,7 +3,6 @@
     <string name="app_name" translatable="false">Updater</string>
     <string name="app_full_name" translatable="false">Fairphone Updater</string>
     <string name="app_package" translatable="false">com.fairphone.updater</string>
-    <string name="fairphone" translatable="false">Fairphone</string>
     <string name="updater_service" translatable="false">Updater Service</string>
     <string name="android_os" translatable="false">Stock Android</string>
     <string name="beta_mode" translatable="false">beta mode</string>

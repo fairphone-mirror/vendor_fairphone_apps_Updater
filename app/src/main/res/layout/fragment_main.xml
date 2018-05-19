@@ -1,7 +1,7 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-              android:layout_width="match_parent"
-              android:layout_height="match_parent"
-              android:orientation="vertical">
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
 
     <LinearLayout
         android:id="@+id/dev_mode_url_container"
@@ -16,7 +16,8 @@
             android:layout_weight="5"
             android:layout_height="wrap_content"
             android:hint="@string/downloadUrl"
-            android:singleLine="true"/>
+            android:inputType="textUri"
+            android:singleLine="true" />
 
         <Button
             android:id="@+id/dev_mode_url_ok_button"
@@ -24,24 +25,19 @@
             android:layout_width="0dp"
             android:layout_weight="1"
             android:layout_height="match_parent"
-            android:text="@android:string/ok"/>
+            android:text="@android:string/ok" />
     </LinearLayout>
 
-    <RelativeLayout
+    <LinearLayout
+        android:id="@+id/current_version_group"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1" >
+        android:layout_weight="1"
+        android:gravity="center_horizontal"
+        android:orientation="vertical">
 
-        <LinearLayout
-            android:id="@+id/current_version_group"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:gravity="center_horizontal"
-            android:orientation="vertical" >
-
-            <include layout="@layout/fragment_main_version_up_to_date" />
-        </LinearLayout>
-    </RelativeLayout>
+        <include layout="@layout/fragment_main_version_up_to_date" />
+    </LinearLayout>
 
     <LinearLayout
         android:id="@+id/other_os_options_group"
@@ -51,7 +47,7 @@
         android:gravity="center_horizontal"
         android:orientation="vertical"
         android:paddingTop="@dimen/main_padding"
-        android:paddingBottom="@dimen/main_padding" >
+        android:paddingBottom="@dimen/main_padding">
 
         <TextView
             style="@style/TextRegular14GreyLight"
