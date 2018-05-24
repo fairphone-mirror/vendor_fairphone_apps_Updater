@@ -29,8 +29,6 @@
     <string name="want_to_change_your_os">É um utilizador avançado?</string>
     <string name="your_current_os_version">Versão actual do Sistema Operativo</string>
     <string name="your_os_is_up_to_date">O Sistema Operativo está actualizado</string>
-    <string name="fairphone_os_info">Este sistema operativo consiste numa adaptação do Android para o Fairphone com funcionalidades como o Peace of Mind, Edge Swipe e Your Apps Widget.\n\nRecomendamos a instalação do Android para o Fairphone no seu dispositivo para que tenha a melhor experiência.</string>
-    <string name="about">Sobre</string>
     <string name="title_activity_beta_enabler">Fairphone programa Beta</string>
     <string name="enable_beta">Activar programa Beta</string>
     <string name="beta_is_enabled">O programa Beta está activo</string>

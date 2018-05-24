@@ -73,7 +73,7 @@ public class MainFragment extends BaseFragment {
 
     private void updateHeader() {
         if (Version.IMAGE_TYPE_FAIRPHONE.equalsIgnoreCase(mDeviceVersion.getImageType())) {
-            mainActivity.updateHeader(HeaderType.MAIN_FAIRPHONE, "", false);
+            mainActivity.updateHeader(HeaderType.MAIN_FAIRPHONE, "");
         }
     }
 

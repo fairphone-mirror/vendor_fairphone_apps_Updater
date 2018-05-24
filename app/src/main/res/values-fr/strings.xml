@@ -29,8 +29,6 @@
     <string name="want_to_change_your_os">Êtes-vous un utilisateur avancé ?</string>
     <string name="your_current_os_version">Version actuelle de votre système d\'exploitation actuel</string>
     <string name="your_os_is_up_to_date">Votre système d\'exploitation est à jour</string>
-    <string name="fairphone_os_info">Ce système d\'exploitation Android pour Fairphone intègre une couche Fairphone comprenant les widgets Peace of Mind, Edge Swipe et Last Used/Most Used Apps.\n\nPour profiter pleinement de votre Fairphone, nous vous conseillons d\'installer Android pour Fairphone.</string>
-    <string name="about">environ</string>
     <string name="title_activity_beta_enabler">Programme bêta Fairphone</string>
     <string name="enable_beta">Activer le programme bêta</string>
     <string name="beta_is_enabled">Bêta activé</string>

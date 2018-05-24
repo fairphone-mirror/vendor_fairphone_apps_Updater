@@ -29,8 +29,6 @@
     <string name="want_to_change_your_os">Ben je een geavanceerde gebruiker?</string>
     <string name="your_current_os_version">Je huidige versie van het besturingssysteem</string>
     <string name="your_os_is_up_to_date">Je besturingssysteem is up-to-date</string>
-    <string name="fairphone_os_info">Dit Android voor Fairphone besturingssysteem heeft een extra laag van Fairphone zelf, met functies zoals de Geniet van de Rust widget, Edge Swipe en de Laatst gebruikte / Meest gebruikte Apps widget.\n\nWij raden aan Android for Fairphone op je apparaat te installeren voor de beste Fairphone beleving.</string>
-    <string name="about">over</string>
     <string name="title_activity_beta_enabler">Fairphone Beta programma</string>
     <string name="enable_beta">Activeer Beta</string>
     <string name="beta_is_enabled">Beta is geactiveerd</string>

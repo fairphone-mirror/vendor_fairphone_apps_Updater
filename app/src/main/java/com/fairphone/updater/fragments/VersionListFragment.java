@@ -59,7 +59,7 @@ public class VersionListFragment extends BaseFragment {
             case FAIRPHONE:
             default:
                 view = inflater.inflate(R.layout.fragment_other_os_options_fairphone_list, container, false);
-                mainActivity.updateHeader(HeaderType.FAIRPHONE, resources.getString(R.string.fairphone_os), true);
+                mainActivity.updateHeader(HeaderType.FAIRPHONE, resources.getString(R.string.fairphone_os));
 
                 mOlderVersionsGroup = view.findViewById(R.id.older_versions_group);
                 mVersionListContainer = (ViewGroup) view.findViewById(R.id.version_list_container);

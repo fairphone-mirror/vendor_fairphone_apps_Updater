@@ -29,8 +29,6 @@
     <string name="want_to_change_your_os">Bist du ein fortgeschrittener Nutzer?</string>
     <string name="your_current_os_version">Dein aktuelles Betriebssystem</string>
     <string name="your_os_is_up_to_date">Dein Betriebssystem ist auf dem neusten Stand</string>
-    <string name="fairphone_os_info">Dieses Fairphone Android Betriebssystem hat den besonderen Fairphone Touch mit Eigenschaften wie dem Geniess die Ruhe Widget, Edge Swipe und Zuletzt benutzt/Meist benutzt Widget.\n\nWir empfehlen das Fairphone Android Betriebssystem zu installieren für die beste Fairphone Erfahrung.</string>
-    <string name="about">über</string>
     <string name="title_activity_beta_enabler">Fairphone Beta Programm</string>
     <string name="enable_beta">Aktiviere Beta</string>
     <string name="beta_is_enabled">Beta ist aktiviert</string>

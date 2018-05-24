@@ -286,7 +286,7 @@ public class VersionDetailFragment extends BaseFragment {
         mDownloadManager = (DownloadManager) mainActivity.getSystemService(Context.DOWNLOAD_SERVICE);
 
         setHeaderAndVersionDetailsTitles();
-        mainActivity.updateHeader(mHeaderType, mHeaderText, false);
+        mainActivity.updateHeader(mHeaderType, mHeaderText);
         updateVersionName();
         updateReleaseNotesText();
         setupDownloadAndUpdateButton();

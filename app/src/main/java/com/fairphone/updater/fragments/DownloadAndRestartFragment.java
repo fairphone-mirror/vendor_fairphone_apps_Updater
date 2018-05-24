@@ -222,10 +222,10 @@ public class DownloadAndRestartFragment extends BaseFragment {
     private void updateHeader() {
         if (mSelectedVersion != null) {
             if (Version.IMAGE_TYPE_FAIRPHONE.equalsIgnoreCase(mSelectedVersion.getImageType())) {
-                mainActivity.updateHeader(HeaderType.MAIN_FAIRPHONE, "", false);
+                mainActivity.updateHeader(HeaderType.MAIN_FAIRPHONE, "");
             }
         } else {
-            mainActivity.updateHeader(HeaderType.MAIN_FAIRPHONE, "", false);
+            mainActivity.updateHeader(HeaderType.MAIN_FAIRPHONE, "");
         }
     }
 

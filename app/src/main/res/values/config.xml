@@ -24,6 +24,4 @@
 
     <string name="minimumBatteryLevel" translatable="false">0.4</string>
 
-    <string name="genericContentDescription" translatable="false">genericContentDescription</string>
-
 </resources>
