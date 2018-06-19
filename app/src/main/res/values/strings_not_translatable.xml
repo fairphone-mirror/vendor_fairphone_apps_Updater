@@ -5,4 +5,8 @@
     <string name="app_package" translatable="false">com.fairphone.updater</string>
     <string name="updater_service" translatable="false">Updater Service</string>
     <string name="beta_mode" translatable="false">beta mode</string>
+    <string name="fairphone_gms" translatable="false">Fairphone OS</string>
+    <string name="fairphone_open" translatable="false">Fairphone Open</string>
+    <string name="fairphone_sibon" translatable="false">Fairphone Sibon</string>
+    <string name="fairphone_internal" translatable="false">Fairphone Internal</string>
 </resources>

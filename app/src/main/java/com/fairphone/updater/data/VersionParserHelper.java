@@ -32,16 +32,17 @@ import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.util.Locale;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class VersionParserHelper {
 
     private static final String TAG = "VersionParserHelper";
 
-    private static final String CURRENT_VERSION_NUMBER = "fairphone.ota.version.number";
+    private static final String CURRENT_VERSION_ID = "ro.build.version.incremental";
     private static final String CURRENT_VERSION_NAME = "fairphone.ota.version.name";
-    private static final String CURRENT_VERSION_BUILD_NUMBER = "fairphone.ota.build_number";
+    private static final String CURRENT_VERSION_BUILD_NUMBER = "ro.build.id";
     private static final String CURRENT_VERSION_IMAGE_TYPE = "fairphone.ota.image_type";
-    private static final String CURRENT_VERSION_ID = "ro.build.version.incremental";                // for FP2
     private static final String CURRENT_VERSION_BASEBAND_VERSION = "gsm.version.baseband";
 
     private static Version sVersion;
@@ -55,31 +56,10 @@ public class VersionParserHelper {
                 knownFPDevice = knownFPDevice || device.equals(Build.BOARD);
             }
 
-            if (Build.BOARD.equalsIgnoreCase(context.getResources().getString(R.string.fp2_board))) {
-                // FP2
-                try {
-                    versionBuilder.setId(getSystemData(context, CURRENT_VERSION_ID, knownFPDevice));
-                } catch (NumberFormatException e) {
-                    String defaultVersionId = context.getResources().getString(R.string.defaultVersionId);
-                    Log.w(TAG, "Error parsing current version id. Defaulting to " + defaultVersionId + ": " + e.getLocalizedMessage());
-                    versionBuilder.setId(defaultVersionId);
-                }
-                versionBuilder.setName(versionBuilder.getCurrentImageType());
-                versionBuilder.setBuildNumber(versionBuilder.getBuildNumberFromId());
-                versionBuilder.setBasebandVersion(getSystemData(context, CURRENT_VERSION_BASEBAND_VERSION, knownFPDevice));
-            } else {
-                // FP1(U)
-                try {
-                    versionBuilder.setId(getSystemData(context, CURRENT_VERSION_NUMBER, knownFPDevice));
-                } catch (NumberFormatException e) {
-                    String defaultVersionNumber = context.getResources().getString(R.string.defaultVersionId);
-                    Log.w(TAG, "Error parsing current version number. Defaulting to " + defaultVersionNumber + ": " + e.getLocalizedMessage());
-                    versionBuilder.setId(defaultVersionNumber);
-                }
-                versionBuilder.setName(getSystemData(context, CURRENT_VERSION_NAME, knownFPDevice));
-                versionBuilder.setBuildNumber(getSystemData(context, CURRENT_VERSION_BUILD_NUMBER, knownFPDevice));
-            }
-
+            versionBuilder.setId(getSystemData(context, CURRENT_VERSION_ID, knownFPDevice));
+            versionBuilder.setName(getSystemData(context, CURRENT_VERSION_NAME, knownFPDevice));
+            versionBuilder.setBuildNumber(getSystemData(context, CURRENT_VERSION_BUILD_NUMBER, knownFPDevice));
+            versionBuilder.setBasebandVersion(getSystemData(context, CURRENT_VERSION_BASEBAND_VERSION, knownFPDevice));
             versionBuilder.setImageType(getSystemData(context, CURRENT_VERSION_IMAGE_TYPE, knownFPDevice));
 
             Version versionData = UpdaterData.getInstance().getVersion(versionBuilder.getImageType(), versionBuilder.getId());
@@ -91,22 +71,49 @@ public class VersionParserHelper {
     }
 
     private static String getSystemData(Context context, String property, boolean useDefaults) {
+        Resources resources = context.getResources();
         String result;
         switch (property) {
-            case CURRENT_VERSION_NUMBER:
-                result = Utils.getprop(CURRENT_VERSION_NUMBER, useDefaults ? String.valueOf(context.getResources().getString(R.string.defaultVersionId)) : "");
+            case CURRENT_VERSION_ID:
+                result = Utils.getprop(CURRENT_VERSION_ID, useDefaults ? context.getResources().getString(R.string.defaultVersionId) : "");
                 break;
-            case CURRENT_VERSION_NAME:
-                result = Utils.getprop(CURRENT_VERSION_NAME, useDefaults ? context.getResources().getString(R.string.defaultVersionName) : "");
+            case CURRENT_VERSION_NAME: {
+                String id = Utils.getprop(CURRENT_VERSION_ID, useDefaults ? context.getResources().getString(R.string.defaultVersionId) : "");
+                if (id.contains("gms")) {
+                    result = resources.getString(R.string.fairphone_gms);
+                } else if (id.contains("sibon")) {
+                    if (Build.VERSION.SDK_INT <= 23) {
+                        result = resources.getString(R.string.fairphone_open);
+                    } else {
+                        result = resources.getString(R.string.fairphone_sibon);
+                    }
+                } else if (id.contains("open")) {
+                    result = resources.getString(R.string.fairphone_open);
+                } else if (id.contains("AOSP+")) {
+                    result = resources.getString(R.string.fairphone_internal);
+                } else {
+                    // we do have a version but.. we don't know about it. return the full "number"
+                    result = id;
+                }
                 break;
+            }
             case CURRENT_VERSION_BUILD_NUMBER:
-                result = Utils.getprop(CURRENT_VERSION_BUILD_NUMBER, useDefaults ? context.getResources().getString(R.string.defaultBuildNumber) : "");
+                if (Build.VERSION.SDK_INT <= 23) {
+                    String id = Utils.getprop(CURRENT_VERSION_ID, useDefaults ? context.getResources().getString(R.string.defaultVersionId) : "");
+                    Pattern pattern = Pattern.compile(".*?(\\d+)(\\.)(\\d+)(\\.)(\\d+)", Pattern.CASE_INSENSITIVE | Pattern.DOTALL);    // is this pattern sufficient?
+                    Matcher matcher = pattern.matcher(id);                             // get version number from fingerprint
+                    if (matcher.find()) {
+                        result = matcher.group(1) + "." + matcher.group(3) + "." + matcher.group(5);
+                    } else {
+                        Log.d(TAG, String.format("Failed to determine version number from fingerprint: %s", id));
+                        result = ""; /* we don't know what version is here */
+                    }
+                } else {
+                    result = Utils.getprop(CURRENT_VERSION_BUILD_NUMBER, useDefaults ? context.getResources().getString(R.string.defaultBuildNumber) : "");
+                }
                 break;
             case CURRENT_VERSION_IMAGE_TYPE:
                 result = Utils.getprop(CURRENT_VERSION_IMAGE_TYPE, useDefaults ? context.getResources().getString(R.string.defaultImageType) : "");
-                break;
-            case CURRENT_VERSION_ID:
-                result = Utils.getprop(CURRENT_VERSION_ID, useDefaults ? "" : ""); // TODO: define default value for fingerprint
                 break;
             case CURRENT_VERSION_BASEBAND_VERSION:
                 result = Utils.getprop(CURRENT_VERSION_BASEBAND_VERSION, useDefaults ? "" : ""); // TODO: define default value for baseband version
