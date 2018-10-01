@@ -1,4 +1,5 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/blue"
@@ -13,14 +14,16 @@
         style="@style/TextRegular16White"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/main_small_text_margin_top" />
+        android:layout_marginTop="@dimen/main_small_text_margin_top"
+        tools:text="@string/update_is_available" />
 
     <TextView
         android:id="@+id/version_details_name_text"
         style="@style/TextLight24White"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:gravity="center_horizontal" />
+        android:gravity="center_horizontal"
+        tools:text="@string/tools_version_next" />
 
     <ScrollView
         android:layout_width="match_parent"
@@ -35,7 +38,9 @@
             style="@style/TextRegular14White"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:gravity="center_horizontal" />
+            android:gravity="center_horizontal"
+            android:textColorLink="@color/white"
+            tools:text="@string/tools_release_notes" />
     </ScrollView>
 
     <Button
@@ -43,6 +48,7 @@
         style="@style/ButtonWhiteBlue"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/main_padding" />
+        android:layout_marginTop="@dimen/main_padding"
+        tools:text="@string/install_update" />
 
 </LinearLayout>

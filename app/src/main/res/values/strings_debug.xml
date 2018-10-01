@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Tools -->
+    <string name="tools_version_current" translatable="false">Fairphone OS 18.04.1</string>
+    <string name="tools_version_next" translatable="false">Fairphone OS 18.09.2</string>
+    <string name="tools_release_notes" translatable="false"><Data><![CDATA[ This software update will improve the security and stability of your Fairphone 2. For the full release notes, check https://fairphone.com/release-notes ]]> </Data></string>
+</resources>

@@ -20,10 +20,18 @@ import android.app.DownloadManager;
 import android.app.DownloadManager.Request;
 import android.content.Context;
 import android.content.DialogInterface;
+import android.content.Intent;
 import android.content.res.Resources;
 import android.net.Uri;
 import android.os.Bundle;
+import android.support.annotation.Nullable;
 import android.support.v7.app.AlertDialog;
+import android.text.Html;
+import android.text.SpannableStringBuilder;
+import android.text.Spanned;
+import android.text.method.LinkMovementMethod;
+import android.text.style.ClickableSpan;
+import android.text.style.URLSpan;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -33,10 +41,10 @@ import android.widget.Button;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import com.fairphone.updater.R;
 import com.fairphone.updater.UpdaterActivity;
 import com.fairphone.updater.UpdaterActivity.HeaderType;
 import com.fairphone.updater.UpdaterActivity.UpdaterState;
-import com.fairphone.updater.R;
 import com.fairphone.updater.data.Version;
 import com.fairphone.updater.tools.Utils;
 
@@ -67,17 +75,16 @@ public class VersionDetailFragment extends BaseFragment {
         super();
     }
 
+    @Nullable
     @Override
-    public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
-        // Inflate the layout for this fragment
-        View view = inflater.inflate(R.layout.fragment_version_detail_fairphone, container, false);
-
-        setupLayout(view);
-
-        return view;
+    public View onCreateView(LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
+        return inflater.inflate(R.layout.fragment_version_detail_fairphone, container, false);
     }
 
-    private void setupLayout(View view) {
+    @Override
+    public void onViewCreated(View view, @Nullable Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
+
         mVersion_details_title_text = (TextView) view.findViewById(R.id.version_details_title_text);
         mVersion_details_name_text = (TextView) view.findViewById(R.id.version_details_name_text);
 
@@ -143,9 +150,33 @@ public class VersionDetailFragment extends BaseFragment {
     }
 
     private void updateReleaseNotesText() {
-        if (mSelectedVersion != null) {
-            mVersion_release_notes_text.setText(mSelectedVersion.getReleaseNotes(Locale.getDefault().getLanguage()));
+        if (mSelectedVersion != null && mVersion_release_notes_text != null) {
+            Spanned styledText = Html.fromHtml(mSelectedVersion.getReleaseNotes(Locale.getDefault().getLanguage()));
+
+            SpannableStringBuilder strBuilder = new SpannableStringBuilder(styledText);
+            URLSpan[] urls = strBuilder.getSpans(0, styledText.length(), URLSpan.class);
+            for(URLSpan span : urls) {
+                initClickableLink(strBuilder, span);
+            }
+
+            mVersion_release_notes_text.setText(strBuilder);
+            mVersion_release_notes_text.setMovementMethod(LinkMovementMethod.getInstance());
         }
+    }
+
+    private void initClickableLink(SpannableStringBuilder strBuilder, final URLSpan span)
+    {
+        int start = strBuilder.getSpanStart(span);
+        int end = strBuilder.getSpanEnd(span);
+        int flags = strBuilder.getSpanFlags(span);
+        ClickableSpan clickable = new ClickableSpan() {
+            public void onClick(View view) {
+                Intent browserIntent = new Intent(Intent.ACTION_VIEW, Uri.parse(span.getURL()));
+                startActivity(browserIntent);
+            }
+        };
+        strBuilder.setSpan(clickable, start, end, flags);
+        strBuilder.removeSpan(span);
     }
 
     private void updateVersionName() {
