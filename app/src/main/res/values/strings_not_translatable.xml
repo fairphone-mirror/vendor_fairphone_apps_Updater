@@ -7,6 +7,5 @@
     <string name="beta_mode" translatable="false">beta mode</string>
     <string name="fairphone_gms" translatable="false">Fairphone OS</string>
     <string name="fairphone_open" translatable="false">Fairphone Open</string>
-    <string name="fairphone_sibon" translatable="false">Fairphone Sibon</string>
     <string name="fairphone_internal" translatable="false">Fairphone Internal</string>
 </resources>

@@ -82,12 +82,7 @@ public class VersionParserHelper {
                 if (id.contains("gms")) {
                     result = resources.getString(R.string.fairphone_gms);
                 } else if (id.contains("sibon")) {
-                    if (Build.VERSION.SDK_INT <= 23) {
-                        result = resources.getString(R.string.fairphone_open);
-                    } else {
-                        result = resources.getString(R.string.fairphone_sibon);
-                    }
-                } else if (id.contains("open")) {
+                    // Open is the public name for Sibon
                     result = resources.getString(R.string.fairphone_open);
                 } else if (id.contains("AOSP+")) {
                     result = resources.getString(R.string.fairphone_internal);
