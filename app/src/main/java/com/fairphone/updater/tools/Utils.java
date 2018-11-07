@@ -86,16 +86,10 @@ public class Utils {
     private static long getPartitionSizeInBytes(File path) {
         android.os.StatFs stat = new android.os.StatFs(path.getPath());
         long blockSize, blockCount;
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN_MR2) {
-            blockSize = stat.getBlockSizeLong();
-            blockCount = stat.getBlockCountLong();
-        } else {
-            // deprectation warnings disabled due to the need to support SDK 17 (FP1)
-            //noinspection deprecation
-            blockSize = stat.getBlockSize();
-            //noinspection deprecation
-            blockCount = stat.getBlockCount();
-        }
+
+        blockSize = stat.getBlockSizeLong();
+        blockCount = stat.getBlockCountLong();
+
         return blockCount * blockSize;
     }
 
@@ -103,16 +97,10 @@ public class Utils {
         android.os.StatFs stat = new android.os.StatFs(path.getPath());
 
         long blockSize, blockCount;
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN_MR2) {
-            blockSize = stat.getBlockSizeLong();
-            blockCount = stat.getAvailableBlocksLong();
-        } else {
-            // deprectation warnings disabled due to the need to support SDK 17 (FP1)
-            //noinspection deprecation
-            blockSize = stat.getBlockSize();
-            //noinspection deprecation
-            blockCount = stat.getAvailableBlocks();
-        }
+
+        blockSize = stat.getBlockSizeLong();
+        blockCount = stat.getAvailableBlocksLong();
+
         return blockCount * blockSize;
     }
 
