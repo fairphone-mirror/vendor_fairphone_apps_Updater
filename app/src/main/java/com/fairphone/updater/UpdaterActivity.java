@@ -256,7 +256,7 @@ public class UpdaterActivity extends AppCompatActivity {
 
     private void setupHeader() {
         if (BETA_MODE_ENABLED) {
-            String input = "<br /><small><font color=" + getResources().getColor(R.color.design_pink) + ">" + getResources().getString(R.string.beta_mode) + "</font></small>";
+            String input = "<br /><small><font color=" + getColor(R.color.design_pink) + ">" + getString(R.string.beta_mode) + "</font></small>";
             headerMainFairphoneText.append(Html.fromHtml(input));
         }
     }
