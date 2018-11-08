@@ -36,6 +36,7 @@
     <string name="copy_to_cache_failed_message">Échec de copie du fichier sur /cache</string>
     <string name="file_not_found_message">Fichier introuvable</string>
     <string name="reboot_failed">Erreur du redémarrage en mode restauration</string>
+    <string name="disable_storage_encryption_lock">La mise à jour Android 7 ne peut être installée sur les appareils chiffrés avec démarrage sécurisé activé. Veuillez tout d\'abord désactiver le démarrage sécurisé : allez aux paramètres de sécurité et entrez à nouveau le verrouillage actuel de votre écran, mais laissez le démarrage sécurisé inactif. Vous pouvez réactiver cette fonctionnalité après avoir installé la mise à jour. Pour plus de détails, reférez vous à la liste des changements.</string>
     <string name="got_it">OK</string>
     <string name="connect_to_wifi">Merci de vous connecter à un réseau Wi-Fi</string>
     <string name="charge_battery">Chargez votre batterie à au moins 40\%</string>
@@ -47,4 +48,5 @@
     <string name="dialog_missing_permission">Autorisation requise</string>
     <string name="grant_permission_in_settings">Veuillez vérifier les paramètres relatifs aux autorisations.</string>
     <string name="read_external_storage_permissions_rationale">L\'autorisation d\'accès au stockage est nécessaire pour installer la mise à jour.</string>
+    <string name="security_settings">Paramètres de sécurité</string>
 </resources>

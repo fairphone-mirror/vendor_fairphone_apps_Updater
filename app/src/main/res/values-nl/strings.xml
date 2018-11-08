@@ -36,6 +36,7 @@
     <string name="copy_to_cache_failed_message">Fout bij kopiëren bestand naar /cache</string>
     <string name="file_not_found_message">Bestand niet gevonden</string>
     <string name="reboot_failed">Fout bij herstarten van recovery</string>
+    <string name="disable_storage_encryption_lock">Wanneer veilig opstarten ingeschakeld is, kan de Android 7-upgrade niet op gecodeerde apparaten geïnstalleerd worden. Schakel eerst veilig opstarten uit: ga naar de beveiligingsinstellingen en voer je huidige schermvergrendeling opnieuw in, maar laat het veilig opstarten uitgeschakeld. Je moet dit ongedaan maken na het installeren van de update. Raadpleeg de release-notes voor meer informatie.</string>
     <string name="got_it">Ik snap het</string>
     <string name="connect_to_wifi">Maak verbinding met een Wi-Fi netwerk</string>
     <string name="charge_battery">Zorg ervoor dat je batterij minstens 40\% opgeladen is</string>
@@ -47,4 +48,5 @@
     <string name="dialog_missing_permission">App-machtiging nodig</string>
     <string name="grant_permission_in_settings">Gelieve de machtiging toestaan in de app instellingen.</string>
     <string name="read_external_storage_permissions_rationale">De opslagruimte machtiging dient te worden toegestaan om de update te installeren.</string>
+    <string name="security_settings">Beveiligingsinstellingen</string>
 </resources>

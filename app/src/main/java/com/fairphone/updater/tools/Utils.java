@@ -15,6 +15,7 @@
  */
 package com.fairphone.updater.tools;
 
+import android.app.admin.DevicePolicyManager;
 import android.app.AlarmManager;
 import android.app.DownloadManager;
 import android.app.PendingIntent;
@@ -32,7 +33,6 @@ import android.os.BatteryManager;
 import android.os.Build;
 import android.os.Environment;
 import android.support.v7.app.AppCompatActivity;
-import android.text.TextUtils;
 import android.util.Log;
 
 import com.fairphone.updater.UpdaterActivity;
@@ -42,10 +42,12 @@ import com.fairphone.updater.data.DownloadableItem;
 import com.fairphone.updater.data.Version;
 import com.fairphone.updater.data.VersionParserHelper;
 
+import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
+import java.io.FileReader;
 import java.io.IOException;
 import java.io.InputStream;
 import java.math.BigInteger;
@@ -392,6 +394,57 @@ public class Utils {
         if (batteryPct >= Float.parseFloat(context.getResources().getString(R.string.minimumBatteryLevel))) {
             return true;
         }
+        return false;
+    }
+
+    public static boolean hasMicronDDRChipset() {
+        try {
+            BufferedReader reader = new BufferedReader(new FileReader("/proc/sys/dev/ddr/vendor"));
+            final String ddrChipsetVendor = reader.readLine().trim();
+            Log.d(TAG, "Detected DDR chipset vendor:" + ddrChipsetVendor);
+            if (ddrChipsetVendor.equals("Micron")) {
+                return true;
+            }
+        } catch (Exception e) {
+            // The file does not exist on earlier Android 6 builds. Safely ignore any exceptions.
+            Log.w(TAG, "DDR chipset vendor file could not be read.");
+        }
+
+        return false;
+    }
+
+    /**
+     * Check if we are potentially affected by a L-M-N upgrade issue related to encryption.
+     *
+     * If all of the following requirements are met, updates from M to N are currently broken:
+     *  * The phone was originally on Android 5.
+     *  * Storage is encrypted.
+     *  * A PIN, password or pattern is set and used also while booting ("secure boot-up")
+     *
+     * We don't have a proper way to check if the phone was originally on Android 5. However, we can
+     * safely exclude any devices with Micron (vs. the previous Samsung) chipset, as they were never
+     * shipped with Android 5, and our Android 5 versions would miss required patches for them.
+     */
+    public static boolean hasLMNStorageEncryptionIssue(Context context) {
+        // The issue occurs only when upgrading from M to N.
+        // We only provide an upgrade path from the latest M version: 18.04.1
+        if (!VersionParserHelper.getDeviceVersion(context).getBuildNumber().equals("18.04.1")) {
+            return false;
+        }
+
+        // Are we on the new Micron DDR chipset? The issue can't occur then.
+        if (hasMicronDDRChipset()) {
+            return false;
+        }
+
+        DevicePolicyManager devicePolicyManager = context.getSystemService(DevicePolicyManager.class);
+        final int status = devicePolicyManager.getStorageEncryptionStatus();
+        switch (status) {
+            case DevicePolicyManager.ENCRYPTION_STATUS_ACTIVE:
+            case DevicePolicyManager.ENCRYPTION_STATUS_ACTIVE_PER_USER:
+                return true;
+        }
+
         return false;
     }
 

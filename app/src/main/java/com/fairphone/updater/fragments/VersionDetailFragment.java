@@ -24,6 +24,7 @@ import android.content.Intent;
 import android.content.res.Resources;
 import android.net.Uri;
 import android.os.Bundle;
+import android.provider.Settings;
 import android.support.annotation.Nullable;
 import android.support.v7.app.AlertDialog;
 import android.text.Html;
@@ -100,37 +101,58 @@ public class VersionDetailFragment extends BaseFragment {
 
             @Override
             public void onClick(View v) {
-                boolean isWifiEnabled = Utils.isWiFiEnabled(mainActivity);
-                boolean isBatteryLevelOk = Utils.isBatteryLevelOk(mainActivity);
+                final boolean isWifiEnabled = Utils.isWiFiEnabled(mainActivity);
+                final boolean isBatteryLevelOk = Utils.isBatteryLevelOk(mainActivity);
+                final boolean hasLMNStorageEncryptionIssue = Utils.hasLMNStorageEncryptionIssue(mainActivity);
 
-                if (isWifiEnabled && isBatteryLevelOk) {
+                if (isWifiEnabled && isBatteryLevelOk && !hasLMNStorageEncryptionIssue) {
                     startDownload();
-                } else {
-                    if (!isWifiEnabled) {
-                        AlertDialog.Builder wifiDialog = new AlertDialog.Builder(mainActivity);
-                        wifiDialog.setIcon(R.drawable.ic_signal_wifi_4_bar_fpblue_24dp);
-                        wifiDialog.setTitle(R.string.connect_to_wifi);
-                        wifiDialog.setPositiveButton(R.string.got_it, new DialogInterface.OnClickListener() {
-                            public void onClick(DialogInterface dialog, int id) {
-                                // do nothing, since the state is still the same
-                            }
-                        });
-                        wifiDialog.create();
-                        wifiDialog.show();
-                    }
+                    return;
+                }
 
-                    if (!isBatteryLevelOk) {
-                        AlertDialog.Builder batteryDialog = new AlertDialog.Builder(mainActivity);
-                        batteryDialog.setIcon(R.drawable.ic_battery_std_fpblue_24dp);
-                        batteryDialog.setTitle(R.string.charge_battery);
-                        batteryDialog.setPositiveButton(R.string.got_it, new DialogInterface.OnClickListener() {
-                            public void onClick(DialogInterface dialog, int id) {
-                                // do nothing, since the state is still the same
-                            }
-                        });
-                        batteryDialog.create();
-                        batteryDialog.show();
-                    }
+                if (!isWifiEnabled) {
+                    AlertDialog.Builder wifiDialog = new AlertDialog.Builder(mainActivity);
+                    wifiDialog.setIcon(R.drawable.ic_signal_wifi_4_bar_fpblue_24dp);
+                    wifiDialog.setTitle(R.string.connect_to_wifi);
+                    wifiDialog.setPositiveButton(R.string.got_it, new DialogInterface.OnClickListener() {
+                        public void onClick(DialogInterface dialog, int id) {
+                            // do nothing, since the state is still the same
+                        }
+                    });
+                    wifiDialog.create();
+                    wifiDialog.show();
+                }
+
+                if (!isBatteryLevelOk) {
+                    AlertDialog.Builder batteryDialog = new AlertDialog.Builder(mainActivity);
+                    batteryDialog.setIcon(R.drawable.ic_battery_std_fpblue_24dp);
+                    batteryDialog.setTitle(R.string.charge_battery);
+                    batteryDialog.setPositiveButton(R.string.got_it, new DialogInterface.OnClickListener() {
+                        public void onClick(DialogInterface dialog, int id) {
+                            // do nothing, since the state is still the same
+                        }
+                    });
+                    batteryDialog.create();
+                    batteryDialog.show();
+                }
+
+                if (hasLMNStorageEncryptionIssue) {
+                    AlertDialog.Builder storageDialog = new AlertDialog.Builder(mainActivity);
+                    storageDialog.setMessage(R.string.disable_storage_encryption_lock);
+                    storageDialog.setPositiveButton(R.string.security_settings, new DialogInterface.OnClickListener() {
+                        public void onClick(DialogInterface dialog, int id) {
+                            Intent intent = new Intent();
+                            intent.setAction(Settings.ACTION_SECURITY_SETTINGS);
+                            startActivity(intent);
+                        }
+                    });
+                    storageDialog.setNegativeButton(R.string.cancel, new DialogInterface.OnClickListener() {
+                        public void onClick(DialogInterface dialog, int id) {
+                            // do nothing, since the state is still the same
+                        }
+                    });
+                    storageDialog.create();
+                    storageDialog.show();
                 }
             }
         });
