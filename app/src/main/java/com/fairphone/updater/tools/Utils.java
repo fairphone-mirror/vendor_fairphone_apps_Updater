@@ -382,7 +382,10 @@ public class Utils {
 
         ConnectivityManager manager = (ConnectivityManager) context.getSystemService(Context.CONNECTIVITY_SERVICE);
 
-        return manager.getNetworkInfo(ConnectivityManager.TYPE_WIFI).isConnectedOrConnecting();
+        NetworkInfo network = manager.getActiveNetworkInfo();
+        return network != null &&
+                network.getType() == ConnectivityManager.TYPE_WIFI &&
+                network.isConnectedOrConnecting();
     }
 
     public static boolean isBatteryLevelOk(Context context) {
