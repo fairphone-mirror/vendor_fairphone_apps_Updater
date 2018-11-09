@@ -122,9 +122,11 @@ public class VersionParserHelper {
         Resources resources = context.getResources();
         FileInputStream fis = null;
         try {
-            fis = context.openFileInput(resources.getString(R.string.configFilename) + resources.getString(R.string.config_xml));
+            String configPath = resources.getString(R.string.configFilename) +
+                resources.getString(R.string.config_xml);
+            fis = context.openFileInput(configPath);
         } catch (FileNotFoundException e) {
-            Log.e(TAG, "Exception while getting FileInputStream", e);
+            Log.w(TAG, "Could not open updater information");
         }
 
         if (fis != null) {
