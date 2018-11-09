@@ -39,7 +39,7 @@ public class BetaEnablerActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        if (Utils.isDeviceUnsupported(this)) {
+        if (!Utils.isDeviceSupported(this)) {
             Log.d(TAG, "Device not supported.");
             Toast.makeText(this, R.string.device_not_supported_message, Toast.LENGTH_LONG).show();
             finish();

@@ -262,9 +262,14 @@ public class Utils {
         return title;
     }
 
-    public static boolean isDeviceUnsupported(Context context) {
-        Version deviceVersion = VersionParserHelper.getDeviceVersion(context);
-        return deviceVersion == null || TextUtils.isEmpty(deviceVersion.getName());
+    public static boolean isDeviceSupported(Context context) {
+        String[] supportedDevices = context.getResources().getStringArray(R.array.known_boards);
+        for (String device : supportedDevices) {
+            if (device.equals(Build.BOARD)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private static Map<String, String> buildProps;

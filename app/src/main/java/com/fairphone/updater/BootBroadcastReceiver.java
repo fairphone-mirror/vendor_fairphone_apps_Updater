@@ -47,7 +47,7 @@ public class BootBroadcastReceiver extends BroadcastReceiver {
         editor.remove(UpdaterService.LAST_CONFIG_DOWNLOAD_IN_MS);
         editor.commit();
 
-        if (Utils.isDeviceUnsupported(context)) {
+        if (!Utils.isDeviceSupported(context)) {
             Log.d(TAG, "Device not supported.");
             return;
         }

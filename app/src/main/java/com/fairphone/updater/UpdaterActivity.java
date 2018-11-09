@@ -142,7 +142,7 @@ public class UpdaterActivity extends AppCompatActivity {
         // get system data
         mDeviceVersion = VersionParserHelper.getDeviceVersion(this);
 
-        if (Utils.isDeviceUnsupported(this)) {
+        if (!Utils.isDeviceSupported(this)) {
             Log.d(TAG, "Device not supported.");
             Toast.makeText(this, R.string.device_not_supported_message, Toast.LENGTH_LONG).show();
             finish();

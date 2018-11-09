@@ -13,8 +13,13 @@
     <string name="defaultImageType" translatable="false">fairphone</string>
     <bool name="defaultBetaStatus" translatable="false">false</bool>
 
-    <!-- Device Model without spaces separated by semicolon. Ex: FP1;FP1U;FP2 -->
-    <string name="known_boards" translatable="false">FP1;FP1U;FP2;fp2</string>
+    <!-- Supported Device Models by board name -->
+    <string-array name="known_boards" translatable="false">
+        <item>FP1</item>
+        <item>FP1U</item>
+        <item>FP2</item>
+        <item>fp2</item>
+    </string-array>
 
     <string name="FP1Model" translatable="false">FP1</string>
     <string name="recoveryCachePath" translatable="false">/cache/</string>

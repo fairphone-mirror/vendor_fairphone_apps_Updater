@@ -50,12 +50,7 @@ public class VersionParserHelper {
     public static Version getDeviceVersion(Context context) {
         if (sVersion == null) {
             Version versionBuilder = new Version();
-            String[] supportedDevices = context.getResources().getString(R.string.known_boards).split(";");
-            boolean knownFPDevice = false;
-            for (String device : supportedDevices) {
-                knownFPDevice = knownFPDevice || device.equals(Build.BOARD);
-            }
-
+            boolean knownFPDevice = Utils.isDeviceSupported(context);
             versionBuilder.setId(getSystemData(context, CURRENT_VERSION_ID, knownFPDevice));
             versionBuilder.setName(getSystemData(context, CURRENT_VERSION_NAME, knownFPDevice));
             versionBuilder.setBuildNumber(getSystemData(context, CURRENT_VERSION_BUILD_NUMBER, knownFPDevice));

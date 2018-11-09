@@ -96,7 +96,7 @@ public class UpdaterService extends Service {
         // remove the logs
         clearDataLogs();
 
-        if (Utils.isDeviceUnsupported(getApplicationContext()) || !PrivilegeChecker.isPrivilegedApp()) {
+        if (!Utils.isDeviceSupported(getApplicationContext()) || !PrivilegeChecker.isPrivilegedApp()) {
             stopSelf();
             return START_NOT_STICKY;
         }
