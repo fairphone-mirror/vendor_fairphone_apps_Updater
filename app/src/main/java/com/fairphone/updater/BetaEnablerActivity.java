@@ -17,18 +17,41 @@ package com.fairphone.updater;
 
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.os.Bundle;
 import android.os.Handler;
 import android.support.v7.app.AppCompatActivity;
+import android.util.Log;
 import android.view.View;
 import android.view.View.OnClickListener;
 import android.widget.Button;
 import android.widget.Toast;
 
+import com.fairphone.updater.tools.PrivilegeChecker;
 import com.fairphone.updater.tools.Utils;
 
 public class BetaEnablerActivity extends AppCompatActivity {
 
+    private static final String TAG = BetaEnablerActivity.class.getSimpleName();
+
     public static final String BETA_ENABLED = "1";
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+
+        if (Utils.isDeviceUnsupported(this)) {
+            Log.d(TAG, "Device not supported.");
+            Toast.makeText(this, R.string.device_not_supported_message, Toast.LENGTH_LONG).show();
+            finish();
+            return;
+        }
+
+        if (!PrivilegeChecker.isPrivilegedApp()) {
+            Log.d(TAG, "App needs to be a privileged system app.");
+            Toast.makeText(this, R.string.unprivileged_message, Toast.LENGTH_LONG).show();
+            finish();
+        }
+    }
 
     @Override
     protected void onResume() {

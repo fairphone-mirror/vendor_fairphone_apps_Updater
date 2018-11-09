@@ -21,12 +21,17 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.util.Log;
 
+import com.fairphone.updater.tools.PrivilegeChecker;
 import com.fairphone.updater.tools.Utils;
 
 import java.util.Calendar;
 
 public class BootBroadcastReceiver extends BroadcastReceiver {
+
+    private static final String TAG = BootBroadcastReceiver.class.getSimpleName();
+
     private static final int SERVICE_START_DELAY = 30;
     private final static long NOTIFICATION_INTERVAL_MILLIS = 1000 * Utils.SECONDS_IN_MINUTE * Utils.MINUTES_IN_HOUR * 8;
 
@@ -41,6 +46,16 @@ public class BootBroadcastReceiver extends BroadcastReceiver {
         editor.putString(UpdaterActivity.PREFERENCE_SELECTED_VERSION_TYPE, "");
         editor.remove(UpdaterService.LAST_CONFIG_DOWNLOAD_IN_MS);
         editor.commit();
+
+        if (Utils.isDeviceUnsupported(context)) {
+            Log.d(TAG, "Device not supported.");
+            return;
+        }
+
+        if (!PrivilegeChecker.isPrivilegedApp()) {
+            Log.d(TAG, "App needs to be a privileged system app.");
+            return;
+        }
 
         AlarmManager service = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
         Intent i = new Intent(context, UpdaterService.class);

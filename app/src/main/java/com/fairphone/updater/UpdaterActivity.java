@@ -142,9 +142,19 @@ public class UpdaterActivity extends AppCompatActivity {
         // get system data
         mDeviceVersion = VersionParserHelper.getDeviceVersion(this);
 
-        isDeviceSupported();
+        if (Utils.isDeviceUnsupported(this)) {
+            Log.d(TAG, "Device not supported.");
+            Toast.makeText(this, R.string.device_not_supported_message, Toast.LENGTH_LONG).show();
+            finish();
+            return;
+        }
 
-        isPriviligedApp();
+        if (!PrivilegeChecker.isPrivilegedApp()) {
+            Log.d(TAG, "App needs to be a privileged system app.");
+            Toast.makeText(this, R.string.unprivileged_message, Toast.LENGTH_LONG).show();
+            finish();
+            return;
+        }
 
         setupBetaStatus();
 
@@ -174,20 +184,6 @@ public class UpdaterActivity extends AppCompatActivity {
 
     void setupBetaStatus() {
         BETA_MODE_ENABLED = mSharedPreferences.getBoolean(PREFERENCE_BETA_MODE, getResources().getBoolean(R.bool.defaultBetaStatus));
-    }
-
-    private void isDeviceSupported() {
-        if (Utils.isDeviceUnsupported(this)) {
-            Toast.makeText(this, R.string.device_not_supported_message, Toast.LENGTH_LONG).show();
-            finish();
-        }
-    }
-
-    private void isPriviligedApp() {
-        if (!PrivilegeChecker.isPrivilegedApp()) {
-            Toast.makeText(this, R.string.unprivileged_message, Toast.LENGTH_LONG).show();
-            finish();
-        }
     }
 
     void getSelectedVersionFromSharedPreferences() {
