@@ -5,6 +5,7 @@
             <version number="fp2-sibon-16.05.0">
                 <name>Fairphone Open Source OS</name>
                 <build_number>16.05.0</build_number>
+                <android_version>5.1</android_version>
                 <release_notes>
                 </release_notes>
                 <md5sum>ad533205938163686aaed40a75073fcd</md5sum>
@@ -13,6 +14,7 @@
             <version number="r4275.1_FP2_gms54_1.3.6">
                 <name>Fairphone OS</name>
                 <build_number>1.3.6</build_number>
+                <android_version>5.1</android_version>
                 <release_notes>Installing this Fairphone OS version will bring you back to the default Fairphone software that includes Google Services.
 
                     Important: All of your data will be erased, so make sure you’ve backed up any important data beforehand.

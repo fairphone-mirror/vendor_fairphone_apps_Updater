@@ -127,6 +127,8 @@ public class XmlParser {
                 version.setName(readName(parser));
             } else if (tagName.equals("build_number")) {
                 version.setBuildNumber(readBuildNumber(parser));
+            } else if (tagName.equals("android_version")) {
+                version.setAndroidVersion(readAndroidVersion(parser));
             } else if (tagName.equals("release_notes")) {
                 version.setReleaseNotes(Version.DEFAULT_NOTES_LANG, readReleaseNotes(parser));
             } else if (tagName.equals("release_notes" + "_" + Locale.getDefault().getLanguage())) {
@@ -196,6 +198,13 @@ public class XmlParser {
         String buildNumber = readText(parser);
         parser.require(XmlPullParser.END_TAG, ns, "build_number");
         return buildNumber;
+    }
+
+    private String readAndroidVersion(XmlPullParser parser) throws IOException, XmlPullParserException {
+        parser.require(XmlPullParser.START_TAG, ns, "android_version");
+        String androidVersion = readText(parser);
+        parser.require(XmlPullParser.END_TAG, ns, "android_version");
+        return androidVersion;
     }
 
     private String readReleaseNotes(XmlPullParser parser) throws IOException, XmlPullParserException {

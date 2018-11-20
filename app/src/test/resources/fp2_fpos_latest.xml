@@ -5,6 +5,7 @@
             <version number="r4275.1_FP2_gms56_1.4.2">
                 <name>Fairphone OS</name>
                 <build_number>1.4.2</build_number>
+                <android_version>5.1</android_version>
                 <release_notes>Before starting the update installation, make sure you're connected to a Wi-Fi network and your battery is charged to at least 80%
 
                     For the full release notes, check

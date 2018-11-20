@@ -42,6 +42,7 @@ public class VersionParserHelper {
     private static final String CURRENT_VERSION_ID = "ro.build.version.incremental";
     private static final String CURRENT_VERSION_NAME = "fairphone.ota.version.name";
     private static final String CURRENT_VERSION_BUILD_NUMBER = "ro.build.id";
+    private static final String CURRENT_VERSION_ANDROID_VERSION = "ro.build.version.release";
     private static final String CURRENT_VERSION_IMAGE_TYPE = "fairphone.ota.image_type";
     private static final String CURRENT_VERSION_BASEBAND_VERSION = "gsm.version.baseband";
 
@@ -54,6 +55,7 @@ public class VersionParserHelper {
             versionBuilder.setId(getSystemData(context, CURRENT_VERSION_ID, knownFPDevice));
             versionBuilder.setName(getSystemData(context, CURRENT_VERSION_NAME, knownFPDevice));
             versionBuilder.setBuildNumber(getSystemData(context, CURRENT_VERSION_BUILD_NUMBER, knownFPDevice));
+            versionBuilder.setAndroidVersion(getSystemData(context, CURRENT_VERSION_ANDROID_VERSION, knownFPDevice));
             versionBuilder.setBasebandVersion(getSystemData(context, CURRENT_VERSION_BASEBAND_VERSION, knownFPDevice));
             versionBuilder.setImageType(getSystemData(context, CURRENT_VERSION_IMAGE_TYPE, knownFPDevice));
 
@@ -101,6 +103,9 @@ public class VersionParserHelper {
                 } else {
                     result = Utils.getprop(CURRENT_VERSION_BUILD_NUMBER, useDefaults ? context.getResources().getString(R.string.defaultBuildNumber) : "");
                 }
+                break;
+            case CURRENT_VERSION_ANDROID_VERSION:
+                result = Utils.getprop(CURRENT_VERSION_ANDROID_VERSION, useDefaults ? context.getResources().getString(R.string.defaultAndroidVersionNumber) : "");
                 break;
             case CURRENT_VERSION_IMAGE_TYPE:
                 result = Utils.getprop(CURRENT_VERSION_IMAGE_TYPE, useDefaults ? context.getResources().getString(R.string.defaultImageType) : "");

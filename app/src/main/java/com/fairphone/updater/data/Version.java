@@ -17,10 +17,6 @@
 package com.fairphone.updater.data;
 
 import android.support.annotation.Nullable;
-import android.util.Log;
-
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 
 public class Version extends DownloadableItem implements Comparable<Version> {
 
@@ -28,12 +24,14 @@ public class Version extends DownloadableItem implements Comparable<Version> {
     public static final String ZIP_INSTALL_VERSION = "999";
 
     private String mImageType;
+    private String mAndroidVersion;
     private boolean mErasePartitionsWarning;
     private String mBasebandVersion;
 
     public Version() {
         super();
         mImageType = IMAGE_TYPE_FAIRPHONE;
+        mAndroidVersion = "";
         mErasePartitionsWarning = false;
         mBasebandVersion = "";
     }
@@ -44,6 +42,14 @@ public class Version extends DownloadableItem implements Comparable<Version> {
 
     public boolean hasEraseAllPartitionWarning() {
         return mErasePartitionsWarning;
+    }
+
+    public String getAndroidVersion() {
+        return mAndroidVersion;
+    }
+
+    public void setAndroidVersion(String androidVersion) {
+        mAndroidVersion = androidVersion;
     }
 
     public void setImageType(String imageType) {

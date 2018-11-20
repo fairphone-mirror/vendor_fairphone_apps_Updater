@@ -90,6 +90,7 @@ public class XmlParserTest {
         assertThat(latest.getImageType(), is(Version.IMAGE_TYPE_FAIRPHONE));
         assertThat(latest.getName(), is("Fairphone OS"));
         assertThat(latest.getBuildNumber(), is("1.4.2"));
+        assertThat(latest.getAndroidVersion(), is("5.1"));
         assertThat(latest.getMd5Sum(), is("f0d157ef40fc0bfa4bdb3911e772a4c0"));
         assertThat(latest.getDownloadLink(), is("http://storage.googleapis.com/fairphone-updates/FP2-gms56-1.4.2-ota.zip"));
         assertThat(latest.hasEraseAllPartitionWarning(), is(false));
@@ -163,6 +164,7 @@ public class XmlParserTest {
         assertThat(latest.getImageType(), is(Version.IMAGE_TYPE_FAIRPHONE));
         assertThat(latest.getName(), is("Fairphone OS"));
         assertThat(latest.getBuildNumber(), is("1.4.2"));
+        assertThat(latest.getAndroidVersion(), is("5.1"));
         assertThat(latest.getMd5Sum(), is("f0d157ef40fc0bfa4bdb3911e772a4c0"));
         assertThat(latest.getDownloadLink(), is("http://storage.googleapis.com/fairphone-updates/FP2-gms56-1.4.2-ota.zip"));
         assertThat(latest.hasEraseAllPartitionWarning(), is(false));
@@ -190,6 +192,7 @@ public class XmlParserTest {
         assertThat(latest.getImageType(), is(Version.IMAGE_TYPE_FAIRPHONE));
         assertThat(latest.getName(), is("Fairphone Open Source OS"));
         assertThat(latest.getBuildNumber(), is("16.05.0"));
+        assertThat(latest.getAndroidVersion(), is("5.1"));
         assertThat(latest.getMd5Sum(), is("ad533205938163686aaed40a75073fcd"));
         assertThat(latest.getDownloadLink(), is("http://storage.googleapis.com/fairphone-updates/fp2-sibon-16.05.0-ota-userdebug.zip"));
         assertThat(latest.hasEraseAllPartitionWarning(), is(false));
