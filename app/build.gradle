@@ -6,8 +6,8 @@ android {
         applicationId "com.fairphone.updater"
         minSdkVersion 23
         targetSdkVersion 26
-        versionCode 13915
-        versionName '1.39.15'
+        versionCode 13916
+        versionName '1.39.16'
     }
     buildTypes {
         release {
