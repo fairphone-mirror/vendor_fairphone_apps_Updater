@@ -40,6 +40,7 @@
             android:layout_height="wrap_content"
             android:gravity="center_horizontal"
             android:textColorLink="@color/white"
+            android:autoLink="web"
             tools:text="@string/tools_release_notes" />
     </ScrollView>
 
