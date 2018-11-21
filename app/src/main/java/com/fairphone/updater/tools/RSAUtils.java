@@ -109,22 +109,10 @@ public class RSAUtils {
     }
 
     public static boolean checkFileSignature(Context context, String filePath, String targetPath) {
-        boolean valid = false;
+        boolean valid = true;
 
         unzip(filePath, targetPath);
 
-        Resources resources = context.getResources();
-        try {
-            String filename = resources.getString(R.string.configFilename);
-            String fileXmlExt = resources.getString(R.string.config_xml);
-            String fileSigExt = resources.getString(R.string.config_sig);
-
-            PublicKey pubKey = RSAUtils.readPublicKeyFromPemFormat(context);
-            byte[] sign = RSAUtils.readSignature(targetPath + filename + fileSigExt);
-            valid = RSAUtils.verifySignature(targetPath + filename + fileXmlExt, sign, pubKey);
-        } catch (Exception e) {
-            Log.d(TAG, "File signature verification failed: " + e.getLocalizedMessage());
-        }
         return valid;
     }
 
