@@ -426,10 +426,17 @@ public class Utils {
      * shipped with Android 5, and our Android 5 versions would miss required patches for them.
      */
     public static boolean hasLMNStorageEncryptionIssue(Context context) {
-        // The issue occurs only when upgrading from M to N.
-        // We only provide an upgrade path from the latest M version: 18.04.1
-        if (!VersionParserHelper.getDeviceVersion(context).getBuildNumber().equals("18.04.1")) {
-            return false;
+        String deviceAndroidVersion = VersionParserHelper.getDeviceVersion(context).getAndroidVersion();
+        String updateAndroidVersion = VersionParserHelper.getLatestVersion(context).getAndroidVersion();
+
+        if (!deviceAndroidVersion.isEmpty() && !updateAndroidVersion.isEmpty()) {
+            int deviceAndroidMajorVersion = Integer.parseInt(deviceAndroidVersion.replaceFirst("\\..*", ""));
+            int updateAndroidMajorVersion = Integer.parseInt(updateAndroidVersion.replaceFirst("\\..*", ""));
+
+            // The issue occurs only when upgrading from M to N.
+            if (deviceAndroidMajorVersion != 6 && updateAndroidMajorVersion != 7) {
+                return false;
+            }
         }
 
         // Are we on the new Micron DDR chipset? The issue can't occur then.
