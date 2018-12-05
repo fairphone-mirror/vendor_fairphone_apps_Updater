@@ -38,7 +38,6 @@
     <string name="reboot_failed">Erro ao reiniciar para o modo de recuperação</string>
     <string name="disable_storage_encryption_lock">Não é possível instalar a atualização para Android 7 em dispositivos encriptados com arranque seguro ativado. Desativa primeiro o arranque seguro: acede às configurações de segurança e volta a introduzir o bloqueio de tela atual, mas deixa o arranque seguro desativado. Anula esta ação após a instalação da atualização. Para detalhes, consulta as notas de versão.</string>
     <string name="got_it">Entendi</string>
-    <string name="connect_to_wifi">Por favor ligue-se a uma rede Wi-Fi</string>
     <string name="charge_battery">Por favor carregue a bateria até pelo menos 40\%</string>
     <string name="connect_to_internet">Certifique-se que está ligado à internet</string>
     <string name="unprivileged_message">Esta aplicação funciona apenas como uma aplicação de sistema</string>
@@ -49,4 +48,6 @@
     <string name="ok">OK</string>
     <string name="cancel">Anular</string>
     <string name="security_settings">Configurações de segurança</string>
+    <string name="no_wifi_available_warning_title">O teu dispositivo não está ligado a uma rede Wi-Fi</string>
+    <string name="no_wifi_available_warning_message">Queres transferir a atualização utilizando a ligação de dados móveis?</string>
 </resources>

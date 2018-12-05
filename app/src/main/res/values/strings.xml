@@ -37,7 +37,6 @@
     <string name="copy_to_cache_failed_message">Failed to copy file to /cache</string>
     <string name="file_not_found_message">File not found</string>
     <string name="reboot_failed">Error rebooting to recovery</string>
-    <string name="connect_to_wifi">Please connect to a Wi-Fi network</string>
     <string name="charge_battery">Please charge your battery to at least 40\%</string>
     <string name="disable_storage_encryption_lock">The Android 7 upgrade cannot be installed on encrypted devices with secure start-up enabled. Please disable secure start-up first: go to security settings and re-enter your current screen lock, but leave secure start-up disabled. You should undo this after installing the update. For details please check the release notes.</string>
     <string name="got_it">Got it</string>
@@ -49,4 +48,6 @@
     <string name="grant_permission_in_settings">Please grant the permission in the app settings.</string>
     <string name="read_external_storage_permissions_rationale">The storage permission needs to be allowed in order to install the update file.</string>
     <string name="security_settings">Security settings</string>
+    <string name="no_wifi_available_warning_title">Your device is not connected to a Wi-Fi network</string>
+    <string name="no_wifi_available_warning_message">Do you want to download the update using mobile data connection?</string>
 </resources>

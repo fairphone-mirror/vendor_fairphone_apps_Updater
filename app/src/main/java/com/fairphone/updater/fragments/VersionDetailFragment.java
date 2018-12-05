@@ -107,7 +107,7 @@ public class VersionDetailFragment extends BaseFragment {
         mDownload_and_update_button.setOnClickListener(new OnClickListener() {
             @Override
             public void onClick(View v) {
-                downloadUpdate();
+                downloadUpdate(false);
             }
         });
     }
@@ -191,7 +191,7 @@ public class VersionDetailFragment extends BaseFragment {
         try {
             return new Request(Uri.parse(url))
                     .setDestinationInExternalFilesDir(getContext().getApplicationContext(), null, fileName)
-                    .setAllowedNetworkTypes(Request.NETWORK_WIFI)
+                    .setAllowedNetworkTypes(Request.NETWORK_WIFI | Request.NETWORK_MOBILE)
                     .setAllowedOverRoaming(false)
                     .setTitle(downloadTitle);
         } catch (Exception e) {
@@ -200,12 +200,12 @@ public class VersionDetailFragment extends BaseFragment {
         }
     }
 
-    private void downloadUpdate() {
+    private void downloadUpdate(boolean allowMobileDataConnection) {
         final boolean isWifiEnabled = Utils.isWiFiEnabled(getContext());
         final boolean isBatteryLevelOk = Utils.isBatteryLevelOk(getContext());
         final boolean hasLMNStorageEncryptionIssue = Utils.hasLMNStorageEncryptionIssue(getContext());
 
-        if (!isWifiEnabled) {
+        if (!isWifiEnabled && !allowMobileDataConnection) {
             showNoWifiConnectionAvailableAlertDialog();
             return;
         }
@@ -274,13 +274,15 @@ public class VersionDetailFragment extends BaseFragment {
     private void showNoWifiConnectionAvailableAlertDialog() {
         new AlertDialog.Builder(getContext())
                 .setIcon(R.drawable.ic_signal_wifi_4_bar_fpblue_24dp)
-                .setTitle(R.string.connect_to_wifi)
-                .setPositiveButton(R.string.got_it, new DialogInterface.OnClickListener() {
+                .setTitle(R.string.no_wifi_available_warning_title)
+                .setMessage(R.string.no_wifi_available_warning_message)
+                .setPositiveButton(android.R.string.ok, new DialogInterface.OnClickListener() {
                     @Override
                     public void onClick(DialogInterface dialog, int which) {
-                        // do nothing, since the state is still the same
+                        downloadUpdate(true);
                     }
                 })
+                .setNegativeButton(android.R.string.cancel, null)
                 .show();
     }
 

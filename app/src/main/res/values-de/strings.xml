@@ -37,7 +37,6 @@
     <string name="copy_to_cache_failed_message">Dateikopie auf Cache fehlgeschlagen</string>
     <string name="file_not_found_message">Datei nicht gefunden</string>
     <string name="reboot_failed">Fehler bei Neustart in den Wiederherstellungsmodus</string>
-    <string name="connect_to_wifi">Bitte verbinde dein Fairphone mit einem WLAN</string>
     <string name="charge_battery">Bitte lade die Batterie auf mindestens 40\%</string>
     <string name="disable_storage_encryption_lock">Das Upgrade auf Android 7 kann nicht auf verschlüsselten Geräten installiert werden, wenn der sichere Start aktiviert ist. Deaktiviere zuerst den sicheren Start: Wechsele zu den Sicherheitseinstellungen und gib deine aktuelle Bildschirmsperre ein. Lasse den sicheren Start deaktiviert. Nach der Installation des Updates solltest du dies rückgängig machen. Einzelheiten kannst du unseren Versionshinweisen entnehmen.</string>
     <string name="got_it">Verstanden</string>
@@ -49,4 +48,6 @@
     <string name="grant_permission_in_settings">Bitte erteile die Berechtigung in den Einstellungen.</string>
     <string name="read_external_storage_permissions_rationale">Die Speicher-Berechtigung wird benötigt um die Updatedatei zu installieren.</string>
     <string name="security_settings">Sicherheitseinstellungen</string>
+    <string name="no_wifi_available_warning_title">Dein Gerät ist nicht mit einem WLAN-Netzwerk verbunden.</string>
+    <string name="no_wifi_available_warning_message">Möchtest du das Update dennoch über eine mobile Datenverbindung herunterladen?</string>
 </resources>

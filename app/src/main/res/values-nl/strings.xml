@@ -38,7 +38,6 @@
     <string name="reboot_failed">Fout bij herstarten van recovery</string>
     <string name="disable_storage_encryption_lock">Wanneer veilig opstarten ingeschakeld is, kan de Android 7-upgrade niet op gecodeerde apparaten geïnstalleerd worden. Schakel eerst veilig opstarten uit: ga naar de beveiligingsinstellingen en voer je huidige schermvergrendeling opnieuw in, maar laat het veilig opstarten uitgeschakeld. Je moet dit ongedaan maken na het installeren van de update. Raadpleeg de release-notes voor meer informatie.</string>
     <string name="got_it">Ik snap het</string>
-    <string name="connect_to_wifi">Maak verbinding met een Wi-Fi netwerk</string>
     <string name="charge_battery">Zorg ervoor dat je batterij minstens 40\% opgeladen is</string>
     <string name="connect_to_internet">Zorg ervoor dat je bent verbonden met het internet</string>
     <string name="unprivileged_message">Deze app werkt enkel als een systeem app</string>
@@ -49,4 +48,6 @@
     <string name="grant_permission_in_settings">Gelieve de machtiging toestaan in de app instellingen.</string>
     <string name="read_external_storage_permissions_rationale">De opslagruimte machtiging dient te worden toegestaan om de update te installeren.</string>
     <string name="security_settings">Beveiligingsinstellingen</string>
+    <string name="no_wifi_available_warning_title">Je telefoon is niet verbonden met een wifi netwerk</string>
+    <string name="no_wifi_available_warning_message">Wil je de update downloaden met een mobiele dataverbinding?</string>
 </resources>
