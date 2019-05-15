@@ -434,7 +434,7 @@ public class Utils {
             int updateAndroidMajorVersion = Integer.parseInt(updateAndroidVersion.replaceFirst("\\..*", ""));
 
             // The issue occurs only when upgrading from M to N.
-            if (deviceAndroidMajorVersion != 6 && updateAndroidMajorVersion != 7) {
+            if (deviceAndroidMajorVersion != 6 || updateAndroidMajorVersion != 7) {
                 return false;
             }
         }
