@@ -18,7 +18,7 @@
     <string name="invalid_signature_download_message">Invalid file downloaded: Bad signature</string>
     <string name="latest_version">Latest version</string>
     <string name="no_space_available_cache_message">No space available on /cache.</string>
-    <string name="no_space_available_sd_card_message">No space available on SD card.</string>
+    <string name="no_space_available_internal_storage_message">Not enough space available on internal storage.</string>
     <string name="additional_download">Additional download</string>
     <string name="additional_downloads">Additional download(s)</string>
     <string name="os_update_has_started_message">The update has started. This may take some time depending on your network connection speed.</string>

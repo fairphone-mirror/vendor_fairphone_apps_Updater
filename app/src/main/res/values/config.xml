@@ -21,9 +21,12 @@
     </string-array>
 
     <string name="recoveryCachePath" translatable="false">/cache/</string>
+    <string name="recoveryUserdataPath" translatable="false">/data/data/com.fairphone.updater/</string>
 
     <string name="fp2_board" translatable="false">FP2</string>
 
     <string name="minimumBatteryLevel" translatable="false">0.4</string>
 
+    <!-- Minimum free storage on userdata: value taken from frameworks/base: low_internal_storage_view_text_no_boot -->
+    <string name="minimumSpaceUserdataMB" translatable="false">250</string>
 </resources>

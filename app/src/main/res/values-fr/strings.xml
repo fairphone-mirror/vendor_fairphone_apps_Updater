@@ -17,7 +17,7 @@
     <string name="invalid_signature_download_message">Fichier téléchargé incorrect : Signature incorrecte</string>
     <string name="latest_version">Dernière version</string>
     <string name="no_space_available_cache_message">Pas d\'espace disponible dans le cache (/cache).</string>
-    <string name="no_space_available_sd_card_message">Pas d\'espace disponible sur la carte SD.</string>
+    <string name="no_space_available_internal_storage_message">Pas suffisant d\'espace disponible dans la mémoire de stockage interne.</string>
     <string name="additional_download">Autre téléchargement</string>
     <string name="additional_downloads">Autre(s) téléchargement(s)</string>
     <string name="os_update_has_started_message">La mise à jour a démarré. Selon la vitesse de votre connexion réseau, cette opération peut prendre un certain temps.</string>

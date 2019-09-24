@@ -20,17 +20,18 @@ import android.app.AlarmManager;
 import android.app.DownloadManager;
 import android.app.PendingIntent;
 import android.content.Context;
+import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.IntentFilter;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
-import android.content.res.Resources;
 import android.database.Cursor;
 import android.net.ConnectivityManager;
 import android.net.NetworkInfo;
 import android.net.Uri;
 import android.os.BatteryManager;
 import android.os.Build;
+import android.support.v7.app.AlertDialog;
 import android.support.v7.app.AppCompatActivity;
 import android.util.Log;
 
@@ -163,7 +164,8 @@ public class Utils {
         return bytesWritten == bytesToWrite;
     }
 
-    public static void clearCache(String recoveryCachePath) {
+    public static void clearCache(Context context) {
+        final String recoveryCachePath = getRecoveryDataPath(context);
         File f = new File(recoveryCachePath);
         File[] files = f.listFiles();
         if (files != null) {
@@ -183,8 +185,13 @@ public class Utils {
         }
     }
 
-    public static boolean canCopyToCache(String recoveryCachePath, File file) {
-        final long fileSize = file.length();
+    public static boolean canCopyToCache(Context context, File file) {
+        final String recoveryCachePath = getRecoveryDataPath(context);
+        // Make sure to not fill userdata completely.
+        final long bufferSpace = installFromUserdata(context)
+                ? Long.parseLong(context.getString(R.string.minimumSpaceUserdataMB)) * 1024 * 1024
+                : 0;
+        final long fileSize = file.length() + bufferSpace;
         final long cacheSize = getAvailablePartitionSizeInBytes(new File(recoveryCachePath));
         return fileSize > 0 && cacheSize >= fileSize;
     }
@@ -275,8 +282,8 @@ public class Utils {
         editor.commit();
     }
 
-    public static String getOtaPackagePath(Resources resources, DownloadableItem item, boolean isZipInstall) {
-        return resources.getString(R.string.recoveryCachePath) + Utils.getFilenameFromDownloadableItem(item);
+    public static String getOtaPackagePath(Context context, DownloadableItem item) {
+        return getRecoveryDataPath(context) + getFilenameFromDownloadableItem(item);
     }
 
     public static boolean fileExists(String otaPackagePath) {
@@ -450,5 +457,47 @@ public class Utils {
         String dateString = sdf.format(date);
         int intDate = Integer.valueOf(dateString);
         return intDate;
+    }
+
+    public static boolean installFromUserdata(Context context) {
+        String deviceAndroidVersion = VersionParserHelper.getDeviceVersion(context).getAndroidVersion();
+
+        if (!deviceAndroidVersion.isEmpty()) {
+            int deviceAndroidMajorVersion = Integer.parseInt(deviceAndroidVersion.replaceFirst("\\..*", ""));
+
+            // Install from userdata is only available from Android 7
+            if (deviceAndroidMajorVersion >= 7) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static String getRecoveryDataPath(Context context) {
+        if (installFromUserdata(context)) {
+            return context.getString(R.string.recoveryUserdataPath);
+        }
+        return context.getString(R.string.recoveryCachePath);
+    }
+
+    public static void alertNoRecoveryCacheSpace(Context context) {
+        final int messageStrId;
+        if (installFromUserdata(context)) {
+            Log.e(TAG, "Not enough space on userdata.");
+            messageStrId = R.string.no_space_available_internal_storage_message;
+        } else {
+            Log.e(TAG, "Not enough space on /cache.");
+            messageStrId = R.string.no_space_available_cache_message;
+        }
+
+        AlertDialog.Builder noSpaceDialog = new AlertDialog.Builder(context);
+        noSpaceDialog.setTitle(messageStrId);
+        noSpaceDialog.setPositiveButton(R.string.got_it, new DialogInterface.OnClickListener() {
+            public void onClick(DialogInterface dialog, int id) {
+                // do nothing, since the state is still the same
+            }
+        });
+        noSpaceDialog.create();
+        noSpaceDialog.show();
     }
 }

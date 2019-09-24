@@ -17,7 +17,7 @@
     <string name="invalid_signature_download_message">Ficheiro inválido descarregado: Assinatura errada</string>
     <string name="latest_version">Versão mais recente</string>
     <string name="no_space_available_cache_message">Sem espaço disponível em /cache.</string>
-    <string name="no_space_available_sd_card_message">Sem espaço disponível na memória.</string>
+    <string name="no_space_available_internal_storage_message">Sem espaço disponível na memória interna.</string>
     <string name="additional_download">Download adicional</string>
     <string name="additional_downloads">Downloads adicionais</string>
     <string name="os_update_has_started_message">A actualização foi iniciada. Isto pode levar algum tempo, dependendo da velocidade da sua ligação.</string>

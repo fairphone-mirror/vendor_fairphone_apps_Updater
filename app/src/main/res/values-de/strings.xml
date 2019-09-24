@@ -18,7 +18,7 @@
     <string name="invalid_signature_download_message">Ungültige Datei runtergeladen: Falsche Signatur</string>
     <string name="latest_version">Aktuelle Version</string>
     <string name="no_space_available_cache_message">Kein Platz verfügbar im Cache.</string>
-    <string name="no_space_available_sd_card_message">Kein Platz verfügbar auf der SD Karte.</string>
+    <string name="no_space_available_internal_storage_message">Nicht genug Platz verfügbar im internen Speicher.</string>
     <string name="additional_download">Weiterer Download</string>
     <string name="additional_downloads">Weitere Downloads</string>
     <string name="os_update_has_started_message">Das Update wird heruntergeladen. Dies kann ein wenig dauern, abhängig von der Geschwindigkeit deiner Internetverbindung.</string>

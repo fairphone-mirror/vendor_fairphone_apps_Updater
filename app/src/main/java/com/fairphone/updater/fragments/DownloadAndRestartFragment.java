@@ -187,7 +187,7 @@ public class DownloadAndRestartFragment extends BaseFragment {
             @Override
             public void onClick(View v) {
                 abortUpdateProcess("");
-                Utils.clearCache(getString(R.string.recoveryCachePath));
+                Utils.clearCache(mainActivity);
                 mainActivity.runOnUiThread(new Runnable() {
                     @Override
                     public void run() {
@@ -263,7 +263,7 @@ public class DownloadAndRestartFragment extends BaseFragment {
 
                             if ((bytes_total + Utils.BUFFER_SIZE_10_MBYTES) > Utils.getAvailablePartitionSizeInBytes(Environment.getExternalStorageDirectory())) {
                                 downloading = false;
-                                abortUpdateProcess(getResources().getString(R.string.no_space_available_sd_card_message));
+                                abortUpdateProcess(getResources().getString(R.string.no_space_available_internal_storage_message));
                             } else {
                                 switch (cursor.getInt(cursor.getColumnIndex(DownloadManager.COLUMN_STATUS))) {
                                     case DownloadManager.STATUS_SUCCESSFUL:
@@ -516,7 +516,7 @@ public class DownloadAndRestartFragment extends BaseFragment {
     private void startPreInstall() {
         final Resources resources = getResources();
 
-        final String otaPackagePath = Utils.getOtaPackagePath(resources, mSelectedVersion, mIsZipInstall);
+        final String otaPackagePath = Utils.getOtaPackagePath(mainActivity, mSelectedVersion);
 
         boolean fileNotExists = !Utils.fileExists(otaPackagePath);
 
@@ -576,23 +576,18 @@ public class DownloadAndRestartFragment extends BaseFragment {
 
     private void copyUpdateToCache(File file) {
         // Clear cache before checking if there is enough space for the new file.
-        Utils.clearCache(getString(R.string.recoveryCachePath));
-        final Resources resources = getResources();
-        if (Utils.canCopyToCache(getString(R.string.recoveryCachePath), file)) {
-            if (mSelectedVersion != null) {
-                if (mCopyTask != null) {
-                    return;
-                }
-                final String otaPackagePath = Utils.getOtaPackagePath(resources, mSelectedVersion, mIsZipInstall);
-                mCopyTask = new CopyFileToCacheTask();
-                mCopyTask.execute(file.getPath(), otaPackagePath);
-            } else {
-                abortUpdateProcess(getString(R.string.no_space_available_cache_message));
-            }
-        } else {
-            Log.w(TAG, "No space on cache.");
-            abortUpdateProcess(getString(R.string.no_space_available_cache_message));
+        Utils.clearCache(mainActivity);
+        if (!Utils.canCopyToCache(mainActivity, file) || mSelectedVersion == null) {
+            Log.e(TAG, "Not enough cache space.");
+            Utils.alertNoRecoveryCacheSpace(mainActivity);
+            abortUpdateProcess(null);
+            return;
         }
+        if (mCopyTask != null) {
+            return;
+        }
+        mCopyTask = new CopyFileToCacheTask();
+        mCopyTask.execute(file.getPath(), Utils.getOtaPackagePath(mainActivity, mSelectedVersion));
     }
 
     // ************************************************************************************
@@ -628,6 +623,7 @@ public class DownloadAndRestartFragment extends BaseFragment {
 
             boolean copySucceeded = false;
             String msgForFailureCase;
+            boolean failureReasonIsNoSpaceLeft = false;
 
             if (!Utils.checkMD5(mSelectedVersion.getMd5Sum(), otaOriginalFile) && !mIsZipInstall) {
                 msgForFailureCase = getResources().getString(R.string.invalid_md5_download_message);
@@ -639,6 +635,9 @@ public class DownloadAndRestartFragment extends BaseFragment {
                 } else {
                     try {
                         copySucceeded = Utils.copy(otaOriginalFile, otaDestinyFile);
+                        if (!copySucceeded) {
+                            failureReasonIsNoSpaceLeft = true;
+                        }
                     } catch (IOException e) {
                         msgForFailureCase += (": " + originalFilePath + ". " + e.getLocalizedMessage());
                     }
@@ -646,13 +645,18 @@ public class DownloadAndRestartFragment extends BaseFragment {
             }
 
             if (!copySucceeded) {
-                final String msg = msgForFailureCase;
-                Log.e(TAG, msg);
+                Log.e(TAG, msgForFailureCase);
+                final String failureMsg = msgForFailureCase;
+                final boolean noSpaceLeft = failureReasonIsNoSpaceLeft;
                 mainActivity.runOnUiThread(new Runnable() {
-                    private String failureMsg = msg;
                     @Override
                     public void run() {
-                        abortUpdateProcess(failureMsg);
+                        if (noSpaceLeft) {
+                            Utils.alertNoRecoveryCacheSpace(getContext());
+                        }
+                        else {
+                            abortUpdateProcess(failureMsg);
+                        }
                         mainActivity.onBackPressed();
                     }
                 });

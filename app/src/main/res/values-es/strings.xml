@@ -17,7 +17,7 @@
     <string name="invalid_signature_download_message">El archivo descargado es inválido: Firma equivocada</string>
     <string name="latest_version">Última versión</string>
     <string name="no_space_available_cache_message">No hay espacio disponible en /cache.</string>
-    <string name="no_space_available_sd_card_message">No hay espacio disponible en la tarjeta SD.</string>
+    <string name="no_space_available_internal_storage_message">No hay espacio disponible en la memoria interna.</string>
     <string name="additional_download">Descarga adicional</string>
     <string name="additional_downloads">Descarga(s) adicionales</string>
     <string name="os_update_has_started_message">Actualización en proceso. Puede tardar unos minutos dependiendo de la velocidad de tu red.</string>
