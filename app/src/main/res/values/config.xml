@@ -16,15 +16,11 @@
 
     <!-- Supported Device Models by board name -->
     <string-array name="known_boards" translatable="false">
-        <item>FP1</item>
-        <item>FP1U</item>
         <item>FP2</item>
         <item>fp2</item>
     </string-array>
 
-    <string name="FP1Model" translatable="false">FP1</string>
     <string name="recoveryCachePath" translatable="false">/cache/</string>
-    <integer name="FP1DataPartitionSizeMb">1100</integer>
 
     <string name="fp2_board" translatable="false">FP2</string>
 

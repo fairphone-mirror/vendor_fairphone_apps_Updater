@@ -1,5 +1,5 @@
 /*
- * Copyright 2018 Fairphone B.V.
+ * Copyright 2018-2019 Fairphone B.V.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -31,7 +31,6 @@ import android.net.NetworkInfo;
 import android.net.Uri;
 import android.os.BatteryManager;
 import android.os.Build;
-import android.os.Environment;
 import android.support.v7.app.AppCompatActivity;
 import android.util.Log;
 
@@ -69,21 +68,12 @@ public class Utils {
     public static final long SECONDS_IN_MINUTE = 60L;
     public static final long MINUTES_IN_HOUR = 60L;
 
-    private static final double BUFFER_1024_BYTES = 1024d;
     public static final int BUFFER_SIZE_2_KBYTES = 2048;
     private static final int BUFFER_SIZE_8_KBYTES = 8192;
     public static final int BUFFER_SIZE_10_MBYTES = 10240;
     private static final int RADIX_BASE_16 = 16;
-    private static final double PERCENT_100 = 100d;
     private static final char CHAR_SPACE = ' ';
     private static final char CHAR_ZERO = '0';
-
-    private static double getPartitionSizeInGBytes(File path) {
-        double availableBlocks = getPartitionSizeInBytes(path);
-        double sizeInGB = ((availableBlocks / BUFFER_1024_BYTES) / BUFFER_1024_BYTES) / BUFFER_1024_BYTES;
-        Log.d(TAG, path.getPath() + " size(GB): " + sizeInGB);
-        return sizeInGB;
-    }
 
     private static long getPartitionSizeInBytes(File path) {
         android.os.StatFs stat = new android.os.StatFs(path.getPath());
@@ -205,17 +195,6 @@ public class Utils {
                 }
             }
         }
-    }
-
-    public static boolean hasUnifiedPartition(Resources resources) {
-        File path = Environment.getDataDirectory();
-        double sizeInGB = Utils.getPartitionSizeInGBytes(path);
-        double roundedSize = Math.ceil(sizeInGB * PERCENT_100) / PERCENT_100;
-        Log.d(TAG, "/data size: " + roundedSize + "Gb");
-
-        double fp1DataPartitionSize = (double) resources.getInteger(R.integer.FP1DataPartitionSizeMb) / BUFFER_1024_BYTES;
-        // Add a little buffer to the 1gb default just in case
-        return roundedSize > fp1DataPartitionSize;
     }
 
     public static boolean canCopyToCache(String recoveryCachePath, File file) {

@@ -1,5 +1,5 @@
 /*
- * Copyright 2018 Fairphone B.V.
+ * Copyright 2018-2019 Fairphone B.V.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -187,9 +187,7 @@ public class DownloadAndRestartFragment extends BaseFragment {
             @Override
             public void onClick(View v) {
                 abortUpdateProcess("");
-                if (Utils.hasUnifiedPartition(mainActivity.getResources())) {
-                    Utils.clearCache(getString(R.string.recoveryCachePath));
-                }
+                Utils.clearCache(getString(R.string.recoveryCachePath));
                 mainActivity.runOnUiThread(new Runnable() {
                     @Override
                     public void run() {
@@ -535,9 +533,7 @@ public class DownloadAndRestartFragment extends BaseFragment {
                 @SuppressLint("CommitPrefEdits")
                 @Override
                 public void run() {
-                    if (Utils.hasUnifiedPartition(resources)) {
-                        removeLastUpdateDownload();
-                    }
+                    removeLastUpdateDownload();
 
                     mainActivity.updateStatePreference(UpdaterState.NORMAL);
                     mainActivity.clearSelectedItems();
@@ -592,10 +588,8 @@ public class DownloadAndRestartFragment extends BaseFragment {
                 abortUpdateProcess(getString(R.string.no_space_available_cache_message));
             }
         } else {
-            if (Utils.hasUnifiedPartition(resources)) {
-                Log.w(TAG, "No space on cache. Defaulting to Sdcard");
-                abortUpdateProcess(getString(R.string.no_space_available_cache_message));
-            }
+            Log.w(TAG, "No space on cache.");
+            abortUpdateProcess(getString(R.string.no_space_available_cache_message));
         }
     }
 

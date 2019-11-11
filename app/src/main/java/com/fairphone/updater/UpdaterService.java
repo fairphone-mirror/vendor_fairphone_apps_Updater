@@ -1,5 +1,5 @@
 /*
- * Copyright 2018 Fairphone B.V.
+ * Copyright 2018-2019 Fairphone B.V.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -233,9 +233,6 @@ public class UpdaterService extends Service {
             try {
                 final String defaultCharset = Charset.defaultCharset().displayName();
 
-                if (Build.BOARD.startsWith(context.getResources().getString(R.string.FP1Model))) {
-                    sb.append("&b_n=").append(URLEncoder.encode(currentVersion.getBuildNumber(), defaultCharset));
-                }
                 sb.append("&ap=").append(URLEncoder.encode(String.valueOf(currentVersion.getId()), defaultCharset));
                 if (Build.BOARD.equalsIgnoreCase(context.getResources().getString(R.string.fp2_board))) {
                     sb.append("&bp=").append(URLEncoder.encode(String.valueOf(currentVersion.getBasebandVersion()), defaultCharset));
