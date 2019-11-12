@@ -75,25 +75,9 @@ public class Utils {
     private static final char CHAR_SPACE = ' ';
     private static final char CHAR_ZERO = '0';
 
-    private static long getPartitionSizeInBytes(File path) {
-        android.os.StatFs stat = new android.os.StatFs(path.getPath());
-        long blockSize, blockCount;
-
-        blockSize = stat.getBlockSizeLong();
-        blockCount = stat.getBlockCountLong();
-
-        return blockCount * blockSize;
-    }
-
     public static long getAvailablePartitionSizeInBytes(File path) {
         android.os.StatFs stat = new android.os.StatFs(path.getPath());
-
-        long blockSize, blockCount;
-
-        blockSize = stat.getBlockSizeLong();
-        blockCount = stat.getAvailableBlocksLong();
-
-        return blockCount * blockSize;
+        return stat.getAvailableBytes();
     }
 
     public static void startUpdaterService(Context context, boolean forceDownload) {
@@ -198,8 +182,8 @@ public class Utils {
     }
 
     public static boolean canCopyToCache(String recoveryCachePath, File file) {
-        double fileSize = file.length();
-        double cacheSize = Utils.getPartitionSizeInBytes(new File(recoveryCachePath));
+        final long fileSize = file.length();
+        final long cacheSize = getAvailablePartitionSizeInBytes(new File(recoveryCachePath));
         return fileSize > 0 && cacheSize >= fileSize;
     }
 

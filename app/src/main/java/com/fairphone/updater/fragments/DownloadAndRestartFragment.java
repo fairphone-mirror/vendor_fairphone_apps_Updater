@@ -575,6 +575,8 @@ public class DownloadAndRestartFragment extends BaseFragment {
     }
 
     private void copyUpdateToCache(File file) {
+        // Clear cache before checking if there is enough space for the new file.
+        Utils.clearCache(getString(R.string.recoveryCachePath));
         final Resources resources = getResources();
         if (Utils.canCopyToCache(getString(R.string.recoveryCachePath), file)) {
             if (mSelectedVersion != null) {
@@ -620,8 +622,6 @@ public class DownloadAndRestartFragment extends BaseFragment {
 
             String originalFilePath = params[0];
             String destinyFilePath = params[1];
-
-            Utils.clearCache(getString(R.string.recoveryCachePath));
 
             File otaOriginalFile = new File(originalFilePath);
             File otaDestinyFile = new File(destinyFilePath);
