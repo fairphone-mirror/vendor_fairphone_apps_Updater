@@ -75,7 +75,7 @@ public class DownloadAndRestartFragment extends BaseFragment {
 
     private DownloadManager mDownloadManager;
 
-    private CopyFileToCacheTask copyTask;
+    private CopyFileToCacheTask mCopyTask;
 
     private DownloadBroadCastReceiver mDownloadBroadCastReceiver;
 
@@ -580,12 +580,12 @@ public class DownloadAndRestartFragment extends BaseFragment {
         final Resources resources = getResources();
         if (Utils.canCopyToCache(getString(R.string.recoveryCachePath), file)) {
             if (mSelectedVersion != null) {
-                if (copyTask != null) {
+                if (mCopyTask != null) {
                     return;
                 }
                 final String otaPackagePath = Utils.getOtaPackagePath(resources, mSelectedVersion, mIsZipInstall);
-                copyTask = new CopyFileToCacheTask();
-                copyTask.execute(file.getPath(), otaPackagePath);
+                mCopyTask = new CopyFileToCacheTask();
+                mCopyTask.execute(file.getPath(), otaPackagePath);
             } else {
                 abortUpdateProcess(getString(R.string.no_space_available_cache_message));
             }
@@ -608,66 +608,58 @@ public class DownloadAndRestartFragment extends BaseFragment {
         }
     }
 
-    private class CopyFileToCacheTask extends AsyncTask<String, Integer, Integer> {
+    private class CopyFileToCacheTask extends AsyncTask<String, Integer, Boolean> {
 
         ProgressDialog mProgress;
 
         @Override
-        protected Integer doInBackground(String... params) {
+        protected Boolean doInBackground(String... params) {
 
             // check the correct number of
             if (params.length != 2) {
-                return -1;
+                return false;
             }
 
-            String originalFilePath = params[0];
-            String destinyFilePath = params[1];
+            final String originalFilePath = params[0];
+            final String destinyFilePath = params[1];
 
-            File otaOriginalFile = new File(originalFilePath);
-            File otaDestinyFile = new File(destinyFilePath);
+            final File otaOriginalFile = new File(originalFilePath);
+            final File otaDestinyFile = new File(destinyFilePath);
 
-            if (!(Utils.checkMD5(mSelectedVersion.getMd5Sum(), otaOriginalFile) || mIsZipInstall)) {
-                mainActivity.runOnUiThread(new Runnable() {
-                    @Override
-                    public void run() {
-                        abortUpdateProcess(getResources().getString(R.string.invalid_md5_download_message));
-                        mainActivity.runOnUiThread(new Runnable() {
-                            @Override
-                            public void run() {
-                                mainActivity.onBackPressed();
-                            }
-                        });
+            boolean copySucceeded = false;
+            String msgForFailureCase;
+
+            if (!Utils.checkMD5(mSelectedVersion.getMd5Sum(), otaOriginalFile) && !mIsZipInstall) {
+                msgForFailureCase = getResources().getString(R.string.invalid_md5_download_message);
+            }
+            else {
+                msgForFailureCase = getResources().getString(R.string.copy_to_cache_failed_message);
+                if (!otaOriginalFile.exists()) {
+                    msgForFailureCase += ". " + getResources().getString(R.string.file_not_found_message) + ": " + originalFilePath;
+                } else {
+                    try {
+                        copySucceeded = Utils.copy(otaOriginalFile, otaDestinyFile);
+                    } catch (IOException e) {
+                        msgForFailureCase += (": " + originalFilePath + ". " + e.getLocalizedMessage());
                     }
-                });
-                removeLastUpdateDownload();
-            } else if (otaOriginalFile.exists()) {
-                try {
-                    Utils.copy(otaOriginalFile, otaDestinyFile);
-                } catch (IOException e) {
-                    String error = mainActivity.getResources().getString(R.string.copy_to_cache_failed_message);
-                    Log.e(TAG, error + ": " + originalFilePath + ". " + e.getLocalizedMessage());
-                    abortUpdateProcess(error);
-                    mainActivity.runOnUiThread(new Runnable() {
-                        @Override
-                        public void run() {
-                            mainActivity.onBackPressed();
-                        }
-                    });
                 }
-            } else {
-                Resources resources = mainActivity.getResources();
-                String error = resources.getString(R.string.copy_to_cache_failed_message) + ". " + resources.getString(R.string.file_not_found_message) + ": " + originalFilePath;
-                Log.e(TAG, error);
-                abortUpdateProcess(error);
+            }
+
+            if (!copySucceeded) {
+                final String msg = msgForFailureCase;
+                Log.e(TAG, msg);
                 mainActivity.runOnUiThread(new Runnable() {
+                    private String failureMsg = msg;
                     @Override
                     public void run() {
+                        abortUpdateProcess(failureMsg);
                         mainActivity.onBackPressed();
                     }
                 });
+                return false;
             }
 
-            return 1;
+            return true;
         }
 
         protected void onProgressUpdate(Integer... progress) {
@@ -682,11 +674,15 @@ public class DownloadAndRestartFragment extends BaseFragment {
             }
         }
 
-        protected void onPostExecute(Integer result) {
+        protected void onPostExecute(Boolean executionSucceeded) {
             // disable the spinner
             if (mProgress != null) {
                 mProgress.dismiss();
                 mProgress = null;
+            }
+            // Don't continue if the execution resulted in an error.
+            if (!executionSucceeded) {
+                return;
             }
             startPreInstall();
         }

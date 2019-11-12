@@ -151,14 +151,16 @@ public class Utils {
         }
     }
 
-    public static void copy(File src, File dst) throws IOException {
+    public static boolean copy(File src, File dst) throws IOException {
         FileInputStream inStream = new FileInputStream(src);
         FileOutputStream outStream = new FileOutputStream(dst);
         FileChannel inChannel = inStream.getChannel();
         FileChannel outChannel = outStream.getChannel();
-        inChannel.transferTo(0, inChannel.size(), outChannel);
+        final long bytesToWrite = inChannel.size();
+        final long bytesWritten = inChannel.transferTo(0, bytesToWrite, outChannel);
         inStream.close();
         outStream.close();
+        return bytesWritten == bytesToWrite;
     }
 
     public static void clearCache(String recoveryCachePath) {
