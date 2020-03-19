@@ -31,7 +31,6 @@ import android.os.AsyncTask;
 import android.os.Bundle;
 import android.os.Environment;
 import android.os.RecoverySystem;
-import android.support.v7.app.AlertDialog;
 import android.text.TextUtils;
 import android.util.Log;
 import android.view.LayoutInflater;
@@ -55,6 +54,8 @@ import com.fairphone.updater.tools.Utils;
 
 import java.io.File;
 import java.io.IOException;
+
+import androidx.appcompat.app.AlertDialog;
 
 @SuppressLint("ValidFragment")
 public class DownloadAndRestartFragment extends BaseFragment {

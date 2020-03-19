@@ -16,11 +16,12 @@
 
 package com.fairphone.updater.data;
 
-import android.support.annotation.Nullable;
 import android.text.TextUtils;
 
 import java.util.HashMap;
 import java.util.Map;
+
+import androidx.annotation.Nullable;
 
 public class Message implements Comparable<Message> {
 

@@ -1,11 +1,11 @@
 apply plugin: 'com.android.application'
 
 android {
-    compileSdkVersion 26
+    compileSdkVersion 29
     defaultConfig {
         applicationId "com.fairphone.updater"
         minSdkVersion 23
-        targetSdkVersion 26
+        targetSdkVersion 28
         versionCode 13917
         versionName '1.39.17'
     }
@@ -50,7 +50,7 @@ if (keystorePropertiesFile.exists()) {
 }
 
 dependencies {
-    implementation 'com.android.support:appcompat-v7:26.1.0'
+    implementation 'androidx.appcompat:appcompat:1.1.0'
     testImplementation 'org.robolectric:robolectric:3.8'
     testImplementation 'junit:junit:4.12'
 }

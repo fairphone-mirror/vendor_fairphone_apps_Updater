@@ -17,9 +17,10 @@ package com.fairphone.updater.fragments;
 
 import android.content.Context;
 import android.content.SharedPreferences;
-import android.support.v4.app.Fragment;
 
 import com.fairphone.updater.UpdaterActivity;
+
+import androidx.fragment.app.Fragment;
 
 public class BaseFragment extends Fragment {
     UpdaterActivity mainActivity;
