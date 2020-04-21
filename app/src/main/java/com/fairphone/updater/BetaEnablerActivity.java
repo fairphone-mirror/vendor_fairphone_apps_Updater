@@ -15,8 +15,6 @@
  */
 package com.fairphone.updater;
 
-import android.content.Context;
-import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.os.Handler;
 import android.util.Log;
@@ -25,6 +23,7 @@ import android.view.View.OnClickListener;
 import android.widget.Button;
 import android.widget.Toast;
 
+import com.fairphone.updater.tools.Prefs;
 import com.fairphone.updater.tools.PrivilegeChecker;
 import com.fairphone.updater.tools.Utils;
 
@@ -39,6 +38,7 @@ public class BetaEnablerActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_beta_enabler);
 
         if (!Utils.isDeviceSupported(this)) {
             Log.d(TAG, "Device not supported.");
@@ -57,22 +57,25 @@ public class BetaEnablerActivity extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
-        setContentView(R.layout.activity_beta_enabler);
+        initBetaEnablerButton();
+    }
 
-        Button b = (Button) findViewById(R.id.beta_activator);
+    private void initBetaEnablerButton() {
+        Button button = findViewById(R.id.beta_activator);
 
-        if (!isBetaEnabled()) {
-            b.setEnabled(true);
-            b.setText(R.string.enable_beta);
-            b.setOnClickListener(new OnClickListener() {
+        if (!Prefs.isBetaEnabled(this)) {
+            button.setEnabled(true);
+            button.setText(R.string.enable_beta);
+            button.setOnClickListener(new OnClickListener() {
                 @Override
                 public void onClick(View v) {
-                    Utils.enableBeta(getApplicationContext());
-                    if (isBetaEnabled()) {
-                        Button b = (Button) findViewById(R.id.beta_activator);
-                        b.setEnabled(false);
-                        b.setText(R.string.beta_is_enabled);
-                        b.setOnClickListener(null);
+                    Prefs.enableBeta(BetaEnablerActivity.this);
+
+                    if (Prefs.isBetaEnabled(BetaEnablerActivity.this)) {
+                        Button button = findViewById(R.id.beta_activator);
+                        button.setEnabled(false);
+                        button.setText(R.string.beta_is_enabled);
+                        button.setOnClickListener(null);
                         final Handler handler = new Handler();
                         handler.postDelayed(new Runnable() {
                             @Override
@@ -88,10 +91,4 @@ public class BetaEnablerActivity extends AppCompatActivity {
             });
         }
     }
-
-    private boolean isBetaEnabled() {
-        SharedPreferences settings = getSharedPreferences(UpdaterActivity.FAIRPHONE_UPDATER_PREFERENCES, Context.MODE_PRIVATE);
-        return settings.getBoolean(UpdaterActivity.PREFERENCE_BETA_MODE, getResources().getBoolean(R.bool.defaultBetaStatus));
-    }
-
 }

@@ -43,13 +43,13 @@ import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import com.fairphone.updater.R;
 import com.fairphone.updater.UpdaterActivity.HeaderType;
 import com.fairphone.updater.UpdaterActivity.UpdaterState;
-import com.fairphone.updater.R;
-import com.fairphone.updater.UpdaterService;
 import com.fairphone.updater.data.DownloadableItem;
 import com.fairphone.updater.data.Version;
 import com.fairphone.updater.data.VersionParserHelper;
+import com.fairphone.updater.tools.Prefs;
 import com.fairphone.updater.tools.Utils;
 
 import java.io.File;
@@ -60,10 +60,11 @@ import androidx.appcompat.app.AlertDialog;
 @SuppressLint("ValidFragment")
 public class DownloadAndRestartFragment extends BaseFragment {
 
-    private static final int PROGRESS_BAR_UPDATE_FREQUENCY_IN_MILLIS = 1000;
-
     private static final String TAG = DownloadAndRestartFragment.class.getSimpleName();
+
+    private static final int PROGRESS_BAR_UPDATE_FREQUENCY_IN_MILLIS = 1000;
     private static final int GET_LATEST_DOWNLOAD_ID_RETRIES = 12;
+
     private boolean mIsZipInstall;
 
     private TextView mDownloadVersionName;
@@ -402,9 +403,6 @@ public class DownloadAndRestartFragment extends BaseFragment {
 
         @Override
         public void onReceive(Context context, Intent intent) {
-
-            mainActivity.getLatestUpdateDownloadIdFromSharedPreference();
-
             updateDownloadFile();
         }
     }
@@ -502,7 +500,7 @@ public class DownloadAndRestartFragment extends BaseFragment {
 
         // if there is a download ID on the shared preferences
         if (mLatestUpdateDownloadId == 0) {
-            mLatestUpdateDownloadId = mainActivity.getLatestUpdateDownloadIdFromSharedPreference();
+            mLatestUpdateDownloadId = Prefs.getLastUpdateDownloadId(requireContext());
 
             // invalid download Id
             if (mLatestUpdateDownloadId == 0) {
@@ -534,13 +532,13 @@ public class DownloadAndRestartFragment extends BaseFragment {
                 @SuppressLint("CommitPrefEdits")
                 @Override
                 public void run() {
-                    removeLastUpdateDownload();
+                    removeLastUpdateDownload(requireContext());
 
                     mainActivity.updateStatePreference(UpdaterState.NORMAL);
                     mainActivity.clearSelectedItems();
-                    clearConfigFile();
-                    Editor editor = mSharedPreferences.edit();
-                    editor.remove(UpdaterService.LAST_CONFIG_DOWNLOAD_IN_MS);
+                    clearConfigFile(requireContext());
+                    Editor editor = Prefs.getUpdaterPrefs(requireContext()).edit();
+                    editor.remove(Prefs.PREFERENCE_LAST_CONFIG_DOWNLOAD_IN_MS);
                     editor.commit();
 
                     try {
@@ -566,12 +564,12 @@ public class DownloadAndRestartFragment extends BaseFragment {
         }
     }
 
-    private void clearConfigFile() {
-        long cfgFile = mainActivity.getConfigFileDownloadIdFromSharedPreference();
-        if (cfgFile != 0 && mDownloadManager != null) {
-            mDownloadManager.remove(cfgFile);
+    private void clearConfigFile(Context context) {
+        long downloadId = Prefs.getLastConfigDownloadId(context);
+        if (downloadId != 0 && mDownloadManager != null) {
+            mDownloadManager.remove(downloadId);
         }
-        mainActivity.clearConfigFileDownloadId();
+        Prefs.setLastConfigDownloadId(context, 0L);
         VersionParserHelper.removeConfigFiles(mainActivity);
     }
 
@@ -594,8 +592,8 @@ public class DownloadAndRestartFragment extends BaseFragment {
     // ************************************************************************************
     // Update Removal
     // ************************************************************************************
-    void removeLastUpdateDownload() {
-        long latestUpdateDownloadId = mainActivity.getLatestUpdateDownloadIdFromSharedPreference();
+    private void removeLastUpdateDownload(Context context) {
+        long latestUpdateDownloadId = Prefs.getLastUpdateDownloadId(context);
         if (latestUpdateDownloadId != 0 && mDownloadManager != null) {
             // residue download ID
             mDownloadManager.remove(latestUpdateDownloadId);
@@ -713,7 +711,7 @@ public class DownloadAndRestartFragment extends BaseFragment {
             });
         }
 
-        removeLastUpdateDownload();
+        removeLastUpdateDownload(mainActivity);
 
         mainActivity.clearSelectedItems();
         mainActivity.updateStatePreference(UpdaterState.NORMAL);

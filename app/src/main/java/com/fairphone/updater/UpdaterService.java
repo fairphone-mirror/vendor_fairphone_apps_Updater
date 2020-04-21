@@ -18,7 +18,6 @@ package com.fairphone.updater;
 import android.app.DownloadManager;
 import android.app.DownloadManager.Request;
 import android.app.Notification;
-import android.app.NotificationManager;
 import android.app.PendingIntent;
 import android.app.Service;
 import android.app.TaskStackBuilder;
@@ -28,7 +27,6 @@ import android.content.Intent;
 import android.content.IntentFilter;
 import android.content.SharedPreferences;
 import android.content.SharedPreferences.Editor;
-import android.content.res.Resources;
 import android.database.Cursor;
 import android.net.ConnectivityManager;
 import android.net.Uri;
@@ -43,6 +41,7 @@ import com.fairphone.updater.data.Message;
 import com.fairphone.updater.data.UpdaterData;
 import com.fairphone.updater.data.Version;
 import com.fairphone.updater.data.VersionParserHelper;
+import com.fairphone.updater.tools.Prefs;
 import com.fairphone.updater.tools.PrivilegeChecker;
 import com.fairphone.updater.tools.RSAUtils;
 import com.fairphone.updater.tools.Utils;
@@ -60,89 +59,67 @@ import java.util.HashSet;
 import java.util.Locale;
 import java.util.Set;
 
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.core.app.NotificationCompat;
 
 
 public class UpdaterService extends Service {
 
-    public static final String LAST_CONFIG_DOWNLOAD_IN_MS = "LAST_CONFIG_DOWNLOAD_IN_MS";
     private static final int CONFIG_FILE_DOWNLOAD_TIMEOUT_MILLIS = 23500;
     public static final String EXTRA_FORCE_CONFIG_FILE_DOWNLOAD = "FORCE_DOWNLOAD";
 
     private static final String TAG = UpdaterService.class.getSimpleName();
 
-    public static final String PREFERENCE_LAST_CONFIG_DOWNLOAD_ID = "LastConfigDownloadId";
-    public static final String PREFERENCE_CONFIG_MD_5 = "CONFIG_MD5";
-
-    public static final String PREFERENCE_DISPLAYED_NOTIFICATION_MESSAGES = "DisplayedNotificationMessages";
-
     private static final int UPDATE_AVAILABLE_MESSAGE_ID = 0x01;
     private static final int NOTIFICATION_MESSAGE_ID = 0x42;
-
-    private DownloadManager mDownloadManager = null;
-    private DownloadBroadCastReceiver mDownloadBroadCastReceiver = null;
-
     private static final int MAX_DOWNLOAD_RETRIES = 3;
-    private int mDownloadRetries;
-    private long mLatestFileDownloadId;
-    private boolean mInternetConnectionAvailable;
-
-    private SharedPreferences mSharedPreferences;
-
     private final static long DOWNLOAD_GRACE_PERIOD_IN_MS = 24 /* hour */ * Utils.MINUTES_IN_HOUR /* minute */ * Utils.SECONDS_IN_MINUTE /* second */ * 1000 /* millisecond */;
-    private BroadcastReceiver networkStateReceiver;
+
+    private DownloadManager mDownloadManager;
+    private DownloadBroadCastReceiver mDownloadBroadCastReceiver;
+    private NetworkStateReceiver mNetworkStateReceiver;
+
+    private int mDownloadRetries;
+    private boolean mInternetConnectionAvailable;
 
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
         // remove the logs
-        clearDataLogs();
+        Utils.clearDataLogs();
 
         if (!Utils.isDeviceSupported(getApplicationContext()) || !PrivilegeChecker.isPrivilegedApp()) {
             stopSelf();
             return START_NOT_STICKY;
         }
-
-        mSharedPreferences = getApplicationContext().getSharedPreferences(UpdaterActivity.FAIRPHONE_UPDATER_PREFERENCES, MODE_PRIVATE);
-
-        mLatestFileDownloadId = mSharedPreferences.getLong(PREFERENCE_LAST_CONFIG_DOWNLOAD_ID, 0);
-
-        setupDownloadManager();
-
-        setupConnectivityMonitoring();
+        init(getApplicationContext());
 
         if (Utils.isInternetEnabled(getApplicationContext())) {
-            downloadConfigFile(intent != null && intent.getBooleanExtra(EXTRA_FORCE_CONFIG_FILE_DOWNLOAD, false));
+            boolean forceDownload = intent != null && intent.getBooleanExtra(EXTRA_FORCE_CONFIG_FILE_DOWNLOAD, false);
+            downloadConfigFile(getApplicationContext(), forceDownload);
         }
 
         return Service.START_STICKY;
     }
 
-    private void downloadConfigFile(boolean forceDownload) {
+    private void init(Context context) {
+        setupDownloadManager(context);
+        setupConnectivityMonitoring(context);
+    }
+
+    private void downloadConfigFile(Context context, boolean forceDownload) {
+        SharedPreferences prefs = Prefs.getUpdaterPrefs(context);
         long now = System.currentTimeMillis();
-        long last_download = mSharedPreferences.getLong(LAST_CONFIG_DOWNLOAD_IN_MS, 0L);
+        long last_download = prefs.getLong(Prefs.PREFERENCE_LAST_CONFIG_DOWNLOAD_IN_MS, 0L);
         if (forceDownload || now > (last_download + DOWNLOAD_GRACE_PERIOD_IN_MS)) {
             Log.i(TAG, "Downloading updater configuration file.");
             // remove the old file if its still there for some reason
-            removeLatestFileDownload(getApplicationContext());
+            removeLatestFileDownload(context);
 
             // start the download of the latest file
-            startDownloadLatest();
+            startDownloadLatest(context);
 
-            mSharedPreferences.edit().putLong(LAST_CONFIG_DOWNLOAD_IN_MS, now).apply();
-        }
-    }
-
-    private static void clearDataLogs() {
-        try {
-            Log.d(TAG, "Clearing dump log data...");
-            Process p = Runtime.getRuntime().exec("rm /data/log_other_mode/*_log");
-            try {
-                p.waitFor();
-            } catch (InterruptedException e) {
-                e.printStackTrace();
-            }
-        } catch (IOException e) {
-            Log.d(TAG, "Clearing dump log data failed: " + e.getLocalizedMessage());
+            prefs.edit().putLong(Prefs.PREFERENCE_LAST_CONFIG_DOWNLOAD_IN_MS, now).apply();
         }
     }
 
@@ -151,28 +128,23 @@ public class UpdaterService extends Service {
         return null;
     }
 
-    void startDownloadLatest() {
-        Resources resources = getApplicationContext().getResources();
-        String downloadLink = getConfigDownloadLink(getApplicationContext());
+    private void startDownloadLatest(@NonNull final Context context) {
+        String downloadLink = getConfigDownloadLink(context);
+        String fileName = context.getString(R.string.configFilename) + context.getString(R.string.config_zip);
         // set the download for the latest version on the download manager
-        Request request = createDownloadRequest(downloadLink, resources.getString(R.string.configFilename) + resources.getString(R.string.config_zip));
-        request.setNotificationVisibility(Request.VISIBILITY_HIDDEN);
+        Request request = createDownloadRequest(context, downloadLink, fileName);
 
         if (request != null && mDownloadManager != null) {
-            // Allow download over mobile data and Wi-Fi
-            request.setAllowedNetworkTypes(Request.NETWORK_MOBILE | Request.NETWORK_WIFI);
-
             //Guarantee that only we have only one download
-            long oldDownloadId = mSharedPreferences.getLong(PREFERENCE_LAST_CONFIG_DOWNLOAD_ID, 0);
+            long oldDownloadId = Prefs.getLastConfigDownloadId(context);
             if (oldDownloadId != 0) {
                 mDownloadManager.remove(oldDownloadId);
-                saveLatestDownloadId(0);
+                saveLatestDownloadId(context, 0);
             }
 
-            mLatestFileDownloadId = mDownloadManager.enqueue(request);
-            saveLatestDownloadId(mLatestFileDownloadId);
+            final long currentId = mDownloadManager.enqueue(request);
+            saveLatestDownloadId(context, currentId);
 
-            final long currentId = mLatestFileDownloadId;
             // Cancel download if it is stuck since DownloadManager doesn't seem able to do it.
             new Handler().postAtTime(new Runnable() {
                 @Override
@@ -182,7 +154,8 @@ public class UpdaterService extends Service {
                         public void run() {
                             Log.w(TAG, "Configuration file download timed out");
                             mDownloadManager.remove(currentId);
-                            mSharedPreferences.edit().remove(LAST_CONFIG_DOWNLOAD_IN_MS).apply();
+                            SharedPreferences.Editor editor = Prefs.getUpdaterPrefs(context).edit();
+                            editor.remove(Prefs.PREFERENCE_LAST_CONFIG_DOWNLOAD_IN_MS).apply();
                         }
                     });
                 }
@@ -195,27 +168,18 @@ public class UpdaterService extends Service {
         }
     }
 
-    private void saveLatestDownloadId(long id) {
-        mLatestFileDownloadId = id;
-        Editor editor = mSharedPreferences.edit();
-        editor.putLong(PREFERENCE_LAST_CONFIG_DOWNLOAD_ID, id);
-        editor.commit();
+    private void saveLatestDownloadId(Context context, long newDownloadId) {
+        Prefs.setLastConfigDownloadId(context, newDownloadId);
     }
 
     private String getConfigDownloadLink(Context context) {
-
-        Resources resources = context.getResources();
-
         StringBuilder sb = new StringBuilder();
-        String download_url = mSharedPreferences.getString(UpdaterActivity.PREFERENCE_OTA_DOWNLOAD_URL, getResources().getString(R.string.downloadUrl));
-
+        String download_url = Prefs.getOtaDownloadUrl(context);
         sb.append(download_url);
         sb.append(Build.BOARD);
         sb.append("/");
-
-        sb.append(resources.getString(R.string.configFilename));
-
-        sb.append(resources.getString(R.string.config_zip));
+        sb.append(context.getString(R.string.configFilename));
+        sb.append(context.getString(R.string.config_zip));
 
         addUrlParameters(context, sb);
 
@@ -226,9 +190,10 @@ public class UpdaterService extends Service {
         return downloadLink;
     }
 
+    //TODO: Refactor method
     private static void addUrlParameters(Context context, StringBuilder sb) {
         sb.append("?");
-        Version currentVersion = VersionParserHelper.getDeviceVersion(context.getApplicationContext());
+        Version currentVersion = VersionParserHelper.getDeviceVersion(context);
 
         if (currentVersion != null) {
             try {
@@ -238,8 +203,8 @@ public class UpdaterService extends Service {
                 if (Build.BOARD.equalsIgnoreCase(context.getResources().getString(R.string.fp2_board))) {
                     sb.append("&bp=").append(URLEncoder.encode(String.valueOf(currentVersion.getBasebandVersion()), defaultCharset));
                 }
-                sb.append("&u=").append(URLEncoder.encode(String.valueOf(Utils.getVersionCode(context.getApplicationContext())), defaultCharset));
-                if (UpdaterActivity.BETA_MODE_ENABLED) {
+                sb.append("&u=").append(URLEncoder.encode(String.valueOf(Utils.getVersionCode(context)), defaultCharset));
+                if (Prefs.isBetaEnabled(context)) {
                     sb.append("&beta=").append(BetaEnablerActivity.BETA_ENABLED);
                 }
                 if (UpdaterActivity.DEV_MODE_ENABLED) {
@@ -251,11 +216,8 @@ public class UpdaterService extends Service {
         }
     }
 
-    private static void setNotification(Context currentContext) {
-        Context context = currentContext.getApplicationContext();
-
-        NotificationManager manager = (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
-
+    //TODO: Migrate to use Notification Channels(compulsory from A8)
+    private static void setNotification(Context context) {
         NotificationCompat.Builder builder =
                 new NotificationCompat.Builder(context).setSmallIcon(R.drawable.ic_stat_updater)
                         .setContentTitle(context.getResources().getString(R.string.app_full_name))
@@ -263,25 +225,17 @@ public class UpdaterService extends Service {
 
         Intent resultIntent = new Intent(context, UpdaterActivity.class);
         TaskStackBuilder stackBuilder = TaskStackBuilder.create(context);
-
         stackBuilder.addParentStack(UpdaterActivity.class);
-
         stackBuilder.addNextIntent(resultIntent);
         PendingIntent resultPendingIntent = stackBuilder.getPendingIntent(0, PendingIntent.FLAG_UPDATE_CURRENT);
-
         builder.setContentIntent(resultPendingIntent);
 
-        Notification notificationWhileRunnig = builder.build();
-
-        // Add notification
-        manager.notify(UPDATE_AVAILABLE_MESSAGE_ID, notificationWhileRunnig);
+        // Display notification
+        Utils.getNotificationManager(context).notify(UPDATE_AVAILABLE_MESSAGE_ID, builder.build());
     }
 
-    private static void setNotificationMessage(Context currentContext, Message message) {
-        Context context = currentContext.getApplicationContext();
-
-        NotificationManager manager = (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
-
+    //TODO: Migrate to use Notification Channels(compulsory from A8)
+    private static void setNotificationMessage(Context context, Message message) {
         NotificationCompat.Builder builder =
                 new NotificationCompat.Builder(context).setSmallIcon(R.drawable.ic_stat_updater)
                         .setContentTitle(message.getTitle(Locale.getDefault().getLanguage()))
@@ -293,28 +247,28 @@ public class UpdaterService extends Service {
                         );
 
         Intent resultIntent = new Intent(Intent.ACTION_VIEW, Uri.parse(message.getUrl()));
-
         PendingIntent resultPendingIntent = PendingIntent.getActivity(context, 0, resultIntent, 0);
-
         builder.setContentIntent(resultPendingIntent);
-
         Notification notificationWhileRunning = builder.build();
 
-        // Add notification
-        manager.notify(NOTIFICATION_MESSAGE_ID, notificationWhileRunning);
+        // Display notification
+        Utils.getNotificationManager(context).notify(NOTIFICATION_MESSAGE_ID, notificationWhileRunning);
     }
 
-    private Request createDownloadRequest(String url, String fileName) {
-
-        Resources resources = getApplicationContext().getResources();
+    @Nullable
+    private static Request createDownloadRequest(Context context, String url, String fileName) {
         Request request;
 
         try {
             request = new Request(Uri.parse(url));
-            request.setDestinationInExternalFilesDir(getApplicationContext(), null, fileName);
-            request.setAllowedNetworkTypes(DownloadManager.Request.NETWORK_WIFI);
+            request.setDestinationInExternalFilesDir(context, null, fileName);
+            request.setTitle(context.getString(R.string.fairphone_update_message_title));
+            // Allow download over mobile data and Wi-Fi
+            request.setAllowedNetworkTypes(Request.NETWORK_MOBILE | Request.NETWORK_WIFI);
+            // Don't allow download over roaming
             request.setAllowedOverRoaming(false);
-            request.setTitle(resources.getString(R.string.fairphone_update_message_title));
+            // Let the notification stay hidden to don't bother user
+            request.setNotificationVisibility(Request.VISIBILITY_HIDDEN);
         } catch (Exception e) {
             Log.e(TAG, "Error creating request: " + e.getMessage());
             request = null;
@@ -323,65 +277,32 @@ public class UpdaterService extends Service {
         return request;
     }
 
-    private void setupConnectivityMonitoring() {
-
-        if (networkStateReceiver == null) {
+    private void setupConnectivityMonitoring(Context context) {
+        if (mNetworkStateReceiver == null) {
             // Check current connectivity status
-            mInternetConnectionAvailable = Utils.isInternetEnabled(getApplicationContext());
-
+            mInternetConnectionAvailable = Utils.isInternetEnabled(context);
             // Setup monitoring for future connectivity status changes
-            networkStateReceiver = new BroadcastReceiver() {
-                @Override
-                public void onReceive(Context context, Intent intent) {
-                    if (intent.getBooleanExtra(ConnectivityManager.EXTRA_NO_CONNECTIVITY, false)) {
-                        Log.i(TAG, "Lost network connectivity.");
-                        mInternetConnectionAvailable = false;
-                        if (mLatestFileDownloadId != 0 && mDownloadManager != null) {
-                            onDownloadStatus(mLatestFileDownloadId, new Runnable() {
-                                @Override
-                                public void run() {
-                                    Log.d(TAG, "Removing pending download.");
-                                    mDownloadManager.remove(mLatestFileDownloadId);
-                                    saveLatestDownloadId(0);
-                                }
-                            });
-                        }
-                    } else {
-                        int conn_type = intent.getIntExtra(ConnectivityManager.EXTRA_NETWORK_TYPE, ConnectivityManager.TYPE_DUMMY);
-                        if (conn_type == ConnectivityManager.TYPE_WIFI || conn_type == ConnectivityManager.TYPE_MOBILE) {
-                            Log.i(TAG, "Network connectivity potentially available.");
-                            if (!mInternetConnectionAvailable) {
-                                downloadConfigFile(false);
-                            }
-                            mInternetConnectionAvailable = true;
-                        }
-                    }
-                }
-            };
-
+            mNetworkStateReceiver = new NetworkStateReceiver();
             IntentFilter filter = new IntentFilter(ConnectivityManager.CONNECTIVITY_ACTION);
-            registerReceiver(networkStateReceiver, filter);
-
+            context.registerReceiver(mNetworkStateReceiver, filter);
         }
     }
 
-    private void setupDownloadManager() {
+    private void setupDownloadManager(Context context) {
         if (mDownloadManager == null) {
             mDownloadManager = (DownloadManager) getSystemService(Context.DOWNLOAD_SERVICE);
         }
-
         if (mDownloadBroadCastReceiver == null) {
             mDownloadBroadCastReceiver = new DownloadBroadCastReceiver();
-
-            getApplicationContext().registerReceiver(mDownloadBroadCastReceiver, new IntentFilter(DownloadManager.ACTION_DOWNLOAD_COMPLETE));
+            IntentFilter intentFilter = new IntentFilter(DownloadManager.ACTION_DOWNLOAD_COMPLETE);
+            context.registerReceiver(mDownloadBroadCastReceiver, intentFilter);
         }
     }
 
     private static void copyConfigToData(Context context) throws IOException {
-        Resources resources = context.getApplicationContext().getResources();
         String targetPath = context.getExternalFilesDir(null).getAbsolutePath() + File.separator;
-        FileInputStream inStream = new FileInputStream(targetPath + resources.getString(R.string.configFilename) + resources.getString(R.string.config_xml));
-        FileOutputStream outStream = context.openFileOutput(resources.getString(R.string.configFilename) + resources.getString(R.string.config_xml), MODE_PRIVATE);
+        FileInputStream inStream = new FileInputStream(targetPath + context.getString(R.string.configFilename) + context.getString(R.string.config_xml));
+        FileOutputStream outStream = context.openFileOutput(context.getString(R.string.configFilename) + context.getString(R.string.config_xml), Context.MODE_PRIVATE);
         FileChannel inChannel = inStream.getChannel();
         FileChannel outChannel = outStream.getChannel();
         inChannel.transferTo(0, inChannel.size(), outChannel);
@@ -390,23 +311,22 @@ public class UpdaterService extends Service {
     }
 
     private static void checkVersionValidation(Context context) {
-        Version latestVersion = VersionParserHelper.getLatestVersion(context.getApplicationContext());
-        Version currentVersion = VersionParserHelper.getDeviceVersion(context.getApplicationContext());
+        Version latestVersion = VersionParserHelper.getLatestVersion(context);
+        Version currentVersion = VersionParserHelper.getDeviceVersion(context);
         if (latestVersion != null) {
             if (latestVersion.isNewerVersionThan(currentVersion)) {
                 setNotification(context);
             }
         }
-
         // to update the activity
         Intent updateIntent = new Intent(UpdaterActivity.FAIRPHONE_UPDATER_NEW_VERSION_RECEIVED);
         context.sendBroadcast(updateIntent);
     }
 
     private static void checkMessages(Context context) {
-        SharedPreferences sharedPreferences = context.getApplicationContext().getSharedPreferences(UpdaterActivity.FAIRPHONE_UPDATER_PREFERENCES, MODE_PRIVATE);
+        SharedPreferences prefs = Prefs.getUpdaterPrefs(context);
         if (!UpdaterData.getInstance().isMessageListEmpty()) {
-            final Set<String> displayedMessages = sharedPreferences.getStringSet(PREFERENCE_DISPLAYED_NOTIFICATION_MESSAGES, Collections.EMPTY_SET);
+            final Set<String> displayedMessages = prefs.getStringSet(Prefs.PREFERENCE_DISPLAYED_NOTIFICATION_MESSAGES, Collections.EMPTY_SET);
 
             // The list is already sorted
             for (Message message : UpdaterData.getInstance().getMessageList()) {
@@ -416,18 +336,15 @@ public class UpdaterService extends Service {
                 }
 
                 // Hurray, we found a message to display!
-
                 if (Utils.getCurrentDate() < message.getExpiryDate()) {
                     setNotificationMessage(context, message);
 
                     final Set<String> updatedDisplayedMessages = new HashSet<>(displayedMessages);
                     updatedDisplayedMessages.add(message.getId());
 
-                    final Editor editor = sharedPreferences.edit();
-                    editor.putStringSet(PREFERENCE_DISPLAYED_NOTIFICATION_MESSAGES, updatedDisplayedMessages);
-
+                    final Editor editor = prefs.edit();
+                    editor.putStringSet(Prefs.PREFERENCE_DISPLAYED_NOTIFICATION_MESSAGES, updatedDisplayedMessages);
                     editor.apply();
-
                     break;
                 }
 
@@ -436,25 +353,18 @@ public class UpdaterService extends Service {
         }
     }
 
-    public static boolean readUpdaterData(Context context) {
-        Version latestVersion = VersionParserHelper.getLatestVersion(context.getApplicationContext());
-        return latestVersion != null;
-    }
-
     public static boolean updateUpdaterData(Context context) {
-
         boolean retVal = false;
-        Resources resources = context.getApplicationContext().getResources();
         String targetPath = context.getExternalFilesDir(null).getAbsolutePath() + File.separator;
 
-        String filePath = targetPath + resources.getString(R.string.configFilename) + resources.getString(R.string.config_zip);
+        String filePath = targetPath + context.getString(R.string.configFilename) + context.getString(R.string.config_zip);
 
         File file = new File(filePath);
 
         if (file.exists()) {
             String md5sum = Utils.calculateMD5(file);
-            SharedPreferences sp = context.getApplicationContext().getSharedPreferences(UpdaterActivity.FAIRPHONE_UPDATER_PREFERENCES, MODE_PRIVATE);
-            if (sp.getString(PREFERENCE_CONFIG_MD_5, "").equals(md5sum)) {
+            SharedPreferences prefs = Prefs.getUpdaterPrefs(context);
+            if (prefs.getString(Prefs.PREFERENCE_CONFIG_MD_5, "").equals(md5sum)) {
                 retVal = true;
             } else {
                 if (RSAUtils.checkFileSignature(context, filePath, targetPath)) {
@@ -463,7 +373,7 @@ public class UpdaterService extends Service {
                         checkVersionValidation(context);
                         checkMessages(context);
                         retVal = true;
-                        sp.edit().putString(PREFERENCE_CONFIG_MD_5, md5sum).apply();
+                        prefs.edit().putString(Prefs.PREFERENCE_CONFIG_MD_5, md5sum).apply();
                     } catch (IOException e) {
                         Log.e(TAG, "Failed to store configuration " + e.getLocalizedMessage());
                         retVal = false;
@@ -473,7 +383,6 @@ public class UpdaterService extends Service {
                     if (notDeleted) {
                         Log.d(TAG, "Unable to delete " + file.getAbsolutePath());
                     }
-
                 }
             }
         } else {
@@ -484,9 +393,10 @@ public class UpdaterService extends Service {
     }
 
     private void removeLatestFileDownload(Context context) {
-        if (mLatestFileDownloadId != 0 && mDownloadManager != null) {
-            mDownloadManager.remove(mLatestFileDownloadId);
-            saveLatestDownloadId(0);
+        long lastConfigDownloadId = Prefs.getLastConfigDownloadId(context);
+        if (lastConfigDownloadId != 0 && mDownloadManager != null) {
+            mDownloadManager.remove(lastConfigDownloadId);
+            saveLatestDownloadId(context, 0);
         }
         VersionParserHelper.removeConfigFiles(context);
     }
@@ -497,7 +407,7 @@ public class UpdaterService extends Service {
         boolean removeReceiver = true;
         removeLatestFileDownload(context);
         if (mDownloadRetries < MAX_DOWNLOAD_RETRIES) {
-            startDownloadLatest();
+            startDownloadLatest(context);
             mDownloadRetries++;
             removeReceiver = false;
         }
@@ -510,15 +420,7 @@ public class UpdaterService extends Service {
             int status = cursor.getInt(cursor.getColumnIndex(DownloadManager.COLUMN_STATUS));
             switch (status) {
                 case DownloadManager.STATUS_PAUSED:
-                    if (ifRunning != null) {
-                        ifRunning.run();
-                    }
-                    break;
                 case DownloadManager.STATUS_PENDING:
-                    if (ifRunning != null) {
-                        ifRunning.run();
-                    }
-                    break;
                 case DownloadManager.STATUS_RUNNING:
                     if (ifRunning != null) {
                         ifRunning.run();
@@ -536,21 +438,22 @@ public class UpdaterService extends Service {
     }
 
     private class DownloadBroadCastReceiver extends BroadcastReceiver {
-
         @Override
         public void onReceive(Context context, Intent intent) {
+            if (!DownloadManager.ACTION_DOWNLOAD_COMPLETE.equals(intent.getAction())) {
+                return;
+            }
 
             boolean removeReceiver = false;
             DownloadManager.Query query = new DownloadManager.Query();
-
-            query.setFilterById(mLatestFileDownloadId);
+            long lastConfigDownloadId = Prefs.getLastConfigDownloadId(context);
+            query.setFilterById(lastConfigDownloadId);
 
             Cursor cursor = mDownloadManager != null ? mDownloadManager.query(query) : null;
 
             if (cursor != null && cursor.moveToFirst()) {
                 int columnIndex = cursor.getColumnIndex(DownloadManager.COLUMN_STATUS);
                 int status = cursor.getInt(columnIndex);
-                Resources resources = context.getApplicationContext().getResources();
 
                 switch (status) {
                     case DownloadManager.STATUS_SUCCESSFUL: {
@@ -559,7 +462,7 @@ public class UpdaterService extends Service {
                         if (updateUpdaterData(context)) {
                             removeLatestFileDownload(context);
                         } else {
-                            Toast.makeText(getApplicationContext(), resources.getString(R.string.invalid_signature_download_message), Toast.LENGTH_LONG).show();
+                            Toast.makeText(context, context.getString(R.string.invalid_signature_download_message), Toast.LENGTH_LONG).show();
                             removeReceiver = retryDownload(context);
                         }
                         break;
@@ -570,7 +473,7 @@ public class UpdaterService extends Service {
                         break;
                     }
                     default: {
-                        Log.d(TAG, "Status broadcast on mLatestFileDownloadId (" + mLatestFileDownloadId + "): " + status);
+                        Log.d(TAG, "Status broadcast on mLatestFileDownloadId (" + lastConfigDownloadId + "): " + status);
                     }
                 }
             }
@@ -581,7 +484,41 @@ public class UpdaterService extends Service {
 
             if (removeReceiver) {
                 Log.d(TAG, "Configuration download failed. Clearing grace period.");
-                mSharedPreferences.edit().remove(LAST_CONFIG_DOWNLOAD_IN_MS).apply();
+                SharedPreferences.Editor editor = Prefs.getUpdaterPrefs(context).edit();
+                editor.remove(Prefs.PREFERENCE_LAST_CONFIG_DOWNLOAD_IN_MS).apply();
+            }
+        }
+    }
+
+    private class NetworkStateReceiver extends BroadcastReceiver {
+        @Override
+        public void onReceive(final Context context, Intent intent) {
+            if (!ConnectivityManager.CONNECTIVITY_ACTION.equals(intent.getAction())) {
+                return;
+            }
+            if (intent.getBooleanExtra(ConnectivityManager.EXTRA_NO_CONNECTIVITY, false)) {
+                Log.i(TAG, "Lost network connectivity.");
+                mInternetConnectionAvailable = false;
+                final long lastConfigDownloadId = Prefs.getLastConfigDownloadId(context);
+                if (lastConfigDownloadId != 0 && mDownloadManager != null) {
+                    onDownloadStatus(lastConfigDownloadId, new Runnable() {
+                        @Override
+                        public void run() {
+                            Log.d(TAG, "Removing pending download.");
+                            mDownloadManager.remove(lastConfigDownloadId);
+                            saveLatestDownloadId(context, 0);
+                        }
+                    });
+                }
+            } else {
+                int conn_type = intent.getIntExtra(ConnectivityManager.EXTRA_NETWORK_TYPE, ConnectivityManager.TYPE_DUMMY);
+                if (conn_type == ConnectivityManager.TYPE_WIFI || conn_type == ConnectivityManager.TYPE_MOBILE) {
+                    Log.i(TAG, "Network connectivity potentially available.");
+                    if (!mInternetConnectionAvailable) {
+                        downloadConfigFile(context, false);
+                    }
+                    mInternetConnectionAvailable = true;
+                }
             }
         }
     }

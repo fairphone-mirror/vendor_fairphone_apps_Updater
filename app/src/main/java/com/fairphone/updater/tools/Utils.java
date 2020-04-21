@@ -17,13 +17,13 @@ package com.fairphone.updater.tools;
 
 import android.app.AlarmManager;
 import android.app.DownloadManager;
+import android.app.NotificationManager;
 import android.app.PendingIntent;
 import android.app.admin.DevicePolicyManager;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.IntentFilter;
-import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.database.Cursor;
 import android.net.ConnectivityManager;
@@ -91,6 +91,29 @@ public class Utils {
     // **************************************************************************************************************
     // HELPERS
     // **************************************************************************************************************
+
+    public static boolean isConfigLoaded(Context context) {
+        Version latestVersion = VersionParserHelper.getLatestVersion(context);
+        return latestVersion != null;
+    }
+
+    public static NotificationManager getNotificationManager(Context context) {
+        return (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
+    }
+
+    public static void clearDataLogs() {
+        try {
+            Log.d(TAG, "Clearing dump log data...");
+            Process p = Runtime.getRuntime().exec("rm /data/log_other_mode/*_log");
+            try {
+                p.waitFor();
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
+        } catch (IOException e) {
+            Log.d(TAG, "Clearing dump log data failed: " + e.getLocalizedMessage());
+        }
+    }
 
     public static boolean checkMD5(String md5, File updateFile) {
 
@@ -274,13 +297,6 @@ public class Utils {
             result = defaultValue;
         }
         return result;
-    }
-
-    public static void enableBeta(Context context) {
-        SharedPreferences settings = context.getSharedPreferences(UpdaterActivity.FAIRPHONE_UPDATER_PREFERENCES, Context.MODE_PRIVATE);
-        SharedPreferences.Editor editor = settings.edit();
-        editor.putBoolean(UpdaterActivity.PREFERENCE_BETA_MODE, true);
-        editor.commit();
     }
 
     public static String getOtaPackagePath(Context context, DownloadableItem item) {

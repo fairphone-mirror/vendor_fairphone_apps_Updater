@@ -38,6 +38,7 @@ import com.fairphone.updater.data.Version;
 import com.fairphone.updater.data.VersionParserHelper;
 import com.fairphone.updater.fragments.DownloadAndRestartFragment;
 import com.fairphone.updater.fragments.MainFragment;
+import com.fairphone.updater.tools.Prefs;
 import com.fairphone.updater.tools.PrivilegeChecker;
 import com.fairphone.updater.tools.Utils;
 
@@ -55,28 +56,14 @@ public class UpdaterActivity extends AppCompatActivity {
 
     public static final String FAIRPHONE_UPDATER_NEW_VERSION_RECEIVED = "UpdaterActivity.NEW.VERSION.RECEIVED";
 
-    public static final String PREFERENCE_CURRENT_UPDATER_STATE = "CurrentUpdaterState";
-
-    private static final String PREFERENCE_DOWNLOAD_ID = "LatestUpdateDownloadId";
-
-    public static final String FAIRPHONE_UPDATER_PREFERENCES = "FairphoneUpdaterPreferences";
-
-    public static final String PREFERENCE_SELECTED_VERSION_NUMBER = "SelectedVersionNumber";
-
-    public static final String PREFERENCE_SELECTED_VERSION_TYPE = "SelectedVersionImageType";
-
     public static final String FAIRPHONE_UPDATER_CONFIG_DOWNLOAD_FAILED = "UpdaterActivity.Config.File.Download.FAILED";
 
     public static final String FAIRPHONE_UPDATER_CONFIG_DOWNLOAD_LINK = "UpdaterActivity.ConfigFile.Download.LINK";
 
-    public static final String PREFERENCE_OTA_DOWNLOAD_URL = "OtaDownloadUrl";
-
-    public static final String PREFERENCE_BETA_MODE = "BetaMode";
-
     private static final String TAG_FIRST_FRAGMENT = "FIRST_FRAGMENT";
+
     private String mZipPath;
     private AlertDialog internetOffDialog;
-
 
     public static enum UpdaterState {
         NORMAL, DOWNLOAD, PREINSTALL, ZIP_INSTALL
@@ -89,10 +76,8 @@ public class UpdaterActivity extends AppCompatActivity {
     private UpdaterState mCurrentState;
     private SharedPreferences mSharedPreferences;
 
-    private long mLatestUpdateDownloadId;
-
     public static boolean DEV_MODE_ENABLED;
-    public static boolean BETA_MODE_ENABLED;
+
     public static String otaDevDownloadUrl = "";
 
     private TextView headerMainFairphoneText;
@@ -123,7 +108,7 @@ public class UpdaterActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        mSharedPreferences = getSharedPreferences(FAIRPHONE_UPDATER_PREFERENCES, MODE_PRIVATE);
+        mSharedPreferences = Prefs.getUpdaterPrefs(this);
 
         onNewIntent(getIntent());
 
@@ -131,14 +116,9 @@ public class UpdaterActivity extends AppCompatActivity {
 
         DEV_MODE_ENABLED = false;
 
-        otaDevDownloadUrl = "";
-
-        String otaDownloadUrl = getResources().getString(R.string.downloadUrl);
-
         // reset download URL
-        Editor editor = mSharedPreferences.edit();
-        editor.putString(PREFERENCE_OTA_DOWNLOAD_URL, otaDownloadUrl);
-        editor.apply();
+        otaDevDownloadUrl = "";
+        Prefs.setOtaDownloadUrl(this, getString(R.string.downloadUrl));
 
         // get system data
         mDeviceVersion = VersionParserHelper.getDeviceVersion(this);
@@ -157,14 +137,12 @@ public class UpdaterActivity extends AppCompatActivity {
             return;
         }
 
-        setupBetaStatus();
-
         // check current state
         mCurrentState = getCurrentUpdaterState();
 
-        boolean isConfigLoaded = UpdaterService.readUpdaterData(this);
+        boolean isConfigLoaded = Utils.isConfigLoaded(this);
         if (!isConfigLoaded) {
-            mSharedPreferences.edit().remove(UpdaterService.LAST_CONFIG_DOWNLOAD_IN_MS).apply();
+            mSharedPreferences.edit().remove(Prefs.PREFERENCE_LAST_CONFIG_DOWNLOAD_IN_MS).apply();
         }
 
         if (mDeviceVersion != null) {
@@ -182,25 +160,20 @@ public class UpdaterActivity extends AppCompatActivity {
         startService();
     }
 
-
-    void setupBetaStatus() {
-        BETA_MODE_ENABLED = mSharedPreferences.getBoolean(PREFERENCE_BETA_MODE, getResources().getBoolean(R.bool.defaultBetaStatus));
-    }
-
     void getSelectedVersionFromSharedPreferences() {
-        String versionImageType = mSharedPreferences.getString(PREFERENCE_SELECTED_VERSION_TYPE, "");
+        String versionImageType = mSharedPreferences.getString(Prefs.PREFERENCE_SELECTED_VERSION_TYPE, "");
         String versionNumber = "0";
         try {
-            versionNumber = mSharedPreferences.getString(PREFERENCE_SELECTED_VERSION_NUMBER, "0");
+            versionNumber = mSharedPreferences.getString(Prefs.PREFERENCE_SELECTED_VERSION_NUMBER, "0");
         } catch (ClassCastException e) {
-            versionNumber = Integer.toString(mSharedPreferences.getInt(PREFERENCE_SELECTED_VERSION_NUMBER, 0));
+            versionNumber = Integer.toString(mSharedPreferences.getInt(Prefs.PREFERENCE_SELECTED_VERSION_NUMBER, 0));
         }
         mSelectedVersion = UpdaterData.getInstance().getVersion(versionImageType, versionNumber);
     }
 
     public UpdaterState getCurrentUpdaterState() {
 
-        String currentState = mSharedPreferences.getString(PREFERENCE_CURRENT_UPDATER_STATE, null);
+        String currentState = mSharedPreferences.getString(Prefs.PREFERENCE_CURRENT_UPDATER_STATE, null);
 
         if (TextUtils.isEmpty(currentState)) {
             currentState = UpdaterState.NORMAL.name();
@@ -211,24 +184,10 @@ public class UpdaterActivity extends AppCompatActivity {
         return UpdaterState.valueOf(currentState);
     }
 
-    long getLongPreference(String key) {
-        return mSharedPreferences.getLong(key, 0);
-    }
-
-    void savePreference(String key, long value) {
-        Editor editor = mSharedPreferences.edit();
-
-        editor.putLong(key, value);
-
-        editor.commit();
-    }
-
     public void changeOTADownloadURL(String newUrl) {
         otaDevDownloadUrl = TextUtils.isEmpty(newUrl) ? getResources().getString(R.string.downloadUrl) : newUrl;
 
-        Editor editor = mSharedPreferences.edit();
-        editor.putString(PREFERENCE_OTA_DOWNLOAD_URL, otaDevDownloadUrl);
-        editor.commit();
+        Prefs.setOtaDownloadUrl(this, otaDevDownloadUrl);
     }
 
     public void forceConfigDownload() {
@@ -252,7 +211,7 @@ public class UpdaterActivity extends AppCompatActivity {
     }
 
     private void setupHeader() {
-        if (BETA_MODE_ENABLED) {
+        if (Prefs.isBetaEnabled(this)) {
             String input = "<br /><small><font color=" + getColor(R.color.design_pink) + ">" + getString(R.string.beta_mode) + "</font></small>";
             headerMainFairphoneText.append(Html.fromHtml(input));
         }
@@ -469,17 +428,11 @@ public class UpdaterActivity extends AppCompatActivity {
 
     private void clearSelectedVersion(String versionNumber, String versionImageType) {
         Editor editor = mSharedPreferences.edit();
-        editor.putString(PREFERENCE_SELECTED_VERSION_NUMBER, versionNumber);
-        editor.putString(PREFERENCE_SELECTED_VERSION_TYPE, versionImageType);
+        editor.putString(Prefs.PREFERENCE_SELECTED_VERSION_NUMBER, versionNumber);
+        editor.putString(Prefs.PREFERENCE_SELECTED_VERSION_TYPE, versionImageType);
         editor.commit();
 
         mSelectedVersion = null;
-    }
-
-    public void resetLastUpdateDownloadId() {
-        mLatestUpdateDownloadId = 0;
-        savePreference(PREFERENCE_DOWNLOAD_ID, mLatestUpdateDownloadId);
-        setSelectedVersion(null);
     }
 
     private Version getLatestVersionFromConfig() {
@@ -552,7 +505,7 @@ public class UpdaterActivity extends AppCompatActivity {
             updateStatePreference(TextUtils.isEmpty(mZipPath) ? UpdaterState.NORMAL : UpdaterState.ZIP_INSTALL);
         }
 
-        boolean isConfigLoaded = UpdaterService.readUpdaterData(this);
+        boolean isConfigLoaded = Utils.isConfigLoaded(this);
         mDeviceVersion = VersionParserHelper.getDeviceVersion(this);
 
         if (mDeviceVersion != null) {
@@ -600,41 +553,22 @@ public class UpdaterActivity extends AppCompatActivity {
 
         Editor editor = mSharedPreferences.edit();
 
-        editor.putString(PREFERENCE_CURRENT_UPDATER_STATE, mCurrentState.name());
+        editor.putString(Prefs.PREFERENCE_CURRENT_UPDATER_STATE, mCurrentState.name());
 
         editor.commit();
     }
 
     public long getLatestDownloadId() {
-        return mLatestUpdateDownloadId;
+        return Prefs.getLastUpdateDownloadId(this);
     }
 
-    public long getLatestUpdateDownloadIdFromSharedPreference() {
-        if (mLatestUpdateDownloadId == 0) {
-            mLatestUpdateDownloadId = getLongPreference(PREFERENCE_DOWNLOAD_ID);
-        }
-        return mLatestUpdateDownloadId;
-    }
-
-    public void saveLatestUpdateDownloadId(long latestUpdateDownloadId) {
-        mLatestUpdateDownloadId = latestUpdateDownloadId;
-        savePreference(PREFERENCE_DOWNLOAD_ID, mLatestUpdateDownloadId);
-    }
-
-    public long getConfigFileDownloadIdFromSharedPreference() {
-        return getLongPreference(UpdaterService.PREFERENCE_LAST_CONFIG_DOWNLOAD_ID);
-    }
-
-    public void clearConfigFileDownloadId() {
-        savePreference(UpdaterService.PREFERENCE_LAST_CONFIG_DOWNLOAD_ID, 0L);
+    public void resetLastUpdateDownloadId() {
+        Prefs.setLastUpdateDownloadId(this, 0L);
+        setSelectedVersion(null);
     }
 
     public String getZipFilePath() {
         return mZipPath;
-    }
-
-    public String getPreferenceOtaDownloadUrl() {
-        return mSharedPreferences.getString(UpdaterActivity.PREFERENCE_OTA_DOWNLOAD_URL, getResources().getString(R.string.downloadUrl));
     }
 
     private void askForPermission() {

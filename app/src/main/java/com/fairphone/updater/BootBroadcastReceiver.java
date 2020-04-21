@@ -20,9 +20,9 @@ import android.app.PendingIntent;
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
-import android.content.SharedPreferences;
 import android.util.Log;
 
+import com.fairphone.updater.tools.Prefs;
 import com.fairphone.updater.tools.PrivilegeChecker;
 import com.fairphone.updater.tools.Utils;
 
@@ -35,28 +35,34 @@ public class BootBroadcastReceiver extends BroadcastReceiver {
     private static final int SERVICE_START_DELAY = 30;
     private final static long NOTIFICATION_INTERVAL_MILLIS = 1000 * Utils.SECONDS_IN_MINUTE * Utils.MINUTES_IN_HOUR * 8;
 
-
     @Override
     public void onReceive(Context context, Intent intent) {
-        SharedPreferences sharedPreferences = context.getSharedPreferences(UpdaterActivity.FAIRPHONE_UPDATER_PREFERENCES, Context.MODE_PRIVATE);
-
-        SharedPreferences.Editor editor = sharedPreferences.edit();
-        editor.putString(UpdaterActivity.PREFERENCE_CURRENT_UPDATER_STATE, UpdaterActivity.UpdaterState.NORMAL.name());
-        editor.putInt(UpdaterActivity.PREFERENCE_SELECTED_VERSION_NUMBER, 0);
-        editor.putString(UpdaterActivity.PREFERENCE_SELECTED_VERSION_TYPE, "");
-        editor.remove(UpdaterService.LAST_CONFIG_DOWNLOAD_IN_MS);
-        editor.commit();
+        if (!Intent.ACTION_BOOT_COMPLETED.equals(intent.getAction())) {
+            return;
+        }
 
         if (!Utils.isDeviceSupported(context)) {
             Log.d(TAG, "Device not supported.");
             return;
         }
-
         if (!PrivilegeChecker.isPrivilegedApp()) {
             Log.d(TAG, "App needs to be a privileged system app.");
             return;
         }
 
+        Prefs.resetUpdaterPreferences(context);
+        startUpdaterService(context);
+    }
+
+    /**
+     * Starts the UpdaterService in the background to check for updates.
+     * It first starts the service calling context.startService(intent), and then schedules a
+     * repeating alarm every {@link BootBroadcastReceiver#NOTIFICATION_INTERVAL_MILLIS} with a
+     * delay of {@link BootBroadcastReceiver#SERVICE_START_DELAY}
+     *
+     * @param context
+     */
+    private void startUpdaterService(Context context) {
         AlarmManager service = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
         Intent i = new Intent(context, UpdaterService.class);
         PendingIntent pending = PendingIntent.getService(context, 0, i, PendingIntent.FLAG_CANCEL_CURRENT);
@@ -71,5 +77,4 @@ public class BootBroadcastReceiver extends BroadcastReceiver {
         // consumption
         service.setRepeating(AlarmManager.RTC_WAKEUP, cal.getTimeInMillis(), NOTIFICATION_INTERVAL_MILLIS, pending);
     }
-
 }

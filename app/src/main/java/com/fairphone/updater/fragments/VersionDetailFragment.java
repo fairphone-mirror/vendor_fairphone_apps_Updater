@@ -44,6 +44,7 @@ import com.fairphone.updater.UpdaterActivity;
 import com.fairphone.updater.UpdaterActivity.HeaderType;
 import com.fairphone.updater.UpdaterActivity.UpdaterState;
 import com.fairphone.updater.data.Version;
+import com.fairphone.updater.tools.Prefs;
 import com.fairphone.updater.tools.Utils;
 
 import java.net.MalformedURLException;
@@ -238,7 +239,7 @@ public class VersionDetailFragment extends BaseFragment {
         String download_link = mSelectedVersion.getDownloadLink();
         if (!(download_link.startsWith("http://") || download_link.startsWith("https://"))) {
             // If the download URL is a relative path, make it an absolute
-            download_link = mainActivity.getPreferenceOtaDownloadUrl() + "/" + download_link;
+            download_link = Prefs.getOtaDownloadUrl(requireContext()) + "/" + download_link;
             // Sanitize URL - e.g. turn http://a.b//c/./d/../e to http://a.b/c/e
             download_link = download_link.replaceAll("([^:])//", "/");
             download_link = download_link.replaceAll("/([^/]+)/\\.\\./", "/");
@@ -253,16 +254,16 @@ public class VersionDetailFragment extends BaseFragment {
         DownloadManager downloadManager = (DownloadManager) mainActivity.getSystemService(Context.DOWNLOAD_SERVICE);
         if (request != null && downloadManager != null) {
             //Guarantee that only we have only one download
-            long oldDownloadId = mainActivity.getLatestUpdateDownloadIdFromSharedPreference();
+            long oldDownloadId = Prefs.getLastUpdateDownloadId(requireContext());
             if (oldDownloadId != 0) {
                 downloadManager.remove(oldDownloadId);
-                mainActivity.saveLatestUpdateDownloadId(0);
+                Prefs.setLastUpdateDownloadId(requireContext(), 0L);
             }
 
             long mLatestUpdateDownloadId = downloadManager.enqueue(request);
 
             // save it on the shared preferences
-            mainActivity.saveLatestUpdateDownloadId(mLatestUpdateDownloadId);
+            Prefs.setLastUpdateDownloadId(requireContext(), mLatestUpdateDownloadId);
 
             // change state to download
             mainActivity.updateStatePreference(UpdaterState.DOWNLOAD);
