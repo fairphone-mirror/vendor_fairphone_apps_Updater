@@ -41,6 +41,7 @@ import com.fairphone.updater.fragments.MainFragment;
 import com.fairphone.updater.tools.Prefs;
 import com.fairphone.updater.tools.PrivilegeChecker;
 import com.fairphone.updater.tools.Utils;
+import com.fairphone.updater.workers.WorkerUtils;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AlertDialog;
@@ -191,7 +192,7 @@ public class UpdaterActivity extends AppCompatActivity {
     }
 
     public void forceConfigDownload() {
-        Utils.startUpdaterService(getApplicationContext(), true);
+        WorkerUtils.enqueueUpdaterWorker(this, true);
     }
 
     private void initHeaderViews() {
@@ -542,9 +543,9 @@ public class UpdaterActivity extends AppCompatActivity {
 
     private void startService() {
         if (mCurrentState == UpdaterState.NORMAL) {
-            Utils.startUpdaterService(this, true);
+            WorkerUtils.enqueueUpdaterWorker(this, true);
         } else {
-            Utils.startUpdaterService(this, false);
+            WorkerUtils.enqueueUpdaterWorker(this, false);
         }
     }
 

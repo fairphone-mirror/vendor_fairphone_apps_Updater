@@ -30,10 +30,6 @@
         android:label="@string/app_full_name"
         android:theme="@style/AppTheme"
         android:supportsRtl="true">
-        <service
-            android:name=".UpdaterService"
-            android:icon="@mipmap/ic_launcher_updater"
-            android:label="@string/updater_service" />
 
         <receiver
             android:name=".BootBroadcastReceiver"

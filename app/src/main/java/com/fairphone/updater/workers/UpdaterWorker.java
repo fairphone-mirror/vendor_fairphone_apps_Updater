@@ -1,5 +1,5 @@
 /*
- * Copyright 2018-2019 Fairphone B.V.
+ * Copyright 2020 Fairphone B.V.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -13,13 +13,12 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package com.fairphone.updater;
+package com.fairphone.updater.workers;
 
 import android.app.DownloadManager;
 import android.app.DownloadManager.Request;
 import android.app.Notification;
 import android.app.PendingIntent;
-import android.app.Service;
 import android.app.TaskStackBuilder;
 import android.content.BroadcastReceiver;
 import android.content.Context;
@@ -32,11 +31,14 @@ import android.net.ConnectivityManager;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Handler;
-import android.os.IBinder;
+import android.os.Looper;
 import android.os.SystemClock;
 import android.util.Log;
 import android.widget.Toast;
 
+import com.fairphone.updater.BetaEnablerActivity;
+import com.fairphone.updater.R;
+import com.fairphone.updater.UpdaterActivity;
 import com.fairphone.updater.data.Message;
 import com.fairphone.updater.data.UpdaterData;
 import com.fairphone.updater.data.Version;
@@ -62,19 +64,19 @@ import java.util.Set;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.app.NotificationCompat;
+import androidx.work.Worker;
+import androidx.work.WorkerParameters;
 
+public class UpdaterWorker extends Worker {
 
-public class UpdaterService extends Service {
+    private static final String TAG = UpdaterWorker.class.getSimpleName();
 
     private static final int CONFIG_FILE_DOWNLOAD_TIMEOUT_MILLIS = 23500;
-    public static final String EXTRA_FORCE_CONFIG_FILE_DOWNLOAD = "FORCE_DOWNLOAD";
-
-    private static final String TAG = UpdaterService.class.getSimpleName();
-
     private static final int UPDATE_AVAILABLE_MESSAGE_ID = 0x01;
     private static final int NOTIFICATION_MESSAGE_ID = 0x42;
     private static final int MAX_DOWNLOAD_RETRIES = 3;
     private final static long DOWNLOAD_GRACE_PERIOD_IN_MS = 24 /* hour */ * Utils.MINUTES_IN_HOUR /* minute */ * Utils.SECONDS_IN_MINUTE /* second */ * 1000 /* millisecond */;
+
 
     private DownloadManager mDownloadManager;
     private DownloadBroadCastReceiver mDownloadBroadCastReceiver;
@@ -83,23 +85,27 @@ public class UpdaterService extends Service {
     private int mDownloadRetries;
     private boolean mInternetConnectionAvailable;
 
+    public UpdaterWorker(@NonNull Context context, @NonNull WorkerParameters workerParams) {
+        super(context, workerParams);
+    }
+
+    @NonNull
     @Override
-    public int onStartCommand(Intent intent, int flags, int startId) {
+    public Result doWork() {
         // remove the logs
         Utils.clearDataLogs();
 
         if (!Utils.isDeviceSupported(getApplicationContext()) || !PrivilegeChecker.isPrivilegedApp()) {
-            stopSelf();
-            return START_NOT_STICKY;
+            return Result.failure();
         }
         init(getApplicationContext());
 
         if (Utils.isInternetEnabled(getApplicationContext())) {
-            boolean forceDownload = intent != null && intent.getBooleanExtra(EXTRA_FORCE_CONFIG_FILE_DOWNLOAD, false);
+            boolean forceDownload = getInputData().getBoolean(WorkerUtils.EXTRA_FORCE_CONFIG_FILE_DOWNLOAD, false);
             downloadConfigFile(getApplicationContext(), forceDownload);
         }
 
-        return Service.START_STICKY;
+        return Result.success();
     }
 
     private void init(Context context) {
@@ -123,11 +129,6 @@ public class UpdaterService extends Service {
         }
     }
 
-    @Override
-    public IBinder onBind(Intent intent) {
-        return null;
-    }
-
     private void startDownloadLatest(@NonNull final Context context) {
         String downloadLink = getConfigDownloadLink(context);
         String fileName = context.getString(R.string.configFilename) + context.getString(R.string.config_zip);
@@ -146,16 +147,16 @@ public class UpdaterService extends Service {
             saveLatestDownloadId(context, currentId);
 
             // Cancel download if it is stuck since DownloadManager doesn't seem able to do it.
+            if (Looper.myLooper() == null) {
+                Looper.prepare();
+            }
             new Handler().postAtTime(new Runnable() {
                 @Override
                 public void run() {
                     onDownloadStatus(currentId, new Runnable() {
                         @Override
                         public void run() {
-                            Log.w(TAG, "Configuration file download timed out");
-                            mDownloadManager.remove(currentId);
-                            SharedPreferences.Editor editor = Prefs.getUpdaterPrefs(context).edit();
-                            editor.remove(Prefs.PREFERENCE_LAST_CONFIG_DOWNLOAD_IN_MS).apply();
+                            onDownloadTimeout(currentId);
                         }
                     });
                 }
@@ -164,8 +165,15 @@ public class UpdaterService extends Service {
             Log.e(TAG, "Invalid request for link " + downloadLink);
             Intent i = new Intent(UpdaterActivity.FAIRPHONE_UPDATER_CONFIG_DOWNLOAD_FAILED);
             i.putExtra(UpdaterActivity.FAIRPHONE_UPDATER_CONFIG_DOWNLOAD_LINK, downloadLink);
-            sendBroadcast(i);
+            context.sendBroadcast(i);
         }
+    }
+
+    private void onDownloadTimeout(long currentId) {
+        Log.w(TAG, "Configuration file download timed out");
+        mDownloadManager.remove(currentId);
+        SharedPreferences.Editor editor = Prefs.getUpdaterPrefs(getApplicationContext()).edit();
+        editor.remove(Prefs.PREFERENCE_LAST_CONFIG_DOWNLOAD_IN_MS).apply();
     }
 
     private void saveLatestDownloadId(Context context, long newDownloadId) {
@@ -290,7 +298,7 @@ public class UpdaterService extends Service {
 
     private void setupDownloadManager(Context context) {
         if (mDownloadManager == null) {
-            mDownloadManager = (DownloadManager) getSystemService(Context.DOWNLOAD_SERVICE);
+            mDownloadManager = (DownloadManager) context.getSystemService(Context.DOWNLOAD_SERVICE);
         }
         if (mDownloadBroadCastReceiver == null) {
             mDownloadBroadCastReceiver = new DownloadBroadCastReceiver();
@@ -299,7 +307,7 @@ public class UpdaterService extends Service {
         }
     }
 
-    private static void copyConfigToData(Context context) throws IOException {
+    private static void copyConfigToData(Context context) throws IOException, NullPointerException {
         String targetPath = context.getExternalFilesDir(null).getAbsolutePath() + File.separator;
         FileInputStream inStream = new FileInputStream(targetPath + context.getString(R.string.configFilename) + context.getString(R.string.config_xml));
         FileOutputStream outStream = context.openFileOutput(context.getString(R.string.configFilename) + context.getString(R.string.config_xml), Context.MODE_PRIVATE);
@@ -374,7 +382,7 @@ public class UpdaterService extends Service {
                         checkMessages(context);
                         retVal = true;
                         prefs.edit().putString(Prefs.PREFERENCE_CONFIG_MD_5, md5sum).apply();
-                    } catch (IOException e) {
+                    } catch (IOException | NullPointerException e) {
                         Log.e(TAG, "Failed to store configuration " + e.getLocalizedMessage());
                         retVal = false;
                     }
@@ -414,7 +422,7 @@ public class UpdaterService extends Service {
         return removeReceiver;
     }
 
-    private void onDownloadStatus(long id, Runnable ifRunning) {
+    private void onDownloadStatus(long id, @NonNull Runnable ifRunning) {
         Cursor cursor = mDownloadManager != null ? mDownloadManager.query(new DownloadManager.Query().setFilterById(id)) : null;
         if (cursor != null && cursor.moveToFirst()) {
             int status = cursor.getInt(cursor.getColumnIndex(DownloadManager.COLUMN_STATUS));
@@ -422,9 +430,7 @@ public class UpdaterService extends Service {
                 case DownloadManager.STATUS_PAUSED:
                 case DownloadManager.STATUS_PENDING:
                 case DownloadManager.STATUS_RUNNING:
-                    if (ifRunning != null) {
-                        ifRunning.run();
-                    }
+                    ifRunning.run();
                     break;
                 case DownloadManager.STATUS_FAILED:
                 case DownloadManager.STATUS_SUCCESSFUL:

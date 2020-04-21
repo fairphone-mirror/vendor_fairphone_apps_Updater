@@ -35,7 +35,6 @@ import android.util.Log;
 
 import com.fairphone.updater.R;
 import com.fairphone.updater.UpdaterActivity;
-import com.fairphone.updater.UpdaterService;
 import com.fairphone.updater.data.DownloadableItem;
 import com.fairphone.updater.data.Version;
 import com.fairphone.updater.data.VersionParserHelper;
@@ -80,12 +79,6 @@ public class Utils {
     public static long getAvailablePartitionSizeInBytes(File path) {
         android.os.StatFs stat = new android.os.StatFs(path.getPath());
         return stat.getAvailableBytes();
-    }
-
-    public static void startUpdaterService(Context context, boolean forceDownload) {
-        Intent i = new Intent(context, UpdaterService.class);
-        i.putExtra(UpdaterService.EXTRA_FORCE_CONFIG_FILE_DOWNLOAD, forceDownload);
-        context.startService(i);
     }
 
     // **************************************************************************************************************
