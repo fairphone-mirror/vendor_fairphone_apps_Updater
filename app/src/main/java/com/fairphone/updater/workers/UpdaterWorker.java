@@ -17,9 +17,6 @@ package com.fairphone.updater.workers;
 
 import android.app.DownloadManager;
 import android.app.DownloadManager.Request;
-import android.app.Notification;
-import android.app.PendingIntent;
-import android.app.TaskStackBuilder;
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
@@ -43,6 +40,7 @@ import com.fairphone.updater.data.Message;
 import com.fairphone.updater.data.UpdaterData;
 import com.fairphone.updater.data.Version;
 import com.fairphone.updater.data.VersionParserHelper;
+import com.fairphone.updater.tools.NotificationUtils;
 import com.fairphone.updater.tools.Prefs;
 import com.fairphone.updater.tools.PrivilegeChecker;
 import com.fairphone.updater.tools.RSAUtils;
@@ -58,12 +56,10 @@ import java.nio.channels.FileChannel;
 import java.nio.charset.Charset;
 import java.util.Collections;
 import java.util.HashSet;
-import java.util.Locale;
 import java.util.Set;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.core.app.NotificationCompat;
 import androidx.work.Worker;
 import androidx.work.WorkerParameters;
 
@@ -72,8 +68,7 @@ public class UpdaterWorker extends Worker {
     private static final String TAG = UpdaterWorker.class.getSimpleName();
 
     private static final int CONFIG_FILE_DOWNLOAD_TIMEOUT_MILLIS = 23500;
-    private static final int UPDATE_AVAILABLE_MESSAGE_ID = 0x01;
-    private static final int NOTIFICATION_MESSAGE_ID = 0x42;
+
     private static final int MAX_DOWNLOAD_RETRIES = 3;
     private final static long DOWNLOAD_GRACE_PERIOD_IN_MS = 24 /* hour */ * Utils.MINUTES_IN_HOUR /* minute */ * Utils.SECONDS_IN_MINUTE /* second */ * 1000 /* millisecond */;
 
@@ -224,45 +219,6 @@ public class UpdaterWorker extends Worker {
         }
     }
 
-    //TODO: Migrate to use Notification Channels(compulsory from A8)
-    private static void setNotification(Context context) {
-        NotificationCompat.Builder builder =
-                new NotificationCompat.Builder(context).setSmallIcon(R.drawable.ic_stat_updater)
-                        .setContentTitle(context.getResources().getString(R.string.app_full_name))
-                        .setContentText(context.getResources().getString(R.string.fairphone_update_message));
-
-        Intent resultIntent = new Intent(context, UpdaterActivity.class);
-        TaskStackBuilder stackBuilder = TaskStackBuilder.create(context);
-        stackBuilder.addParentStack(UpdaterActivity.class);
-        stackBuilder.addNextIntent(resultIntent);
-        PendingIntent resultPendingIntent = stackBuilder.getPendingIntent(0, PendingIntent.FLAG_UPDATE_CURRENT);
-        builder.setContentIntent(resultPendingIntent);
-
-        // Display notification
-        Utils.getNotificationManager(context).notify(UPDATE_AVAILABLE_MESSAGE_ID, builder.build());
-    }
-
-    //TODO: Migrate to use Notification Channels(compulsory from A8)
-    private static void setNotificationMessage(Context context, Message message) {
-        NotificationCompat.Builder builder =
-                new NotificationCompat.Builder(context).setSmallIcon(R.drawable.ic_stat_updater)
-                        .setContentTitle(message.getTitle(Locale.getDefault().getLanguage()))
-                        .setContentText(message.getContent(Locale.getDefault().getLanguage()))
-                        .setOngoing(message.isPersistent())
-                        .setAutoCancel(message.isAutoCancel())
-                        .setStyle(new NotificationCompat.BigTextStyle()
-                                .bigText(message.getBigText(Locale.getDefault().getLanguage()))
-                        );
-
-        Intent resultIntent = new Intent(Intent.ACTION_VIEW, Uri.parse(message.getUrl()));
-        PendingIntent resultPendingIntent = PendingIntent.getActivity(context, 0, resultIntent, 0);
-        builder.setContentIntent(resultPendingIntent);
-        Notification notificationWhileRunning = builder.build();
-
-        // Display notification
-        Utils.getNotificationManager(context).notify(NOTIFICATION_MESSAGE_ID, notificationWhileRunning);
-    }
-
     @Nullable
     private static Request createDownloadRequest(Context context, String url, String fileName) {
         Request request;
@@ -323,7 +279,7 @@ public class UpdaterWorker extends Worker {
         Version currentVersion = VersionParserHelper.getDeviceVersion(context);
         if (latestVersion != null) {
             if (latestVersion.isNewerVersionThan(currentVersion)) {
-                setNotification(context);
+                NotificationUtils.setNotification(context);
             }
         }
         // to update the activity
@@ -345,7 +301,7 @@ public class UpdaterWorker extends Worker {
 
                 // Hurray, we found a message to display!
                 if (Utils.getCurrentDate() < message.getExpiryDate()) {
-                    setNotificationMessage(context, message);
+                    NotificationUtils.setNotificationMessage(context, message);
 
                     final Set<String> updatedDisplayedMessages = new HashSet<>(displayedMessages);
                     updatedDisplayedMessages.add(message.getId());

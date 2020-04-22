@@ -17,7 +17,6 @@ package com.fairphone.updater.tools;
 
 import android.app.AlarmManager;
 import android.app.DownloadManager;
-import android.app.NotificationManager;
 import android.app.PendingIntent;
 import android.app.admin.DevicePolicyManager;
 import android.content.Context;
@@ -88,10 +87,6 @@ public class Utils {
     public static boolean isConfigLoaded(Context context) {
         Version latestVersion = VersionParserHelper.getLatestVersion(context);
         return latestVersion != null;
-    }
-
-    public static NotificationManager getNotificationManager(Context context) {
-        return (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
     }
 
     public static void clearDataLogs() {

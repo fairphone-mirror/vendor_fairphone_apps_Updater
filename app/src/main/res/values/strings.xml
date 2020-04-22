@@ -50,4 +50,7 @@
     <string name="security_settings">Security settings</string>
     <string name="no_wifi_available_warning_title">Your device is not connected to a Wi-Fi network</string>
     <string name="no_wifi_available_warning_message">Do you want to download the update using mobile data connection?</string>
+
+    <string name="notification_channel_id" translatable="false">updater_notifications</string>
+    <string name="notification_channel_name" translatable="false">Notifications</string>
 </resources>
