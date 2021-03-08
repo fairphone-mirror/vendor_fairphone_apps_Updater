@@ -22,7 +22,6 @@
     <!-- Dangerous permissions (needs run-time request on API>22) that needs to be documented in the
     #PermissionBuilder class. -->
     <uses-permission android:name="android.permission.READ_PHONE_STATE" />
-    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
 
     <application
         android:name=".App"

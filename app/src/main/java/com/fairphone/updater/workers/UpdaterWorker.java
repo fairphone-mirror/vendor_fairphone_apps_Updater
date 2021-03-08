@@ -225,7 +225,8 @@ public class UpdaterWorker extends Worker {
 
         try {
             request = new Request(Uri.parse(url));
-            request.setDestinationInExternalFilesDir(context, null, fileName);
+            request.setDestinationUri(Uri.fromFile (
+                    new File(context.getExternalFilesDir(null), fileName)));
             request.setTitle(context.getString(R.string.fairphone_update_message_title));
             // Allow download over mobile data and Wi-Fi
             request.setAllowedNetworkTypes(Request.NETWORK_MOBILE | Request.NETWORK_WIFI);
