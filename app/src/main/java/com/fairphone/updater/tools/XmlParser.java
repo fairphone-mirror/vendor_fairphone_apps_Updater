@@ -76,14 +76,14 @@ public class XmlParser {
                     String releaseType = parser.getName();
                     if (releaseType.equals("fairphone")) {
                         parser.require(XmlPullParser.START_TAG, ns, "fairphone");
-                        updaterData.setLatestFairphoneVersionNumber(parser.getAttributeValue(ns, "latest"));
+                        updaterData.setLatestVersionNumber(parser.getAttributeValue(ns, "latest"));
                         while (parser.next() != XmlPullParser.END_TAG) {
                             if (parser.getEventType() != XmlPullParser.START_TAG) {
                                 continue;
                             }
                             String name = parser.getName();
                             if (name.equals("version")) {
-                                updaterData.addFairphoneVersion(readVersion(parser, Version.IMAGE_TYPE_FAIRPHONE));
+                                updaterData.addVersion(readVersion(parser));
                             } else {
                                 skip(parser);
                             }
@@ -110,13 +110,12 @@ public class XmlParser {
         return updaterData;
     }
 
-    private Version readVersion(XmlPullParser parser, String imageType) throws XmlPullParserException, IOException {
+    private Version readVersion(XmlPullParser parser) throws XmlPullParserException, IOException {
         parser.require(XmlPullParser.START_TAG, ns, "version");
 
         Version version = new Version();
 
         version.setId(parser.getAttributeValue(ns, "number"));
-        version.setImageType(imageType);
 
         while (parser.next() != XmlPullParser.END_TAG) {
             if (parser.getEventType() != XmlPullParser.START_TAG) {

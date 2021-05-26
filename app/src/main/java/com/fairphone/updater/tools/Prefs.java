@@ -13,7 +13,6 @@ public class Prefs {
     public static final String PREFERENCE_DISPLAYED_NOTIFICATION_MESSAGES = "DisplayedNotificationMessages";
     public static final String PREFERENCE_CURRENT_UPDATER_STATE = "CurrentUpdaterState";
     public static final String PREFERENCE_SELECTED_VERSION_NUMBER = "SelectedVersionNumber";
-    public static final String PREFERENCE_SELECTED_VERSION_TYPE = "SelectedVersionImageType";
     public static final String PREFERENCE_BETA_MODE = "BetaMode";
     public static final String PREFERENCE_LAST_CONFIG_DOWNLOAD_IN_MS = "LAST_CONFIG_DOWNLOAD_IN_MS";
 
@@ -81,7 +80,6 @@ public class Prefs {
         SharedPreferences.Editor editor = Prefs.getUpdaterPrefs(context).edit();
         editor.putString(Prefs.PREFERENCE_CURRENT_UPDATER_STATE, UpdaterActivity.UpdaterState.NORMAL.name());
         editor.putInt(Prefs.PREFERENCE_SELECTED_VERSION_NUMBER, 0);
-        editor.putString(Prefs.PREFERENCE_SELECTED_VERSION_TYPE, "");
         editor.remove(Prefs.PREFERENCE_LAST_CONFIG_DOWNLOAD_IN_MS);
         editor.commit();
     }

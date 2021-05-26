@@ -82,12 +82,11 @@ public class XmlParserTest {
 
         assertNotNull(updaterData);
 
-        assertNotNull(updaterData.getFairphoneVersionList());
-        assertThat(updaterData.isFairphoneVersionListNotEmpty(), is(true));
-        assertThat(updaterData.getFairphoneVersionList().size(), is(1));
-        assertNotNull(updaterData.getLatestVersion(Version.IMAGE_TYPE_FAIRPHONE));
-        Version latest = updaterData.getLatestVersion(Version.IMAGE_TYPE_FAIRPHONE);
-        assertThat(latest.getImageType(), is(Version.IMAGE_TYPE_FAIRPHONE));
+        assertNotNull(updaterData.getVersionList());
+        assertThat(updaterData.isVersionListNotEmpty(), is(true));
+        assertThat(updaterData.getVersionList().size(), is(1));
+        assertNotNull(updaterData.getLatestVersion());
+        Version latest = updaterData.getLatestVersion();
         assertThat(latest.getName(), is("Fairphone OS"));
         assertThat(latest.getBuildNumber(), is("1.4.2"));
         assertThat(latest.getAndroidVersion(), is("5.1"));
@@ -136,10 +135,10 @@ public class XmlParserTest {
 
         assertNotNull(updaterData);
 
-        assertNotNull(updaterData.getFairphoneVersionList());
-        assertThat(updaterData.isFairphoneVersionListNotEmpty(), is(true));
-        assertThat(updaterData.getFairphoneVersionList().size(), is(6));
-        assertNotNull(updaterData.getLatestVersion(Version.IMAGE_TYPE_FAIRPHONE));
+        assertNotNull(updaterData.getVersionList());
+        assertThat(updaterData.isVersionListNotEmpty(), is(true));
+        assertThat(updaterData.getVersionList().size(), is(6));
+        assertNotNull(updaterData.getLatestVersion());
     }
 
     @Test
@@ -156,12 +155,11 @@ public class XmlParserTest {
 
         assertNotNull(updaterData);
 
-        assertNotNull(updaterData.getFairphoneVersionList());
-        assertThat(updaterData.isFairphoneVersionListNotEmpty(), is(true));
-        assertThat(updaterData.getFairphoneVersionList().size(), is(1));
-        assertNotNull(updaterData.getLatestVersion(Version.IMAGE_TYPE_FAIRPHONE));
-        Version latest = updaterData.getLatestVersion(Version.IMAGE_TYPE_FAIRPHONE);
-        assertThat(latest.getImageType(), is(Version.IMAGE_TYPE_FAIRPHONE));
+        assertNotNull(updaterData.getVersionList());
+        assertThat(updaterData.isVersionListNotEmpty(), is(true));
+        assertThat(updaterData.getVersionList().size(), is(1));
+        assertNotNull(updaterData.getLatestVersion());
+        Version latest = updaterData.getLatestVersion();
         assertThat(latest.getName(), is("Fairphone OS"));
         assertThat(latest.getBuildNumber(), is("1.4.2"));
         assertThat(latest.getAndroidVersion(), is("5.1"));
@@ -184,12 +182,11 @@ public class XmlParserTest {
 
         assertNotNull(updaterData);
 
-        assertNotNull(updaterData.getFairphoneVersionList());
-        assertThat(updaterData.isFairphoneVersionListNotEmpty(), is(true));
-        assertThat(updaterData.getFairphoneVersionList().size(), is(2));
-        assertNotNull(updaterData.getLatestVersion(Version.IMAGE_TYPE_FAIRPHONE));
-        Version latest = updaterData.getLatestVersion(Version.IMAGE_TYPE_FAIRPHONE);
-        assertThat(latest.getImageType(), is(Version.IMAGE_TYPE_FAIRPHONE));
+        assertNotNull(updaterData.getVersionList());
+        assertThat(updaterData.isVersionListNotEmpty(), is(true));
+        assertThat(updaterData.getVersionList().size(), is(2));
+        assertNotNull(updaterData.getLatestVersion());
+        Version latest = updaterData.getLatestVersion();
         assertThat(latest.getName(), is("Fairphone Open Source OS"));
         assertThat(latest.getBuildNumber(), is("16.05.0"));
         assertThat(latest.getAndroidVersion(), is("5.1"));

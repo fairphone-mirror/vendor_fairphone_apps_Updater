@@ -49,9 +49,6 @@ public class MainFragment extends BaseFragment {
     private TextView mUpdateAvailableCurrentVersionNameText;
     private TextView mUpdateAvailableNameText;
     private Button mUpdateAvailableInstallButton;
-    private LinearLayout mOtherOSOptionsGroup;
-    private Button mOtherOSOptionsButton;
-    private Version mDeviceVersion;
     private BroadcastReceiver newVersionbroadcastReceiver;
 
     private LinearLayout mDevModeUrlContainer;
@@ -71,12 +68,6 @@ public class MainFragment extends BaseFragment {
         return view;
     }
 
-    private void updateHeader() {
-        if (Version.IMAGE_TYPE_FAIRPHONE.equalsIgnoreCase(mDeviceVersion.getImageType())) {
-            mainActivity.updateHeader(HeaderType.MAIN_FAIRPHONE, "");
-        }
-    }
-
     private void setupLayout(LayoutInflater inflater, View view) {
         setupCurrentVersionGroup(inflater, view);
 
@@ -89,10 +80,6 @@ public class MainFragment extends BaseFragment {
         mUpdateAvailableCurrentVersionNameText = (TextView) view.findViewById(R.id.update_available_current_version_name_text);
         mUpdateAvailableNameText = (TextView) view.findViewById(R.id.update_available_name_text);
         mUpdateAvailableInstallButton = (Button) view.findViewById(R.id.install_update_button);
-
-        // Other OS Options group
-        mOtherOSOptionsGroup = (LinearLayout) view.findViewById(R.id.other_os_options_group);
-        mOtherOSOptionsButton = (Button) view.findViewById(R.id.other_os_options_button);
 
         // Dev mode
         mDevModeUrlEditText = (EditText) view.findViewById(R.id.dev_mode_url_edit_text);
@@ -120,27 +107,9 @@ public class MainFragment extends BaseFragment {
         LinearLayout mCurrentVersionGroup = (LinearLayout) view.findViewById(R.id.current_version_group);
 
         View updateGroupView = null;
-        if (Version.IMAGE_TYPE_FAIRPHONE.equalsIgnoreCase(mainActivity.getDeviceVersion().getImageType())) {
-            updateGroupView = inflater.inflate(R.layout.fragment_main_update_available_fairphone, mCurrentVersionGroup);
-        }
+        updateGroupView = inflater.inflate(R.layout.fragment_main_update_available_fairphone, mCurrentVersionGroup);
         if (updateGroupView != null) {
             updateGroupView.setLayoutParams(mCurrentVersionGroup.getLayoutParams());
-        }
-    }
-
-    private void updateOtherOSOptionsGroup() {
-        if (UpdaterData.getInstance().isFairphoneVersionListNotEmpty()) {
-            mOtherOSOptionsGroup.setVisibility(View.VISIBLE);
-            mOtherOSOptionsButton.setOnClickListener(new OnClickListener() {
-
-                @Override
-                public void onClick(View v) {
-                    OtherOSOptionsFragment newFragment = new OtherOSOptionsFragment();
-                    mainActivity.changeFragment(newFragment);
-                }
-            });
-        } else {
-            mOtherOSOptionsGroup.setVisibility(View.GONE);
         }
     }
 
@@ -161,8 +130,6 @@ public class MainFragment extends BaseFragment {
                 mVersionUpToDateGroup.setVisibility(View.VISIBLE);
             }
         }
-
-        updateOtherOSOptionsGroup();
     }
 
     private void updateUpdateAvailableGroup() {
@@ -175,19 +142,11 @@ public class MainFragment extends BaseFragment {
 
                 Version latestVersion = mainActivity.getLatestVersion();
                 if (latestVersion != null) {
-                    fragment.setupFragment(latestVersion, getDetailLayoutFromDeviceVersion(latestVersion));
+                    fragment.setupFragment(latestVersion, DetailLayoutType.UPDATE_FAIRPHONE);
                     mainActivity.changeFragment(fragment);
                 }
             }
         });
-    }
-
-    private static VersionDetailFragment.DetailLayoutType getDetailLayoutFromDeviceVersion(Version latestVersion) {
-        VersionDetailFragment.DetailLayoutType type = DetailLayoutType.UPDATE_FAIRPHONE;
-        if (Version.IMAGE_TYPE_FAIRPHONE.equalsIgnoreCase(latestVersion.getImageType())) {
-            type = DetailLayoutType.UPDATE_FAIRPHONE;
-        }
-        return type;
     }
 
     private void updateCurrentVersionGroup() {
@@ -220,11 +179,9 @@ public class MainFragment extends BaseFragment {
         setupBroadcastReceiver();
         registerBroadCastReceiver();
 
-        mDeviceVersion = mainActivity.getDeviceVersion();
-        updateHeader();
+        mainActivity.updateHeader(HeaderType.MAIN_FAIRPHONE, "");
         updateCurrentVersionGroup();
         toogleUpdateAvailableGroup();
-        updateOtherOSOptionsGroup();
     }
 
     @Override

@@ -13,6 +13,4 @@
     <dimen name="main_small_text_margin_top">43dp</dimen>
     <dimen name="main_button_margin_top">8dp</dimen>
 
-    <dimen name="main_button_update_height">150dp</dimen>
-
 </resources>

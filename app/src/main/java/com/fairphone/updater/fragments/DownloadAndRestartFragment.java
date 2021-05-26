@@ -96,7 +96,7 @@ public class DownloadAndRestartFragment extends BaseFragment {
         mIsZipInstall = UpdaterState.ZIP_INSTALL == mainActivity.getCurrentUpdaterState();
         View view = null;
         mSelectedVersion = getSelectedVersion();
-        view = inflateViewByImageType(inflater, container);
+        view = inflater.inflate(R.layout.fragment_download_fairphone, container, false);
 
         setupLayout(view);
 
@@ -123,16 +123,6 @@ public class DownloadAndRestartFragment extends BaseFragment {
             version = mainActivity.getSelectedVersion();
         }
         return version;
-    }
-
-    private View inflateViewByImageType(LayoutInflater inflater, ViewGroup container) {
-        View view = inflater.inflate(R.layout.fragment_download_fairphone, container, false);
-        if (mSelectedVersion != null) {
-            if (Version.IMAGE_TYPE_FAIRPHONE.equalsIgnoreCase(mSelectedVersion.getImageType())) {
-                view = inflater.inflate(R.layout.fragment_download_fairphone, container, false);
-            }
-        }
-        return view;
     }
 
     private void toggleDownloadProgressAndRestart() {
@@ -216,16 +206,6 @@ public class DownloadAndRestartFragment extends BaseFragment {
             }).show();
         } else {
             setupPreInstallState();
-        }
-    }
-
-    private void updateHeader() {
-        if (mSelectedVersion != null) {
-            if (Version.IMAGE_TYPE_FAIRPHONE.equalsIgnoreCase(mSelectedVersion.getImageType())) {
-                mainActivity.updateHeader(HeaderType.MAIN_FAIRPHONE, "");
-            }
-        } else {
-            mainActivity.updateHeader(HeaderType.MAIN_FAIRPHONE, "");
         }
     }
 
@@ -332,7 +312,7 @@ public class DownloadAndRestartFragment extends BaseFragment {
 
         registerNetworkStatusBroadcastReceiver();
 
-        updateHeader();
+        mainActivity.updateHeader(HeaderType.MAIN_FAIRPHONE, "");
 
         if (mSelectedVersion != null) {
             mDownloadVersionName.setText(mainActivity.getItemName(mSelectedVersion));

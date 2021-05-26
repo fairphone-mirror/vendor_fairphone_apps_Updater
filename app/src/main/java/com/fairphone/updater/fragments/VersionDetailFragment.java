@@ -60,7 +60,7 @@ public class VersionDetailFragment extends BaseFragment {
     private static final String TAG = VersionDetailFragment.class.getSimpleName();
 
     public enum DetailLayoutType {
-        UPDATE_FAIRPHONE, LATEST_FAIRPHONE, FAIRPHONE
+        UPDATE_FAIRPHONE, LATEST_FAIRPHONE
     }
 
     private HeaderType mHeaderType;
@@ -120,7 +120,6 @@ public class VersionDetailFragment extends BaseFragment {
                 mDownload_and_update_button.setText(R.string.install_update);
                 break;
             case LATEST_FAIRPHONE:
-            case FAIRPHONE:
             default:
                 mDownload_and_update_button.setText(R.string.install);
                 break;
@@ -169,11 +168,10 @@ public class VersionDetailFragment extends BaseFragment {
     }
 
     private void setHeaderAndVersionDetailsTitles() {
+        mHeaderType = HeaderType.FAIRPHONE;
         if (mSelectedVersion != null) {
-            mHeaderType = UpdaterActivity.getHeaderTypeFromImageType(mSelectedVersion.getImageType());
             mHeaderText = mSelectedVersion.getHumanReadableName();
         } else {
-            mHeaderType = HeaderType.FAIRPHONE;
             mHeaderText = "";
         }
 
@@ -181,10 +179,6 @@ public class VersionDetailFragment extends BaseFragment {
             case UPDATE_FAIRPHONE:
             case LATEST_FAIRPHONE:
                 mVersionDetailsTitle = getString(R.string.latest_version);
-                break;
-            case FAIRPHONE:
-            default:
-                mVersionDetailsTitle = getString(R.string.additional_download);
                 break;
         }
     }

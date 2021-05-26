@@ -20,17 +20,14 @@ import androidx.annotation.Nullable;
 
 public class Version extends DownloadableItem implements Comparable<Version> {
 
-    public static final String IMAGE_TYPE_FAIRPHONE = "FAIRPHONE";
     public static final String ZIP_INSTALL_VERSION = "999";
 
-    private String mImageType;
     private String mAndroidVersion;
     private boolean mErasePartitionsWarning;
     private String mBasebandVersion;
 
     public Version() {
         super();
-        mImageType = IMAGE_TYPE_FAIRPHONE;
         mAndroidVersion = "";
         mErasePartitionsWarning = false;
         mBasebandVersion = "";
@@ -52,14 +49,6 @@ public class Version extends DownloadableItem implements Comparable<Version> {
         mAndroidVersion = androidVersion;
     }
 
-    public void setImageType(String imageType) {
-        mImageType = imageType;
-    }
-
-    public String getImageType() {
-        return mImageType;
-    }
-
     public String getBasebandVersion() {
         return mBasebandVersion;
     }
@@ -70,19 +59,7 @@ public class Version extends DownloadableItem implements Comparable<Version> {
 
     @Override
     public int compareTo(@Nullable Version another) {
-        int retVal;
-        if (another != null) {
-            if (!getId().equals(another.getId()) && mImageType.equalsIgnoreCase(another.mImageType)) {
-                retVal = 1;
-            } else if (getId().equals(another.getId()) && mImageType.equalsIgnoreCase(another.mImageType)) {
-                retVal = 0;
-            } else {
-                retVal = -1;
-            }
-        } else {
-            retVal = 1;
-        }
-        return retVal;
+        return (another != null && getId().equals(another.getId()))? 0 : 1;
     }
 
     public String getHumanReadableName() {

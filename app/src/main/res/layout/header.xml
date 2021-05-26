@@ -33,21 +33,6 @@
             android:textSize="@dimen/header_small_text_size"
             android:visibility="gone" />
 
-        <TextView
-            android:id="@+id/header_other_os_text"
-            android:layout_width="match_parent"
-            android:layout_height="@dimen/header_small_height"
-            android:drawableStart="@drawable/button_back_states_blue"
-            android:ellipsize="end"
-            android:gravity="center_vertical|center_horizontal"
-            android:lines="1"
-            android:paddingEnd="@dimen/header_horizontal_padding_right"
-            android:paddingStart="0dp"
-            android:textAllCaps="true"
-            android:textColor="@color/grey"
-            android:textSize="@dimen/header_small_text_size"
-            android:visibility="gone" />
-
     </FrameLayout>
 
 </merge>

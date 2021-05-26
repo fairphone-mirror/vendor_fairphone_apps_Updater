@@ -83,10 +83,9 @@ public class UpdaterActivity extends AppCompatActivity {
 
     private TextView headerMainFairphoneText;
     private TextView headerFairphoneText;
-    private TextView headerOtherOSText;
 
     public enum HeaderType {
-        MAIN_FAIRPHONE, FAIRPHONE, OTHER_OS
+        MAIN_FAIRPHONE, FAIRPHONE
     }
 
     private static final int MISSING_PERMISSIONS_REQUEST_CODE = 0xCAFE;
@@ -147,7 +146,7 @@ public class UpdaterActivity extends AppCompatActivity {
         }
 
         if (mDeviceVersion != null) {
-            mLatestVersion = isConfigLoaded ? UpdaterData.getInstance().getLatestVersion(mDeviceVersion.getImageType()) : null;
+            mLatestVersion = isConfigLoaded ? UpdaterData.getInstance().getLatestVersion() : null;
         } else {
             mLatestVersion = null;
         }
@@ -162,14 +161,13 @@ public class UpdaterActivity extends AppCompatActivity {
     }
 
     void getSelectedVersionFromSharedPreferences() {
-        String versionImageType = mSharedPreferences.getString(Prefs.PREFERENCE_SELECTED_VERSION_TYPE, "");
         String versionNumber = "0";
         try {
             versionNumber = mSharedPreferences.getString(Prefs.PREFERENCE_SELECTED_VERSION_NUMBER, "0");
         } catch (ClassCastException e) {
             versionNumber = Integer.toString(mSharedPreferences.getInt(Prefs.PREFERENCE_SELECTED_VERSION_NUMBER, 0));
         }
-        mSelectedVersion = UpdaterData.getInstance().getVersion(versionImageType, versionNumber);
+        mSelectedVersion = UpdaterData.getInstance().getVersion(versionNumber);
     }
 
     public UpdaterState getCurrentUpdaterState() {
@@ -198,7 +196,6 @@ public class UpdaterActivity extends AppCompatActivity {
     private void initHeaderViews() {
         headerMainFairphoneText = (TextView) findViewById(R.id.header_main_fairphone_text);
         headerFairphoneText = (TextView) findViewById(R.id.header_fairphone_text);
-        headerOtherOSText = (TextView) findViewById(R.id.header_other_os_text);
 
         OnClickListener headerBackPressListener = new OnClickListener() {
             @Override
@@ -208,7 +205,6 @@ public class UpdaterActivity extends AppCompatActivity {
         };
 
         headerFairphoneText.setOnClickListener(headerBackPressListener);
-        headerOtherOSText.setOnClickListener(headerBackPressListener);
     }
 
     private void setupHeader() {
@@ -239,24 +235,14 @@ public class UpdaterActivity extends AppCompatActivity {
             case FAIRPHONE:
                 headerMainFairphoneText.setVisibility(View.GONE);
                 headerFairphoneText.setVisibility(View.VISIBLE);
-                headerOtherOSText.setVisibility(View.GONE);
 
                 headerFairphoneText.setText(headerText);
-                break;
-
-            case OTHER_OS:
-                headerMainFairphoneText.setVisibility(View.GONE);
-                headerFairphoneText.setVisibility(View.GONE);
-                headerOtherOSText.setVisibility(View.VISIBLE);
-
-                headerOtherOSText.setText(headerText);
                 break;
 
             case MAIN_FAIRPHONE:
             default:
                 headerMainFairphoneText.setVisibility(View.VISIBLE);
                 headerFairphoneText.setVisibility(View.GONE);
-                headerOtherOSText.setVisibility(View.GONE);
                 break;
         }
     }
@@ -406,31 +392,21 @@ public class UpdaterActivity extends AppCompatActivity {
         return mSelectedVersion;
     }
 
-    public static HeaderType getHeaderTypeFromImageType(String imageType) {
-        HeaderType type = HeaderType.MAIN_FAIRPHONE;
-        if (Version.IMAGE_TYPE_FAIRPHONE.equalsIgnoreCase(imageType)) {
-            type = HeaderType.FAIRPHONE;
-        }
-        return type;
-    }
-
     public void setSelectedVersion(Version selectedVersion) {
         String versionNumber = selectedVersion != null ? selectedVersion.getId() : "0";
-        String versionImageType = selectedVersion != null ? selectedVersion.getImageType() : "";
 
-        clearSelectedVersion(versionNumber, versionImageType);
+        clearSelectedVersion(versionNumber);
 
-        mSelectedVersion = UpdaterData.getInstance().getVersion(versionImageType, versionNumber);
+        mSelectedVersion = UpdaterData.getInstance().getVersion(versionNumber);
     }
 
     public void clearSelectedItems() {
-        clearSelectedVersion("0", "");
+        clearSelectedVersion("0");
     }
 
-    private void clearSelectedVersion(String versionNumber, String versionImageType) {
+    private void clearSelectedVersion(String versionNumber) {
         Editor editor = mSharedPreferences.edit();
         editor.putString(Prefs.PREFERENCE_SELECTED_VERSION_NUMBER, versionNumber);
-        editor.putString(Prefs.PREFERENCE_SELECTED_VERSION_TYPE, versionImageType);
         editor.commit();
 
         mSelectedVersion = null;
@@ -439,7 +415,7 @@ public class UpdaterActivity extends AppCompatActivity {
     private Version getLatestVersionFromConfig() {
         Version latest = null;
         if (mDeviceVersion != null) {
-            latest = UpdaterData.getInstance().getLatestVersion(mDeviceVersion.getImageType());
+            latest = UpdaterData.getInstance().getLatestVersion();
         }
         return latest;
     }
@@ -510,7 +486,7 @@ public class UpdaterActivity extends AppCompatActivity {
         mDeviceVersion = VersionParserHelper.getDeviceVersion(this);
 
         if (mDeviceVersion != null) {
-            mLatestVersion = isConfigLoaded ? UpdaterData.getInstance().getLatestVersion(mDeviceVersion.getImageType()) : null;
+            mLatestVersion = isConfigLoaded ? UpdaterData.getInstance().getLatestVersion() : null;
         } else {
             mLatestVersion = null;
         }
@@ -523,7 +499,7 @@ public class UpdaterActivity extends AppCompatActivity {
         if (internetOffDialog == null &&
                 mCurrentState == UpdaterState.NORMAL &&
                 !Utils.isInternetEnabled(this) &&
-                !UpdaterData.getInstance().isFairphoneVersionListNotEmpty()) {
+                !UpdaterData.getInstance().isVersionListNotEmpty()) {
             Resources resources = getResources();
 
             AlertDialog.Builder internetOffDialogBuilder = new AlertDialog.Builder(this);

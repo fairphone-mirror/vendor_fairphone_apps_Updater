@@ -31,8 +31,8 @@ public class UpdaterData {
 
     private static UpdaterData mInstance;
 
-    private String mLatestFairphoneVersionNumber;
-    private final Map<String, Version> mFairphoneVersionMap;
+    private String mLatestVersionNumber;
+    private final Map<String, Version> mVersionMap;
     private final Map<String, Message> mMessagesMap;
 
     public static UpdaterData getInstance() {
@@ -43,14 +43,14 @@ public class UpdaterData {
     }
 
     private UpdaterData() {
-        mLatestFairphoneVersionNumber = "0";
-        mFairphoneVersionMap = new HashMap<>();
+        mLatestVersionNumber = "0";
+        mVersionMap = new HashMap<>();
         mMessagesMap = new HashMap<>();
     }
 
     public void resetUpdaterData() {
-        mLatestFairphoneVersionNumber = "0";
-        mFairphoneVersionMap.clear();
+        mLatestVersionNumber = "0";
+        mVersionMap.clear();
         mMessagesMap.clear();
     }
 
@@ -65,25 +65,20 @@ public class UpdaterData {
         return latestVersionNumber;
     }
 
-    public void setLatestFairphoneVersionNumber(String latestVersion) {
-        mLatestFairphoneVersionNumber = getLatestVersionFromTag(latestVersion);
+    public void setLatestVersionNumber(String latestVersion) {
+        mLatestVersionNumber = getLatestVersionFromTag(latestVersion);
     }
 
-    public void addFairphoneVersion(Version version) {
-        mFairphoneVersionMap.put(version.getId(), version);
+    public void addVersion(Version version) {
+        mVersionMap.put(version.getId(), version);
     }
 
     public void addMessage(Message message) {
         mMessagesMap.put(message.getId(), message);
     }
 
-    public Version getLatestVersion(String imageType) {
-        Version version = null;
-        if (Version.IMAGE_TYPE_FAIRPHONE.equalsIgnoreCase(imageType)) {
-            version = mFairphoneVersionMap.get(mLatestFairphoneVersionNumber);
-        }
-
-        return version;
+    public Version getLatestVersion() {
+        return mVersionMap.get(mLatestVersionNumber);
     }
 
     private static List<Version> mapToOrderedVersionList(Collection<Version> a) {
@@ -98,25 +93,20 @@ public class UpdaterData {
         return retval;
     }
 
-    public List<Version> getFairphoneVersionList() {
-        return mapToOrderedVersionList(mFairphoneVersionMap.values());
+    public List<Version> getVersionList() {
+        return mapToOrderedVersionList(mVersionMap.values());
     }
 
     public List<Message> getMessageList() {
         return mapToOrderedMessageList(mMessagesMap.values());
     }
 
-    public Version getVersion(String imageType, String versionNumber) {
-        Version version = null;
-        if (Version.IMAGE_TYPE_FAIRPHONE.equalsIgnoreCase(imageType)) {
-            version = mFairphoneVersionMap.get(versionNumber);
-        }
-
-        return version;
+    public Version getVersion(String versionNumber) {
+        return mVersionMap.get(versionNumber);
     }
 
-    public boolean isFairphoneVersionListNotEmpty() {
-        return !mFairphoneVersionMap.isEmpty();
+    public boolean isVersionListNotEmpty() {
+        return !mVersionMap.isEmpty();
     }
 
     public boolean isMessageListEmpty() {

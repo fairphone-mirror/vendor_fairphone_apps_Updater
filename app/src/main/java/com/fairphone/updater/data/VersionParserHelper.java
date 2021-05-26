@@ -43,7 +43,6 @@ public class VersionParserHelper {
     private static final String CURRENT_VERSION_NAME = "fairphone.ota.version.name";
     private static final String CURRENT_VERSION_BUILD_NUMBER = "ro.build.id";
     private static final String CURRENT_VERSION_ANDROID_VERSION = "ro.build.version.release";
-    private static final String CURRENT_VERSION_IMAGE_TYPE = "fairphone.ota.image_type";
     private static final String CURRENT_VERSION_BASEBAND_VERSION = "gsm.version.baseband";
 
     private static Version sVersion;
@@ -57,9 +56,8 @@ public class VersionParserHelper {
             versionBuilder.setBuildNumber(getSystemData(context, CURRENT_VERSION_BUILD_NUMBER, knownFPDevice));
             versionBuilder.setAndroidVersion(getSystemData(context, CURRENT_VERSION_ANDROID_VERSION, knownFPDevice));
             versionBuilder.setBasebandVersion(getSystemData(context, CURRENT_VERSION_BASEBAND_VERSION, knownFPDevice));
-            versionBuilder.setImageType(getSystemData(context, CURRENT_VERSION_IMAGE_TYPE, knownFPDevice));
 
-            Version versionData = UpdaterData.getInstance().getVersion(versionBuilder.getImageType(), versionBuilder.getId());
+            Version versionData = UpdaterData.getInstance().getVersion(versionBuilder.getId());
             versionBuilder.setReleaseNotes(Locale.getDefault().getLanguage(), versionData != null ? versionData.getReleaseNotes(Locale.getDefault().getLanguage()) : "");
             sVersion = versionBuilder;
         }
@@ -107,9 +105,6 @@ public class VersionParserHelper {
             case CURRENT_VERSION_ANDROID_VERSION:
                 result = Utils.getprop(CURRENT_VERSION_ANDROID_VERSION, useDefaults ? context.getResources().getString(R.string.defaultAndroidVersionNumber) : "");
                 break;
-            case CURRENT_VERSION_IMAGE_TYPE:
-                result = Utils.getprop(CURRENT_VERSION_IMAGE_TYPE, useDefaults ? context.getResources().getString(R.string.defaultImageType) : "");
-                break;
             case CURRENT_VERSION_BASEBAND_VERSION:
                 result = Utils.getprop(CURRENT_VERSION_BASEBAND_VERSION, useDefaults ? "" : ""); // TODO: define default value for baseband version
                 break;
@@ -138,7 +133,7 @@ public class VersionParserHelper {
             try {
                 XmlParser xmlParser = new XmlParser();
                 UpdaterData updaterData = xmlParser.parse(fis);
-                latest = updaterData.getLatestVersion(getSystemData(context, CURRENT_VERSION_IMAGE_TYPE, true));
+                latest = updaterData.getLatestVersion();
             } catch (XmlPullParserException e) {
                 Log.e(TAG, "Could not start the XML parser", e);
             } catch (IOException e) {
