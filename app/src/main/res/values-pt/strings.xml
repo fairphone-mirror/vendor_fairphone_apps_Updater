@@ -44,4 +44,10 @@
     <string name="security_settings">Configurações de segurança</string>
     <string name="no_wifi_available_warning_title">O teu dispositivo não está ligado a uma rede Wi-Fi</string>
     <string name="no_wifi_available_warning_message">Queres transferir a atualização utilizando a ligação de dados móveis?</string>
+    <string name="ready_to_download">Você está pronto para iniciar o download?</string>
+    <string name="download_update">Baixar atualização</string>
+    <string name="download">Baixar</string>
+    <string name="dialog_backup_message">Antes de prosseguir, é altamente recomendável fazer <a href="https://support.fairphone.com/hc/en-us/articles/360018747238">backup de seus dados</a>.\n\nVocê tem um backup?</string>
+    <string name="dialog_backup_positive">Sim, continuar</string>
+    <string name="dialog_backup_negative">Não, voltar</string>
 </resources>

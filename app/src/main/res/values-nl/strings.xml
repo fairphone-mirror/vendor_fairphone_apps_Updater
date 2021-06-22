@@ -44,4 +44,10 @@
     <string name="security_settings">Beveiligingsinstellingen</string>
     <string name="no_wifi_available_warning_title">Je telefoon is niet verbonden met een wifi netwerk</string>
     <string name="no_wifi_available_warning_message">Wil je de update downloaden met een mobiele dataverbinding?</string>
+    <string name="ready_to_download">Ben je klaar om de download te starten?</string>
+    <string name="download_update">Download update</string>
+    <string name="download">Download</string>
+    <string name="dialog_backup_message">Voordat je doorgaat, raden we je ten zeerste aan een <a href="https://support.fairphone.com/hc/en-us/articles/360018747238">back-up van je gegevens</a> te maken.\n\nHeb je een back-up?</string>
+    <string name="dialog_backup_positive">Ja, ga door</string>
+    <string name="dialog_backup_negative">Nee, ga terug</string>
 </resources>

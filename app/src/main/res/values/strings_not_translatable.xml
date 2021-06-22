@@ -8,4 +8,6 @@
     <string name="fairphone_gms" translatable="false">Fairphone OS</string>
     <string name="fairphone_open" translatable="false">Fairphone Open</string>
     <string name="fairphone_internal" translatable="false">Fairphone Internal</string>
+    <string name="notification_channel_id" translatable="false">updater_notifications</string>
+    <string name="notification_channel_name" translatable="false">Notifications</string>
 </resources>

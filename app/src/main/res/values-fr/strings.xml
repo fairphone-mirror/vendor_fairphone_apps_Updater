@@ -44,4 +44,10 @@
     <string name="security_settings">Paramètres de sécurité</string>
     <string name="no_wifi_available_warning_title">Votre terminal n\'est pas connecté à un réseau Wi-Fi</string>
     <string name="no_wifi_available_warning_message">Souhaitez-vous toujours télécharger la mise à jour à l\'aide d\'une connexion de données mobile ?</string>
+    <string name="ready_to_download">Êtes-vous prêt à commencer le téléchargement ?</string>
+    <string name="download_update">Télécharger la mise à jour</string>
+    <string name="download">Télécharger</string>
+    <string name="dialog_backup_message">Avant de continuer, nous vous recommandons fortement de <a href="https://support.fairphone.com/hc/en-us/articles/360018747238">sauvegarder vos données</a>.\n\nAvez-vous une sauvegarde?</string>
+    <string name="dialog_backup_positive">Oui, je continue</string>
+    <string name="dialog_backup_negative">Non, reviens</string>
 </resources>

@@ -44,7 +44,10 @@
     <string name="security_settings">Security settings</string>
     <string name="no_wifi_available_warning_title">Your device is not connected to a Wi-Fi network</string>
     <string name="no_wifi_available_warning_message">Do you want to download the update using mobile data connection?</string>
-
-    <string name="notification_channel_id" translatable="false">updater_notifications</string>
-    <string name="notification_channel_name" translatable="false">Notifications</string>
+    <string name="ready_to_download">Are you ready to start the download?</string>
+    <string name="download_update">Download update</string>
+    <string name="download">Download</string>
+    <string name="dialog_backup_message">Before you proceed, we highly recommend you <a href="https://support.fairphone.com/hc/en-us/articles/360018747238">back-up your data</a>.\n\nDo you have a backup?</string>
+    <string name="dialog_backup_positive">I do, proceed</string>
+    <string name="dialog_backup_negative">I don\'t, go back</string>
 </resources>

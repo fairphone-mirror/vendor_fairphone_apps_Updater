@@ -40,7 +40,6 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import com.fairphone.updater.R;
-import com.fairphone.updater.UpdaterActivity;
 import com.fairphone.updater.UpdaterActivity.HeaderType;
 import com.fairphone.updater.UpdaterActivity.UpdaterState;
 import com.fairphone.updater.data.Version;
@@ -117,11 +116,11 @@ public class VersionDetailFragment extends BaseFragment {
     private void setDownloadAndUpdateButtonText() {
         switch (mDetailLayoutType) {
             case UPDATE_FAIRPHONE:
-                mDownload_and_update_button.setText(R.string.install_update);
+                mDownload_and_update_button.setText(R.string.download_update);
                 break;
             case LATEST_FAIRPHONE:
             default:
-                mDownload_and_update_button.setText(R.string.install);
+                mDownload_and_update_button.setText(R.string.download);
                 break;
         }
     }
@@ -217,7 +216,7 @@ public class VersionDetailFragment extends BaseFragment {
             showEraseAllDataAlertDialog();
             return;
         }
-        startUpdateDownload();
+        showBackupAlertDialog();
     }
 
     private void startUpdateDownload() {
@@ -300,6 +299,19 @@ public class VersionDetailFragment extends BaseFragment {
                 })
                 .setNegativeButton(R.string.cancel, null)
                 .show();
+    }
+
+    private void showBackupAlertDialog() {
+        final AlertDialog backupDialog = new AlertDialog.Builder(mainActivity)
+                .setMessage(R.string.dialog_backup_message)
+                .setPositiveButton(R.string.dialog_backup_positive, new DialogInterface.OnClickListener() {
+                    public void onClick(DialogInterface dialog, int id) {
+                        startUpdateDownload();
+                    }
+                })
+                .setNegativeButton(R.string.dialog_backup_negative, null)
+                .show();
+        ((TextView)backupDialog.findViewById(android.R.id.message)).setMovementMethod(LinkMovementMethod.getInstance());
     }
 
     private void showEraseAllDataAlertDialog() {

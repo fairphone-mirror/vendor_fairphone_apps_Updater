@@ -44,12 +44,21 @@
             tools:text="@string/tools_release_notes" />
     </ScrollView>
 
+    <TextView
+        android:id="@+id/ready_to_download_text"
+        style="@style/TextRegular16White"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/main_padding"
+        android:gravity="center_horizontal"
+        android:text="@string/ready_to_download" />
+
     <Button
         android:id="@+id/download_and_update_button"
         style="@style/ButtonWhiteBlue"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/main_padding"
-        tools:text="@string/install_update" />
+        android:layout_marginTop="@dimen/main_padding_small"
+        tools:text="@string/download_update" />
 
 </LinearLayout>

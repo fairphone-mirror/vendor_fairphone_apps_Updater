@@ -44,4 +44,10 @@
     <string name="security_settings">Sicherheitseinstellungen</string>
     <string name="no_wifi_available_warning_title">Dein Gerät ist nicht mit einem WLAN-Netzwerk verbunden.</string>
     <string name="no_wifi_available_warning_message">Möchtest du das Update dennoch über eine mobile Datenverbindung herunterladen?</string>
+    <string name="ready_to_download">Bist du bereit den Download zu starten?</string>
+    <string name="download_update">Update herunterladen</string>
+    <string name="download">Herunterladen</string>
+    <string name="dialog_backup_message">Bevor Du fortfährst empfehlen wir Dir dringend <a href="https://support.fairphone.com/hc/en-us/articles/360018747238">deine Daten zu sichern</a>.\n\nHast du eine Sicherung?</string>
+    <string name="dialog_backup_positive">Ja, fortfahren</string>
+    <string name="dialog_backup_negative">Nein, geh zurück</string>
 </resources>
