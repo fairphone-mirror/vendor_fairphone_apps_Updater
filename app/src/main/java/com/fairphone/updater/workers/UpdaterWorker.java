@@ -291,7 +291,7 @@ public class UpdaterWorker extends Worker {
     private static void checkMessages(Context context) {
         SharedPreferences prefs = Prefs.getUpdaterPrefs(context);
         if (!UpdaterData.getInstance().isMessageListEmpty()) {
-            final Set<String> displayedMessages = prefs.getStringSet(Prefs.PREFERENCE_DISPLAYED_NOTIFICATION_MESSAGES, Collections.EMPTY_SET);
+            final Set<String> displayedMessages = prefs.getStringSet(Prefs.PREFERENCE_DISPLAYED_NOTIFICATION_MESSAGES, Collections.emptySet());
 
             // The list is already sorted
             for (Message message : UpdaterData.getInstance().getMessageList()) {
