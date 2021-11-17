@@ -21,6 +21,7 @@
 
     <string name="recoveryCachePath" translatable="false">/cache/</string>
     <string name="recoveryUserdataPath" translatable="false">/data/data/com.fairphone.updater/</string>
+    <string name="recoveryUserdataPathA10" translatable="false">/data/ota_package/</string>
 
     <string name="fp2_board" translatable="false">FP2</string>
 

@@ -480,6 +480,15 @@ public class Utils {
 
     private static String getRecoveryDataPath(Context context) {
         if (installFromUserdata(context)) {
+            // Use a different path for Android 10+ due to updated sepolicies
+            String deviceAndroidVersion = VersionParserHelper.getDeviceVersion(context).getAndroidVersion();
+            if (!deviceAndroidVersion.isEmpty()) {
+                int deviceAndroidMajorVersion = Integer.parseInt(deviceAndroidVersion.replaceFirst("\\..*", ""));
+                if (deviceAndroidMajorVersion >= 10) {
+                    return context.getString(R.string.recoveryUserdataPathA10);
+                }
+            }
+
             return context.getString(R.string.recoveryUserdataPath);
         }
         return context.getString(R.string.recoveryCachePath);
